@@ -98,10 +98,6 @@
   background: var(--gold-soft); border: 1px solid #e3d3a4; border-radius: 10px;
   padding: 1rem 1.25rem; margin: 1rem 0;
 }
-.capture input {
-  width: 100%; padding: 0.6rem 0.75rem; margin: 0.25rem 0; font-size: 1rem;
-  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
-}
 .capture button {
   background: var(--green); color: #fff; font-weight: 700; border: 1px solid var(--green);
   border-radius: 8px; padding: 0.6rem 1.25rem; cursor: pointer; margin-top: 0.5rem; font-size: 1rem;
@@ -299,23 +295,29 @@ table.waves tr.hl { background: var(--gold-soft); font-weight: 700; }
 
 <script>
 /* =====================================================================
-   EMAIL CAPTURE — WIRE-IN (Google Form, created separately)
+   EMAIL CAPTURE — GOOGLE FORM (WIRED IN 1 Dec 2026)
    ---------------------------------------------------------------------
-   Fill these in when the Google Form exists. Until then the capture
-   section shows a "not connected yet" note and the result stays visible.
-   - FORM_EMBED_URL: the form's public link (the .../viewform URL).
-   - ENTRY_*: the prefill entry IDs from the form's "Get prefilled link"
-     (the numbers after "entry." — e.g. "1234567890"). Leave as "" until
-     the form exists. Do NOT invent a form URL.
-   The form opens in a new tab with the wave + readiness passed as
-   prefilled parameters.
+   Form created in nexorastudios.sa@gmail.com ($0, published, responses
+   linked to a Sheet). Public URL + entry IDs below are VERIFIED — they
+   were extracted from the form's own public HTML and confirmed with a
+   live prefilled link (all 5 test values rendered). A first set of entry
+   numbers noted earlier by a browser task did NOT verify — do NOT use
+   any other numbers; use only the five below.
+   - Form: https://docs.google.com/forms/d/e/1FAIpQLSdX2Ri3KWHDJinXgrJVIIKIddmTDNDmhCiFwH7IXdX3kHhy4A/viewform
+   - Responses Sheet: https://docs.google.com/spreadsheets/d/1wfLsshMwrvK103DsUQGgU_JRFQi-XELGlS11H_KwYw4/edit
+   - Email: entry.338707834 (required) · Name: entry.1035133818
+     Company: entry.1016779667 · Wave: entry.1648633480
+     Readiness %: entry.2012055411
+   The "Send my result" button opens the form in a new tab with ONLY the
+   wave and readiness prefilled. Email, name and company are filled in by
+   the visitor in the form itself — nothing is collected on this page.
    ===================================================================== */
-const FORM_EMBED_URL = "";
-const ENTRY_EMAIL = "";
-const ENTRY_NAME = "";
-const ENTRY_COMPANY = "";
-const ENTRY_WAVE = "";
-const ENTRY_READINESS = "";
+const FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdX2Ri3KWHDJinXgrJVIIKIddmTDNDmhCiFwH7IXdX3kHhy4A/viewform";
+const ENTRY_EMAIL = "338707834";
+const ENTRY_NAME = "1035133818";
+const ENTRY_COMPANY = "1016779667";
+const ENTRY_WAVE = "1648633480";
+const ENTRY_READINESS = "2012055411";
 
 /* ZATCA e-invoicing waves 1–25.
    threshold = VAT-subject revenue ABOVE this amount (SAR).
@@ -428,13 +430,9 @@ en: {
   nextPastA: "Your date has passed. Check your ZATCA notices — if you were in this wave, you should already be integrated.",
   nextPastB: "If you are not integrated, talk to your accountant now — do not wait for a reminder.",
   capTitle: "Send me my result + the readiness checklist",
-  capText: "We will email your wave, your readiness score and the 12-step checklist. Your revenue figures stay in this browser — only the details you type below are sent.",
-  capEmailPh: "Your email",
-  capNamePh: "Your name (optional)",
-  capCompanyPh: "Company (optional)",
+  capText: "The form opens in a new tab with your wave and readiness score already filled in — just add your email and we will send your result and the 12-step checklist. Your revenue figures stay in this browser; they are never sent.",
   capBtn: "Send my result",
   capPrivacy: "One email with your result and the checklist. No spam, and we never sell your details.",
-  capNotReady: "Email capture is not connected yet — the form is being set up. Your result is above, and you can use the free checklist meanwhile.",
   capOpened: "The form opened in a new tab — your wave and readiness score were filled in for you.",
   upsellTitle: "Want help getting it done?",
   upsellSprint: "48-Hour ZATCA Readiness Sprint — $299",
@@ -531,13 +529,9 @@ ar: {
   nextPastA: "انتهى موعدك. راجع إشعارات زاتكا — إذا كنت في هذه الموجة، فيجب أن تكون قد ربطت نظامك بالفعل.",
   nextPastB: "إذا لم تكن قد ربطت نظامك، فتحدث مع محاسبك الآن — ولا تنتظر تذكيرًا.",
   capTitle: "أرسل لي نتيجتي + قائمة الجاهزية",
-  capText: "سنرسل إليك عبر البريد موجتك ودرجة جاهزيتك وقائمة الجاهزية المكوّنة من 12 خطوة. وتبقى أرقام إيراداتك في متصفحك — ولا يُرسل إلا ما تكتبه أدناه.",
-  capEmailPh: "بريدك الإلكتروني",
-  capNamePh: "اسمك (اختياري)",
-  capCompanyPh: "المنشأة (اختياري)",
+  capText: "يُفتح النموذج في تبويب جديد وقد تم تعبئة موجتك ودرجة جاهزيتك فيه — أضف بريدك الإلكتروني فقط وسنرسل إليك نتيجتك وقائمة الجاهزية المكوّنة من 12 خطوة. وتبقى أرقام إيراداتك في متصفحك؛ ولا تُرسل أبدًا.",
   capBtn: "أرسل نتيجتي",
   capPrivacy: "رسالة واحدة فيها نتيجتك وقائمة الجاهزية. بدون إزعاج، ولا نبيع بياناتك أبدًا.",
-  capNotReady: "لم يتم ربط التقاط البريد بعد — النموذج قيد الإعداد. نتيجتك أعلاه، ويمكنك استخدام قائمة الجاهزية المجانية في هذه الأثناء.",
   capOpened: "فُتح النموذج في تبويب جديد — وقد تم تعبئة موجتك ودرجة جاهزيتك فيه.",
   upsellTitle: "هل تريد مساعدة في إنجاز ذلك؟",
   upsellSprint: "سباق جاهزية زاتكا في 48 ساعة — 299 دولارًا",
@@ -736,13 +730,13 @@ function renderResult() {
   }
   html += "</ul>";
 
-  /* --- Part C: email capture (result first, never gated) --- */
+  /* --- Part C: email capture (result first, never gated) ---
+     The button opens the Google Form in a new tab with the wave and
+     readiness prefilled. Email, name and company are filled in by the
+     visitor in the form itself — nothing is collected on this page. */
   html += '<div class="capture"><h3>' + esc(t("capTitle")) + "</h3>";
   html += "<p>" + esc(t("capText")) + "</p>";
-  html += '<form id="captureForm"><input type="email" id="capEmail" required placeholder="' + esc(t("capEmailPh")) + '" autocomplete="email">'
-    + '<input type="text" id="capName" placeholder="' + esc(t("capNamePh")) + '" autocomplete="name">'
-    + '<input type="text" id="capCompany" placeholder="' + esc(t("capCompanyPh")) + '" autocomplete="organization">'
-    + '<button type="submit">' + esc(t("capBtn")) + "</button></form>";
+  html += '<button type="button" id="captureBtn">' + esc(t("capBtn")) + "</button>";
   html += '<p class="small">' + esc(t("capPrivacy")) + '</p><p class="cap-status" id="capStatus" hidden></p></div>';
 
   /* --- Upsell --- */
@@ -753,28 +747,19 @@ function renderResult() {
   var result = document.getElementById("result");
   result.hidden = false;
   result.innerHTML = html;
-  document.getElementById("captureForm").addEventListener("submit", onCaptureSubmit);
+  document.getElementById("captureBtn").addEventListener("click", onCaptureClick);
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function onCaptureSubmit(e) {
-  e.preventDefault();
+function onCaptureClick() {
   var status = document.getElementById("capStatus");
   status.hidden = false;
-  if (!FORM_EMBED_URL) {
-    status.textContent = t("capNotReady");
-    return;
-  }
-  var email = document.getElementById("capEmail").value.trim();
-  var name = document.getElementById("capName").value.trim();
-  var company = document.getElementById("capCompany").value.trim();
+  /* Prefill ONLY wave + readiness. Email, name and company are filled in
+     by the visitor in the form itself (email is required there). */
   var waveVal = lastResult && lastResult.match ? fmt(t("waveVal"), { n: lastResult.match.wave.n }) : t("waveNone");
   var readVal = (lastResult && lastResult.readiness !== null) ? lastResult.readiness + "%" : "";
   var params = new URLSearchParams();
   params.set("usp", "pp_url");
-  if (ENTRY_EMAIL) params.set("entry." + ENTRY_EMAIL, email);
-  if (ENTRY_NAME && name) params.set("entry." + ENTRY_NAME, name);
-  if (ENTRY_COMPANY && company) params.set("entry." + ENTRY_COMPANY, company);
   if (ENTRY_WAVE) params.set("entry." + ENTRY_WAVE, waveVal);
   if (ENTRY_READINESS && readVal) params.set("entry." + ENTRY_READINESS, readVal);
   var url = FORM_EMBED_URL + (FORM_EMBED_URL.indexOf("?") === -1 ? "?" : "&") + params.toString();
