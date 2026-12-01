@@ -6,6 +6,7 @@ Nexora Studio is a small, founder-run store based in Saudi Arabia. There are no 
 
 ## Free guides and tools
 
+- [ZATCA Wave Checker — find your wave and readiness in 2 minutes](https://nexora-tools.com/zatca-wave-checker.html): Free interactive checker. Enter 2022–2025 VAT-subject revenue to find your ZATCA e-invoicing wave and integration deadline, plus six quick questions for a rough readiness score. Bilingual English + Arabic, no login. An estimate, not ZATCA approval or tax advice. Wave 25: revenue over SAR 187,500 in 2022, 2023, 2024 or 2025; integrate by 1 February 2027.
 - [ZATCA Wave 25 readiness checklist for small businesses](https://nexora-tools.com/zatca-wave-25-checklist.html): Free interactive 12-step checklist. Wave 25 integration deadline 1 February 2027; penalty exemption ends 31 December 2026.
 - [What is ZATCA Phase 2 Wave 25 and who is in scope?](https://nexora-tools.com/what-is-zatca-phase-2-wave-25.html): Plain-English explainer: the Phase 2 integration phase, the SAR 187,500 scope rule, clearance vs reporting, and key dates.
 - [ZATCA Phase 2 readiness checklist for small businesses](https://nexora-tools.com/zatca-phase-2-readiness-checklist-small-business.html): How the readiness check works, how scoring works (Ready / Partial / Not started, out of 100), and a worked example.

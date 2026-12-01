@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZATCA Wave Checker — Find Your Wave and Readiness in 2 Minutes (Free, Arabic + English) — Nexora Studio</title>
+<meta name="description" content="Free ZATCA Wave Checker: enter your 2022–2025 revenue to find your e-invoicing wave and integration deadline, answer six quick questions for a rough readiness score. Bilingual English + Arabic, no login. An estimate — not ZATCA approval, not tax advice.">
+<link rel="canonical" href="https://nexora-tools.com/zatca-wave-checker.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZATCA Wave Checker — Find Your Wave and Readiness in 2 Minutes">
+<meta property="og:description" content="Free interactive checker: which ZATCA e-invoicing wave is your business in, when is your integration deadline, and how ready are you? English + Arabic, no login.">
+<meta property="og:url" content="https://nexora-tools.com/zatca-wave-checker.html">
+<link rel="stylesheet" href="/styles.css">
+<!-- Google Analytics 4 — property "Nexora Tools Website" (ID 566022190), created 27 Nov 2026 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TR9HQNV61X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TR9HQNV61X');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ZATCA Wave Checker",
+  "description": "Free interactive checker: find your ZATCA Phase 2 e-invoicing wave from your 2022–2025 revenue and get a rough readiness score from six questions. Bilingual English + Arabic, no login.",
+  "url": "https://nexora-tools.com/zatca-wave-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Organization", "name": "Nexora Studio", "url": "https://nexora-tools.com/"},
+  "inLanguage": ["en", "ar"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this an official ZATCA tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a free readiness aid from Nexora Studio. It gives an estimate from the figures you enter and the public wave table. ZATCA's own portal and the notification it sends you are the authoritative source for your wave and deadline."}},
+    {"@type": "Question", "name": "What revenue counts?", "acceptedAnswer": {"@type": "Answer", "text": "Your revenue subject to VAT — the figure from your VAT returns. Not profit, and not receipts that are outside VAT. If you are unsure, ask your accountant."}},
+    {"@type": "Question", "name": "My revenue is below SAR 187,500. What does that mean?", "acceptedAnswer": {"@type": "Answer", "text": "No wave applies to you yet — Wave 25 is the lowest threshold so far. Phase 1 still applies: your invoices must be electronic. ZATCA may announce further waves, so check again if your revenue grows."}},
+    {"@type": "Question", "name": "My 2021 revenue was high. Does the checker miss it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — this checker only asks for 2022–2025. Waves 1–9 also counted 2021 revenue. If your 2021 revenue was above a threshold, you may be in an earlier wave than the checker shows. Confirm your wave on ZATCA's portal."}},
+    {"@type": "Question", "name": "What does the readiness % mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is a rough estimate from six questions — one point per 'yes'. It is not a compliance verdict, not ZATCA approval and not tax advice. The full 12-step checklist on this site gives a more detailed picture."}}
+  ]
+}
+</script>
+<style>
+/* ZATCA Wave Checker — page-specific styles (shared palette from styles.css) */
+.lang-toggle { display: flex; align-items: center; gap: 0.5rem; margin: 1.25rem 0 0; }
+.lang-toggle span { font-size: 0.92rem; color: var(--muted); }
+.lang-toggle button {
+  background: #fff; color: var(--green); border: 1px solid var(--green);
+  border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+}
+.lang-toggle button.active { background: var(--green); color: #fff; }
+.tool {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+}
+.tool h2 { margin-top: 0; }
+.rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; margin: 0.75rem 0; }
+.rev-grid label { display: block; font-weight: 700; font-size: 0.95rem; }
+.rev-grid input {
+  width: 100%; padding: 0.6rem 0.75rem; margin-top: 0.25rem; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.rev-grid input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.quiz-q { border-top: 1px solid var(--line); padding: 0.85rem 0; }
+.quiz-q .q-text { font-weight: 700; margin: 0 0 0.15rem; }
+.quiz-q .q-step { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.5rem; }
+.yn { display: flex; gap: 0.5rem; }
+.yn label {
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 1rem;
+  cursor: pointer; font-weight: 700; font-size: 0.95rem; background: #fff;
+}
+.yn input { position: absolute; opacity: 0; pointer-events: none; }
+.yn label:has(input:checked) { background: var(--green); color: #fff; border-color: var(--green); }
+.yn label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.check-btn {
+  display: inline-block; background: var(--gold); color: #1a1a1a; font-weight: 800;
+  font-size: 1.05rem; padding: 0.75rem 1.5rem; border: 1px solid var(--gold);
+  border-radius: 8px; cursor: pointer; margin-top: 0.75rem;
+}
+.check-btn:hover { background: #d2a52c; }
+.result { margin-top: 1.25rem; }
+.result-box {
+  background: #eef5f1; border: 1px solid var(--green); border-radius: 10px;
+  padding: 1rem 1.25rem; margin: 0.75rem 0;
+}
+.result-box.warn { background: #fdf6e3; border-color: #e3d3a4; }
+.result-box h3 { margin-top: 0; }
+.result-box .big { font-size: 1.35rem; font-weight: 800; }
+.missing-list { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.missing-list li { margin-bottom: 0.4rem; }
+.capture {
+  background: var(--gold-soft); border: 1px solid #e3d3a4; border-radius: 10px;
+  padding: 1rem 1.25rem; margin: 1rem 0;
+}
+.capture input {
+  width: 100%; padding: 0.6rem 0.75rem; margin: 0.25rem 0; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.capture button {
+  background: var(--green); color: #fff; font-weight: 700; border: 1px solid var(--green);
+  border-radius: 8px; padding: 0.6rem 1.25rem; cursor: pointer; margin-top: 0.5rem; font-size: 1rem;
+}
+.capture button:hover { background: var(--green-dark); }
+.cap-status { font-weight: 700; margin-top: 0.5rem; }
+.upsell { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 0; }
+.upsell .btn-ghost { color: var(--green); border-color: var(--green); }
+.upsell .btn-ghost:hover { background: #eef5f1; }
+table.waves { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 0.75rem 0; }
+table.waves th, table.waves td { border: 1px solid var(--line); padding: 0.4rem 0.55rem; text-align: left; }
+table.waves th { background: var(--green); color: #fff; }
+table.waves tr.hl { background: var(--gold-soft); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 640px) {
+  .rev-grid { grid-template-columns: 1fr; }
+  .tool { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Nexora <span>Studio</span></a>
+    <nav>
+      <a href="/#products">Products</a>
+      <a href="/#free">Free tools</a>
+      <a href="/zatca-wave-checker.html">Wave checker</a>
+      <a href="/zatca-wave-25-checklist.html">ZATCA Wave 25 checklist</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article" id="article">
+    <p style="margin-top:1.5rem;"><a href="/">&larr; Back to Nexora Studio</a></p>
+    <p class="eyebrow" data-i18n="eyebrow">Free tool · ZATCA Phase 2 e-invoicing</p>
+    <h1 data-i18n="h1">ZATCA Wave Checker — find your wave and your readiness in 2 minutes</h1>
+    <p class="meta-line" data-i18n="meta">Published 1 December 2026 · Nexora Studio · Free to use</p>
+
+    <p class="lede" data-i18n="lede">Enter your revenue for 2022–2025 and answer six quick questions. The checker tells you which ZATCA e-invoicing wave your business is in, its integration deadline, and a rough readiness score — free, no login, and nothing you type leaves your browser.</p>
+
+    <div class="lang-toggle">
+      <span data-i18n="langLabel">Language:</span>
+      <button type="button" id="btnEn" class="active" onclick="setLang('en')">English</button>
+      <button type="button" id="btnAr" onclick="setLang('ar')">العربية</button>
+    </div>
+
+    <section class="tool" id="checkerTool" aria-label="ZATCA Wave Checker">
+      <h2 data-i18n="toolTitle">The checker</h2>
+
+      <h3 data-i18n="partA">Step 1 — Your revenue (SAR)</h3>
+      <p data-i18n="partANote">Use your revenue subject to VAT, from your VAT returns — not profit, and not receipts that are outside VAT. Leave any year blank if you do not have the figure.</p>
+      <div class="rev-grid">
+        <label><span data-i18n="y2022">2022 revenue (SAR)</span>
+          <input type="number" id="rev2022" min="0" step="1" inputmode="numeric" data-i18n-ph="revPh" placeholder="e.g. 250,000"></label>
+        <label><span data-i18n="y2023">2023 revenue (SAR)</span>
+          <input type="number" id="rev2023" min="0" step="1" inputmode="numeric" data-i18n-ph="revPh" placeholder="e.g. 250,000"></label>
+        <label><span data-i18n="y2024">2024 revenue (SAR)</span>
+          <input type="number" id="rev2024" min="0" step="1" inputmode="numeric" data-i18n-ph="revPh" placeholder="e.g. 250,000"></label>
+        <label><span data-i18n="y2025">2025 revenue (SAR)</span>
+          <input type="number" id="rev2025" min="0" step="1" inputmode="numeric" data-i18n-ph="revPh" placeholder="e.g. 250,000"></label>
+      </div>
+      <p class="small" data-i18n="caveat2021">Waves 1–9 also counted 2021 revenue, which this checker does not ask for. If your 2021 revenue was above a threshold, you may be in an earlier wave — confirm your wave on ZATCA's portal.</p>
+
+      <h3 data-i18n="partB">Step 2 — Six quick questions</h3>
+      <p data-i18n="partBNote">Answer honestly. These six questions come from our 12-step readiness checklist. The result is a rough estimate, not a compliance verdict.</p>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q1">Has your invoicing software or POS vendor confirmed in writing that it supports ZATCA Phase 2 integration (Fatoora), clearance and reporting?</p>
+        <p class="q-step" data-i18n="q1step">Checklist step 4</p>
+        <div class="yn">
+          <label><input type="radio" name="q1" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q1" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q2">Have you completed CSID onboarding through ZATCA's Fatoora portal — a compliance CSID for testing, or a production CSID for live invoices?</p>
+        <p class="q-step" data-i18n="q2step">Checklist step 5</p>
+        <div class="yn">
+          <label><input type="radio" name="q2" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q2" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q3">Are your invoice fields mapped to UBL 2.1 — seller and buyer details, VAT numbers, line items, tax amounts, QR code and cryptographic stamp?</p>
+        <p class="q-step" data-i18n="q3step">Checklist step 6</p>
+        <div class="yn">
+          <label><input type="radio" name="q3" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q3" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q4">Have you tested end-to-end in ZATCA's simulation environment — standard invoices cleared, simplified invoices reported, errors fixed?</p>
+        <p class="q-step" data-i18n="q4step">Checklist step 7</p>
+        <div class="yn">
+          <label><input type="radio" name="q4" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q4" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q5">Is your customer and product data clean — complete buyer VAT numbers, consistent names and descriptions?</p>
+        <p class="q-step" data-i18n="q5step">Checklist step 8</p>
+        <div class="yn">
+          <label><input type="radio" name="q5" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q5" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <p class="q-text" data-i18n="q6">Are the people who issue invoices trained, and do you have a written fallback plan for rejected invoices or a system outage?</p>
+        <p class="q-step" data-i18n="q6step">Checklist steps 9 and 10</p>
+        <div class="yn">
+          <label><input type="radio" name="q6" value="1"><span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="q6" value="0"><span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <button type="button" class="check-btn" onclick="compute()" data-i18n="checkBtn">Check my wave and readiness</button>
+
+      <div class="result" id="result" hidden></div>
+    </section>
+
+    <h2 data-i18n="howTitle">How the checker decides your wave</h2>
+    <p data-i18n="howP1">ZATCA announced 25 waves. Each wave covers taxpayers whose VAT-subject revenue exceeded a threshold in any of its reference years. The checker tests your revenue against the waves in order, from the highest threshold down — the first wave you match is your wave.</p>
+    <p data-i18n="howP2">Two things about the dates: waves 1–16 were announced as "integration from" a date; waves 17–25 as "integrate by" a date. The table below uses ZATCA's own wording for each wave.</p>
+    <div class="table-scroll">
+      <table class="waves" id="waveTable"></table>
+    </div>
+
+    <h2 data-i18n="faqTitle">Questions</h2>
+    <h3 data-i18n="faq1q">Is this an official ZATCA tool?</h3>
+    <p data-i18n="faq1a">No. This is a free readiness aid from Nexora Studio. It gives an estimate from the figures you enter and the public wave table. ZATCA's own portal and the notification it sends you are the authoritative source for your wave and deadline.</p>
+    <h3 data-i18n="faq2q">What revenue counts?</h3>
+    <p data-i18n="faq2a">Your revenue subject to VAT — the figure from your VAT returns. Not profit, and not receipts that are outside VAT. If you are unsure, ask your accountant.</p>
+    <h3 data-i18n="faq3q">My revenue is below SAR 187,500. What does that mean?</h3>
+    <p data-i18n="faq3a">No wave applies to you yet — Wave 25 is the lowest threshold so far. Phase 1 still applies: your invoices must be electronic. ZATCA may announce further waves, so check again if your revenue grows.</p>
+    <h3 data-i18n="faq4q">My 2021 revenue was high. Does the checker miss it?</h3>
+    <p data-i18n="faq4a">Yes — this checker only asks for 2022–2025. Waves 1–9 also counted 2021 revenue. If your 2021 revenue was above a threshold, you may be in an earlier wave than the checker shows. Confirm your wave on ZATCA's portal.</p>
+    <h3 data-i18n="faq5q">What does the readiness % mean?</h3>
+    <p data-i18n="faq5a">It is a rough estimate from six questions — one point per "yes". It is not a compliance verdict, not ZATCA approval and not tax advice. The full 12-step checklist on this site gives a more detailed picture.</p>
+
+    <div class="disclaimer">
+      <strong data-i18n="discTitle">Important</strong>
+      <p data-i18n="discText">This checker gives an estimate, not a compliance verdict. It is not ZATCA approval, not legal advice and not tax advice. ZATCA's portal and the notification it sends you are the authoritative source for your wave and deadline. If your figures are uncertain, ask your accountant.</p>
+    </div>
+
+    <div class="cta-box">
+      <h2 data-i18n="ctaTitle">Go deeper — free</h2>
+      <p data-i18n="ctaText">The interactive 12-step checklist, the plain-English Wave 25 explainer, and the one-page bilingual checker.</p>
+      <p>
+        <a href="/zatca-wave-25-checklist.html" data-i18n="ctaLink1">ZATCA Wave 25 readiness checklist</a><br>
+        <a href="/what-is-zatca-phase-2-wave-25.html" data-i18n="ctaLink2">What is ZATCA Phase 2 Wave 25?</a><br>
+        <a href="/zatca-phase-2-readiness-checklist-small-business.html" data-i18n="ctaLink3">Phase 2 readiness checklist — how scoring works</a><br>
+        <a href="https://elsayed9000.gumroad.com/l/okfin" data-i18n="ctaLink4">One-page bilingual Wave 25 checker (free download)</a>
+      </p>
+    </div>
+
+    <h2 data-i18n="sourcesTitle">Sources</h2>
+    <ul>
+      <li><span data-i18n="src1">ZATCA, "E-invoicing integration — Wave 25" announcement, 24 July 2026 (zatca.gov.sa): Wave 25 covers taxpayers whose VAT-subject revenue exceeded SAR 187,500 in 2022, 2023, 2024 or 2025; integrate by 1 February 2027.</span> <a href="https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx">zatca.gov.sa</a></li>
+      <li><span data-i18n="src2">ZATCA, "Cancellation of Fines and Exemption of Financial Penalties Initiative" extended to 31 December 2026 (29 June 2026). This is a general fines initiative, not an e-invoicing-only exemption.</span> <a href="https://zatca.gov.sa/en/MediaCenter/News/Pages/Cancel-Fines-Exemption-of-Financial-Penalties.aspx">zatca.gov.sa</a></li>
+      <li><span data-i18n="src3">Waves 1–24: thresholds, reference years and dates are compiled from ZATCA's wave announcements as published by Hyperp, SmartPro, LookupTax, Ehsebly and Emplotec — all five agree on every row. ZATCA's notification to each taxpayer is the authoritative source for that taxpayer.</span></li>
+      <li><span data-i18n="src4">Correction: some Nexora pages said Wave 25 tests 2022–2024. ZATCA's announcement says 2022, 2023, 2024 or 2025. This checker uses 2022–2025.</span></li>
+      <li><span data-i18n="src5">Wording: ZATCA announced waves 1–16 as "integration from" a date and waves 17–25 as "integrate by" a date. The Arabic announcement of Wave 25 says integration starts from 1 February 2027; the English version says "by no later than 1 February 2027". Either way, be ready before that date.</span></li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff;">Nexora Studio</strong><br>
+      Practical tools. Clearer business decisions.<br>
+      <span class="small" style="color:#9db3a8;">© 2026 Nexora Studio — nexora-tools.com</span>
+    </div>
+    <div>
+      <a href="/zatca-wave-checker.html">ZATCA Wave Checker</a><br>
+      <a href="/zatca-wave-25-checklist.html">ZATCA Wave 25 checklist</a><br>
+      <a href="/what-is-zatca-phase-2-wave-25.html">What is ZATCA Phase 2 Wave 25?</a><br>
+      <a href="/zatca-phase-2-readiness-checklist-small-business.html">Phase 2 readiness checklist</a><br>
+      <a href="/uae-e-invoicing-small-business.html">UAE e-invoicing for small businesses</a><br>
+      <a href="/nexora-questions-answers.html">Questions and answers</a><br>
+      <a href="https://muse.ai/s/global-sme-deadline-calendar-xhs6xwc4xdh09j/B63niyzNul9tuJ8ED__5Kns4CSRAF3Q_Gjs-z590RyE">Free deadline calendar</a><br>
+      <a href="mailto:nexorastudios.sa@gmail.com">nexorastudios.sa@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EMAIL CAPTURE — WIRE-IN (Google Form, created separately)
+   ---------------------------------------------------------------------
+   Fill these in when the Google Form exists. Until then the capture
+   section shows a "not connected yet" note and the result stays visible.
+   - FORM_EMBED_URL: the form's public link (the .../viewform URL).
+   - ENTRY_*: the prefill entry IDs from the form's "Get prefilled link"
+     (the numbers after "entry." — e.g. "1234567890"). Leave as "" until
+     the form exists. Do NOT invent a form URL.
+   The form opens in a new tab with the wave + readiness passed as
+   prefilled parameters.
+   ===================================================================== */
+const FORM_EMBED_URL = "";
+const ENTRY_EMAIL = "";
+const ENTRY_NAME = "";
+const ENTRY_COMPANY = "";
+const ENTRY_WAVE = "";
+const ENTRY_READINESS = "";
+
+/* ZATCA e-invoicing waves 1–25.
+   threshold = VAT-subject revenue ABOVE this amount (SAR).
+   years     = reference years whose revenue counts for that wave.
+   date      = ZATCA's announced date. kind "start" = "integration from"
+               (waves 1–16); kind "deadline" = "integrate by" (waves 17–25).
+   Wave 25 verified directly from zatca.gov.sa (24 July 2026 announcement).
+   Waves 1–24 compiled from ZATCA's wave announcements as published by
+   Hyperp, SmartPro, LookupTax, Ehsebly and Emplotec — all agree on
+   every row. See zatca-wave-checker-SOURCES.md next to this file. */
+const WAVES = [
+  { n: 1,  threshold: 3000000000, years: [2021],               date: "2023-01-01", kind: "start" },
+  { n: 2,  threshold: 500000000,  years: [2021],               date: "2023-07-01", kind: "start" },
+  { n: 3,  threshold: 250000000,  years: [2021, 2022],         date: "2023-10-01", kind: "start" },
+  { n: 4,  threshold: 150000000,  years: [2021, 2022],         date: "2023-11-01", kind: "start" },
+  { n: 5,  threshold: 100000000,  years: [2021, 2022],         date: "2023-12-01", kind: "start" },
+  { n: 6,  threshold: 70000000,   years: [2021, 2022],         date: "2024-01-01", kind: "start" },
+  { n: 7,  threshold: 50000000,   years: [2021, 2022],         date: "2024-02-01", kind: "start" },
+  { n: 8,  threshold: 40000000,   years: [2021, 2022],         date: "2024-03-01", kind: "start" },
+  { n: 9,  threshold: 30000000,   years: [2021, 2022],         date: "2024-06-01", kind: "start" },
+  { n: 10, threshold: 25000000,   years: [2022, 2023],         date: "2024-10-01", kind: "start" },
+  { n: 11, threshold: 15000000,   years: [2022, 2023],         date: "2024-11-01", kind: "start" },
+  { n: 12, threshold: 10000000,   years: [2022, 2023],         date: "2024-12-01", kind: "start" },
+  { n: 13, threshold: 7000000,    years: [2022, 2023],         date: "2025-01-01", kind: "start" },
+  { n: 14, threshold: 5000000,    years: [2022, 2023],         date: "2025-02-01", kind: "start" },
+  { n: 15, threshold: 4000000,    years: [2022, 2023],         date: "2025-03-01", kind: "start" },
+  { n: 16, threshold: 3000000,    years: [2022, 2023],         date: "2025-04-01", kind: "start" },
+  { n: 17, threshold: 2500000,    years: [2022, 2023],         date: "2025-07-31", kind: "deadline" },
+  { n: 18, threshold: 2000000,    years: [2022, 2023],         date: "2025-08-31", kind: "deadline" },
+  { n: 19, threshold: 1750000,    years: [2022, 2023],         date: "2025-09-30", kind: "deadline" },
+  { n: 20, threshold: 1500000,    years: [2022, 2023],         date: "2025-10-31", kind: "deadline" },
+  { n: 21, threshold: 1250000,    years: [2022, 2023, 2024],   date: "2025-11-30", kind: "deadline" },
+  { n: 22, threshold: 1000000,    years: [2022, 2023, 2024],   date: "2025-12-31", kind: "deadline" },
+  { n: 23, threshold: 750000,     years: [2022, 2023, 2024],   date: "2026-03-31", kind: "deadline" },
+  { n: 24, threshold: 375000,     years: [2022, 2023, 2024],   date: "2026-06-30", kind: "deadline" },
+  { n: 25, threshold: 187500,     years: [2022, 2023, 2024, 2025], date: "2027-02-01", kind: "deadline" }
+];
+
+/* Six readiness questions, in priority order. Each maps to the
+   12-step checklist on /zatca-wave-25-checklist.html. */
+const QUIZ = [
+  { step: 4,  fix: "fix1" },
+  { step: 5,  fix: "fix2" },
+  { step: 6,  fix: "fix3" },
+  { step: 7,  fix: "fix4" },
+  { step: 8,  fix: "fix5" },
+  { step: 9,  fix: "fix6" }
+];
+
+const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+const STR = {
+en: {
+  eyebrow: "Free tool · ZATCA Phase 2 e-invoicing",
+  h1: "ZATCA Wave Checker — find your wave and your readiness in 2 minutes",
+  meta: "Published 1 December 2026 · Nexora Studio · Free to use",
+  lede: "Enter your revenue for 2022–2025 and answer six quick questions. The checker tells you which ZATCA e-invoicing wave your business is in, its integration deadline, and a rough readiness score — free, no login, and nothing you type leaves your browser.",
+  langLabel: "Language:",
+  toolTitle: "The checker",
+  partA: "Step 1 — Your revenue (SAR)",
+  partANote: "Use your revenue subject to VAT, from your VAT returns — not profit, and not receipts that are outside VAT. Leave any year blank if you do not have the figure.",
+  y2022: "2022 revenue (SAR)", y2023: "2023 revenue (SAR)", y2024: "2024 revenue (SAR)", y2025: "2025 revenue (SAR)",
+  revPh: "e.g. 250,000",
+  caveat2021: "Waves 1–9 also counted 2021 revenue, which this checker does not ask for. If your 2021 revenue was above a threshold, you may be in an earlier wave — confirm your wave on ZATCA's portal.",
+  partB: "Step 2 — Six quick questions",
+  partBNote: "Answer honestly. These six questions come from our 12-step readiness checklist. The result is a rough estimate, not a compliance verdict.",
+  q1: "Has your invoicing software or POS vendor confirmed in writing that it supports ZATCA Phase 2 integration (Fatoora), clearance and reporting?",
+  q1step: "Checklist step 4",
+  q2: "Have you completed CSID onboarding through ZATCA's Fatoora portal — a compliance CSID for testing, or a production CSID for live invoices?",
+  q2step: "Checklist step 5",
+  q3: "Are your invoice fields mapped to UBL 2.1 — seller and buyer details, VAT numbers, line items, tax amounts, QR code and cryptographic stamp?",
+  q3step: "Checklist step 6",
+  q4: "Have you tested end-to-end in ZATCA's simulation environment — standard invoices cleared, simplified invoices reported, errors fixed?",
+  q4step: "Checklist step 7",
+  q5: "Is your customer and product data clean — complete buyer VAT numbers, consistent names and descriptions?",
+  q5step: "Checklist step 8",
+  q6: "Are the people who issue invoices trained, and do you have a written fallback plan for rejected invoices or a system outage?",
+  q6step: "Checklist steps 9 and 10",
+  yes: "Yes", no: "No",
+  checkBtn: "Check my wave and readiness",
+  needRevenue: "Enter at least one year's revenue to check your wave.",
+  resultTitle: "Your result",
+  waveTitle: "You are in Wave {n}",
+  waveLine: "Your {year} revenue of SAR {rev} is above the Wave {n} threshold of SAR {thr}.",
+  waveDeadline: "Integrate by {date} — {days} days from today.",
+  waveDeadlinePast: "The deadline was {date} — {days} days ago.",
+  waveStart: "Integration from {date}.",
+  waveStartPast: "Integration started on {date} — if you were in this wave, you should already be integrated.",
+  noWaveTitle: "No wave applies yet",
+  noWaveLine: "Your highest entered revenue is SAR {rev} — below the lowest threshold of SAR 187,500 (Wave 25).",
+  noWaveNext: "Phase 1 still applies: your invoices must be electronic. ZATCA may announce further waves — check the wave table below and your ZATCA notices.",
+  readyTitle: "Your rough readiness: {pct}%",
+  bandReady: "Ready to go live — confirm the details on ZATCA's portal before you switch on.",
+  bandWay: "On your way — a few important items remain.",
+  bandWork: "Work to do — start with the items below.",
+  bandStart: "Just starting — the items below are your first steps.",
+  missingTitle: "Most important missing items",
+  fix1: "Ask your vendor in writing whether the system supports Phase 2 integration.",
+  fix2: "Start CSID onboarding on ZATCA's Fatoora portal (compliance CSID first, for testing).",
+  fix3: "Map every required invoice field to UBL 2.1, including the QR code and cryptographic stamp.",
+  fix4: "Run test invoices in the simulation environment and fix every error before going live.",
+  fix5: "Clean your customer and product data — complete VAT numbers and consistent names.",
+  fix6: "Train the people who issue invoices and write down what to do when an invoice is rejected.",
+  quizPrompt: "Answer the six questions above to see your rough readiness score.",
+  nextTitle: "What to do next",
+  nextW25a: "Confirm your wave on ZATCA's portal — ZATCA notifies each taxpayer directly.",
+  nextW25b: "Ask your software vendor in writing: does it support Phase 2 integration?",
+  nextW25c: "Start CSID onboarding now — and aim to be live before 31 December 2026, while the fines-cancellation initiative still applies.",
+  nextPastA: "Your date has passed. Check your ZATCA notices — if you were in this wave, you should already be integrated.",
+  nextPastB: "If you are not integrated, talk to your accountant now — do not wait for a reminder.",
+  capTitle: "Send me my result + the readiness checklist",
+  capText: "We will email your wave, your readiness score and the 12-step checklist. Your revenue figures stay in this browser — only the details you type below are sent.",
+  capEmailPh: "Your email",
+  capNamePh: "Your name (optional)",
+  capCompanyPh: "Company (optional)",
+  capBtn: "Send my result",
+  capPrivacy: "One email with your result and the checklist. No spam, and we never sell your details.",
+  capNotReady: "Email capture is not connected yet — the form is being set up. Your result is above, and you can use the free checklist meanwhile.",
+  capOpened: "The form opened in a new tab — your wave and readiness score were filled in for you.",
+  upsellTitle: "Want help getting it done?",
+  upsellSprint: "48-Hour ZATCA Readiness Sprint — $299",
+  upsellDiag: "ISO Readiness Diagnostic — $649",
+  howTitle: "How the checker decides your wave",
+  howP1: "ZATCA announced 25 waves. Each wave covers taxpayers whose VAT-subject revenue exceeded a threshold in any of its reference years. The checker tests your revenue against the waves in order, from the highest threshold down — the first wave you match is your wave.",
+  howP2: "Two things about the dates: waves 1–16 were announced as \"integration from\" a date; waves 17–25 as \"integrate by\" a date. The table below uses ZATCA's own wording for each wave.",
+  thWave: "Wave", thThr: "Threshold (VAT-subject revenue above)", thYears: "Revenue years", thDate: "Integration date",
+  kindFrom: "from {date}", kindBy: "by {date}",
+  faqTitle: "Questions",
+  faq1q: "Is this an official ZATCA tool?",
+  faq1a: "No. This is a free readiness aid from Nexora Studio. It gives an estimate from the figures you enter and the public wave table. ZATCA's own portal and the notification it sends you are the authoritative source for your wave and deadline.",
+  faq2q: "What revenue counts?",
+  faq2a: "Your revenue subject to VAT — the figure from your VAT returns. Not profit, and not receipts that are outside VAT. If you are unsure, ask your accountant.",
+  faq3q: "My revenue is below SAR 187,500. What does that mean?",
+  faq3a: "No wave applies to you yet — Wave 25 is the lowest threshold so far. Phase 1 still applies: your invoices must be electronic. ZATCA may announce further waves, so check again if your revenue grows.",
+  faq4q: "My 2021 revenue was high. Does the checker miss it?",
+  faq4a: "Yes — this checker only asks for 2022–2025. Waves 1–9 also counted 2021 revenue. If your 2021 revenue was above a threshold, you may be in an earlier wave than the checker shows. Confirm your wave on ZATCA's portal.",
+  faq5q: "What does the readiness % mean?",
+  faq5a: "It is a rough estimate from six questions — one point per \"yes\". It is not a compliance verdict, not ZATCA approval and not tax advice. The full 12-step checklist on this site gives a more detailed picture.",
+  discTitle: "Important",
+  discText: "This checker gives an estimate, not a compliance verdict. It is not ZATCA approval, not legal advice and not tax advice. ZATCA's portal and the notification it sends you are the authoritative source for your wave and deadline. If your figures are uncertain, ask your accountant.",
+  ctaTitle: "Go deeper — free",
+  ctaText: "The interactive 12-step checklist, the plain-English Wave 25 explainer, and the one-page bilingual checker.",
+  ctaLink1: "ZATCA Wave 25 readiness checklist",
+  ctaLink2: "What is ZATCA Phase 2 Wave 25?",
+  ctaLink3: "Phase 2 readiness checklist — how scoring works",
+  ctaLink4: "One-page bilingual Wave 25 checker (free download)",
+  sourcesTitle: "Sources",
+  src1: "ZATCA, \"E-invoicing integration — Wave 25\" announcement, 24 July 2026 (zatca.gov.sa): Wave 25 covers taxpayers whose VAT-subject revenue exceeded SAR 187,500 in 2022, 2023, 2024 or 2025; integrate by 1 February 2027.",
+  src2: "ZATCA, \"Cancellation of Fines and Exemption of Financial Penalties Initiative\" extended to 31 December 2026 (29 June 2026). This is a general fines initiative, not an e-invoicing-only exemption.",
+  src3: "Waves 1–24: thresholds, reference years and dates are compiled from ZATCA's wave announcements as published by Hyperp, SmartPro, LookupTax, Ehsebly and Emplotec — all five agree on every row. ZATCA's notification to each taxpayer is the authoritative source for that taxpayer.",
+  src4: "Correction: some Nexora pages said Wave 25 tests 2022–2024. ZATCA's announcement says 2022, 2023, 2024 or 2025. This checker uses 2022–2025.",
+  src5: "Wording: ZATCA announced waves 1–16 as \"integration from\" a date and waves 17–25 as \"integrate by\" a date. The Arabic announcement of Wave 25 says integration starts from 1 February 2027; the English version says \"by no later than 1 February 2027\". Either way, be ready before that date.",
+  waveNone: "No wave yet",
+  waveVal: "Wave {n}"
+},
+ar: {
+  eyebrow: "أداة مجانية · الفوترة الإلكترونية — المرحلة الثانية من زاتكا",
+  h1: "حاسبة موجة زاتكا — اعرف موجتك ومدى جاهزيتك في دقيقتين",
+  meta: "نُشرت في 1 ديسمبر 2026 · نيكسورا ستوديو · مجانية للاستخدام",
+  lede: "أدخل إيراداتك لسنوات 2022–2025 وأجب عن ستة أسئلة سريعة. تخبرك الحاسبة بأي موجة من موجات الفوترة الإلكترونية تنتمي إليها منشأتك، وبالموعد النهائي للربط، وبتقدير تقريبي لجاهزيتك — مجانًا، بدون تسجيل دخول، ولا يغادر ما تكتبه متصفحك.",
+  langLabel: "اللغة:",
+  toolTitle: "الحاسبة",
+  partA: "الخطوة 1 — إيراداتك (بالريال السعودي)",
+  partANote: "استخدم إيراداتك الخاضعة لضريبة القيمة المضافة من إقراراتك الضريبية — وليس الربح، وليس المقبوضات غير الخاضعة للضريبة. اترك أي سنة فارغة إذا لم يتوفر لديك الرقم.",
+  y2022: "إيرادات 2022 (ر.س.)", y2023: "إيرادات 2023 (ر.س.)", y2024: "إيرادات 2024 (ر.س.)", y2025: "إيرادات 2025 (ر.س.)",
+  revPh: "مثال: 250,000",
+  caveat2021: "الموجات 1–9 احتسبت أيضًا إيرادات 2021، وهي سنة لا تسأل عنها هذه الحاسبة. إذا كانت إيراداتك في 2021 أعلى من الحد، فقد تكون في موجة أسبق — تأكد من موجتك على بوابة زاتكا.",
+  partB: "الخطوة 2 — ستة أسئلة سريعة",
+  partBNote: "أجب بصدق. هذه الأسئلة الستة مأخوذة من قائمة الجاهزية المكوّنة من 12 خطوة. والنتيجة تقدير تقريبي، وليست حكمًا على الامتثال.",
+  q1: "هل أكّد مورّد برنامج الفوترة أو نقاط البيع كتابةً أنه يدعم الربط مع المرحلة الثانية من زاتكا (فاتورة)، بما في ذلك التخليص والإبلاغ؟",
+  q1step: "الخطوة 4 من قائمة الجاهزية",
+  q2: "هل أكملت التسجيل للحصول على المعرف المشفّر (CSID) عبر بوابة فاتورة — معرف الامتثال للاختبار، أو معرف الإنتاج للفواتير الفعلية؟",
+  q2step: "الخطوة 5 من قائمة الجاهزية",
+  q3: "هل تمت مطابقة حقول فواتيرك مع صيغة UBL 2.1 — بيانات البائع والمشتري، وأرقام الضريبة، وبنود الفاتورة، ومبالغ الضريبة، ورمز الاستجابة السريعة (QR)، والختم المشفّر؟",
+  q3step: "الخطوة 6 من قائمة الجاهزية",
+  q4: "هل اختبرت العملية كاملة في بيئة المحاكاة لدى زاتكا — تخليص الفواتير الضريبية، والإبلاغ عن الفواتير المبسطة، وإصلاح الأخطاء؟",
+  q4step: "الخطوة 7 من قائمة الجاهزية",
+  q5: "هل بيانات عملائك ومنتجاتك نظيفة — أرقام ضريبية مكتملة للمشترين، وأسماء وأوصاف متسقة؟",
+  q5step: "الخطوة 8 من قائمة الجاهزية",
+  q6: "هل تم تدريب الموظفين الذين يصدرون الفواتير، وهل لديك خطة بديلة مكتوبة للفواتير المرفوضة أو تعطل النظام؟",
+  q6step: "الخطوتان 9 و10 من قائمة الجاهزية",
+  yes: "نعم", no: "لا",
+  checkBtn: "اعرف موجتي وجاهزيتي",
+  needRevenue: "أدخل إيرادات سنة واحدة على الأقل لمعرفة موجتك.",
+  resultTitle: "نتيجتك",
+  waveTitle: "أنت في الموجة {n}",
+  waveLine: "إيراداتك في {year} البالغة {rev} ريال أعلى من حد الموجة {n} وهو {thr} ريال.",
+  waveDeadline: "الربط قبل {date} — تبقّى {days} يومًا من اليوم.",
+  waveDeadlinePast: "انتهى الموعد في {date} — قبل {days} يومًا.",
+  waveStart: "الربط ابتداءً من {date}.",
+  waveStartPast: "بدأ الربط في {date} — إذا كنت في هذه الموجة، فيجب أن تكون قد ربطت نظامك بالفعل.",
+  noWaveTitle: "لا تنطبق عليك أي موجة بعد",
+  noWaveLine: "أعلى إيراد أدخلته هو {rev} ريال — أقل من أدنى حد وهو 187,500 ريال (الموجة 25).",
+  noWaveNext: "تظل المرحلة الأولى سارية: يجب أن تكون فواتيرك إلكترونية. وقد تعلن زاتكا موجات جديدة — راجع جدول الموجات أدناه وإشعارات زاتكا.",
+  readyTitle: "تقدير جاهزيتك التقريبي: {pct}٪",
+  bandReady: "جاهز للانطلاق — تأكد من التفاصيل على بوابة زاتكا قبل التفعيل.",
+  bandWay: "في الطريق — تبقّى عدد قليل من العناصر المهمة.",
+  bandWork: "يوجد عمل يجب إنجازه — ابدأ بالعناصر أدناه.",
+  bandStart: "في البداية — العناصر أدناه هي خطواتك الأولى.",
+  missingTitle: "أهم العناصر الناقصة",
+  fix1: "اسأل مورّدك كتابةً عما إذا كان النظام يدعم الربط مع المرحلة الثانية.",
+  fix2: "ابدأ التسجيل للحصول على المعرف المشفّر (CSID) على بوابة فاتورة (معرف الامتثال أولًا، للاختبار).",
+  fix3: "طابق جميع حقول الفواتير المطلوبة مع صيغة UBL 2.1، بما في ذلك رمز QR والختم المشفّر.",
+  fix4: "نفّذ فواتير تجريبية في بيئة المحاكاة وأصلح جميع الأخطاء قبل الانطلاق.",
+  fix5: "نظّف بيانات عملائك ومنتجاتك — أرقام ضريبية مكتملة وأسماء متسقة.",
+  fix6: "درّب الموظفين الذين يصدرون الفواتير واكتب ما يجب فعله عند رفض فاتورة.",
+  quizPrompt: "أجب عن الأسئلة الستة أعلاه لعرض تقدير جاهزيتك التقريبي.",
+  nextTitle: "ما الذي تفعله بعد ذلك",
+  nextW25a: "تأكد من موجتك على بوابة زاتكا — فزاتكا تُشعر كل مكلّف مباشرة.",
+  nextW25b: "اسأل مورّد برنامجك كتابةً: هل يدعم الربط مع المرحلة الثانية؟",
+  nextW25c: "ابدأ التسجيل للحصول على المعرف المشفّر الآن — واستهدف أن تكون جاهزًا قبل 31 ديسمبر 2026، بينما لا تزال مبادرة إلغاء الغرامات سارية.",
+  nextPastA: "انتهى موعدك. راجع إشعارات زاتكا — إذا كنت في هذه الموجة، فيجب أن تكون قد ربطت نظامك بالفعل.",
+  nextPastB: "إذا لم تكن قد ربطت نظامك، فتحدث مع محاسبك الآن — ولا تنتظر تذكيرًا.",
+  capTitle: "أرسل لي نتيجتي + قائمة الجاهزية",
+  capText: "سنرسل إليك عبر البريد موجتك ودرجة جاهزيتك وقائمة الجاهزية المكوّنة من 12 خطوة. وتبقى أرقام إيراداتك في متصفحك — ولا يُرسل إلا ما تكتبه أدناه.",
+  capEmailPh: "بريدك الإلكتروني",
+  capNamePh: "اسمك (اختياري)",
+  capCompanyPh: "المنشأة (اختياري)",
+  capBtn: "أرسل نتيجتي",
+  capPrivacy: "رسالة واحدة فيها نتيجتك وقائمة الجاهزية. بدون إزعاج، ولا نبيع بياناتك أبدًا.",
+  capNotReady: "لم يتم ربط التقاط البريد بعد — النموذج قيد الإعداد. نتيجتك أعلاه، ويمكنك استخدام قائمة الجاهزية المجانية في هذه الأثناء.",
+  capOpened: "فُتح النموذج في تبويب جديد — وقد تم تعبئة موجتك ودرجة جاهزيتك فيه.",
+  upsellTitle: "هل تريد مساعدة في إنجاز ذلك؟",
+  upsellSprint: "سباق جاهزية زاتكا في 48 ساعة — 299 دولارًا",
+  upsellDiag: "تشخيص الجاهزية للآيزو — 649 دولارًا",
+  howTitle: "كيف تحدد الحاسبة موجتك",
+  howP1: "أعلنت زاتكا 25 موجة. وتشمل كل موجة المكلفين الذين تجاوزت إيراداتهم الخاضعة للضريبة حدًّا معينًا في أي سنة من سنواتها المرجعية. وتختبر الحاسبة إيراداتك مقابل الموجات بالترتيب، من أعلى حد إلى أدناه — وأول موجة تنطبق عليك هي موجتك.",
+  howP2: "ملاحظتان عن التواريخ: أُعلنت الموجات 1–16 بصيغة «الربط ابتداءً من» تاريخ معين، والموجات 17–25 بصيغة «الربط قبل» تاريخ معين. ويستخدم الجدول أدناه صياغة زاتكا نفسها لكل موجة.",
+  thWave: "الموجة", thThr: "الحد (إيرادات خاضعة للضريبة تتجاوز)", thYears: "سنوات الإيراد", thDate: "تاريخ الربط",
+  kindFrom: "ابتداءً من {date}", kindBy: "قبل {date}",
+  faqTitle: "أسئلة شائعة",
+  faq1q: "هل هذه أداة رسمية من زاتكا؟",
+  faq1a: "لا. هذه أداة مجانية للمساعدة في الجاهزية من نيكسورا ستوديو. وهي تعطي تقديرًا بناءً على الأرقام التي تدخلها وجدول الموجات المعلن. وبوابة زاتكا والإشعار الذي ترسله إليك هما المصدران المعتمدان لموجتك وموعدك النهائي.",
+  faq2q: "ما الإيرادات التي تُحتسب؟",
+  faq2a: "إيراداتك الخاضعة لضريبة القيمة المضافة — الرقم الوارد في إقراراتك الضريبية. وليس الربح، وليست المقبوضات غير الخاضعة للضريبة. وإذا لم تكن متأكدًا، فاسأل محاسبك.",
+  faq3q: "إيراداتي أقل من 187,500 ريال. ماذا يعني ذلك؟",
+  faq3a: "لا تنطبق عليك أي موجة بعد — فالموجة 25 هي أدنى حد حتى الآن. وتظل المرحلة الأولى سارية: يجب أن تكون فواتيرك إلكترونية. وقد تعلن زاتكا موجات جديدة، فأعد التحقق إذا نمت إيراداتك.",
+  faq4q: "كانت إيراداتي في 2021 مرتفعة. هل تفوت الحاسبة ذلك؟",
+  faq4a: "نعم — فهذه الحاسبة تسأل عن 2022–2025 فقط. والموجات 1–9 احتسبت أيضًا إيرادات 2021. فإذا كانت إيراداتك في 2021 أعلى من الحد، فقد تكون في موجة أسبق مما تظهره الحاسبة. تأكد من موجتك على بوابة زاتكا.",
+  faq5q: "ماذا تعني نسبة الجاهزية؟",
+  faq5a: "إنها تقدير تقريبي من ستة أسئلة — نقطة واحدة لكل إجابة «نعم». وهي ليست حكمًا على الامتثال، ولا موافقة من زاتكا، ولا استشارة ضريبية. وقائمة الجاهزية المكوّنة من 12 خطوة على هذا الموقع تعطي صورة أكثر تفصيلًا.",
+  discTitle: "مهم",
+  discText: "تعطي هذه الحاسبة تقديرًا، وليست حكمًا على الامتثال. وهي ليست موافقة من زاتكا، ولا استشارة قانونية، ولا استشارة ضريبية. وبوابة زاتكا والإشعار الذي ترسله إليك هما المصدران المعتمدان لموجتك وموعدك النهائي. وإذا كانت أرقامك غير مؤكدة، فاسأل محاسبك.",
+  ctaTitle: "تعمّق أكثر — مجانًا",
+  ctaText: "قائمة الجاهزية التفاعلية المكوّنة من 12 خطوة، وشرح الموجة 25 بلغة بسيطة، والحاسبة المختصرة ثنائية اللغة من صفحة واحدة.",
+  ctaLink1: "قائمة جاهزية الموجة 25 من زاتكا",
+  ctaLink2: "ما المرحلة الثانية من زاتكا — الموجة 25؟",
+  ctaLink3: "قائمة جاهزية المرحلة الثانية — كيف يعمل التقييم",
+  ctaLink4: "حاسبة الموجة 25 المختصرة ثنائية اللغة (تنزيل مجاني)",
+  sourcesTitle: "المصادر",
+  src1: "زاتكا، إعلان «الربط بالفوترة الإلكترونية — الموجة 25»، 24 يوليو 2026 (zatca.gov.sa): تشمل الموجة 25 المكلفين الذين تجاوزت إيراداتهم الخاضعة للضريبة 187,500 ريال في 2022 أو 2023 أو 2024 أو 2025؛ والربط قبل 1 فبراير 2027.",
+  src2: "زاتكا، «مبادرة إلغاء الغرامات والإعفاء من العقوبات المالية» ممددة حتى 31 ديسمبر 2026 (29 يونيو 2026). وهذه مبادرة عامة للغرامات، وليست إعفاءً خاصًا بالفوترة الإلكترونية فقط.",
+  src3: "الموجات 1–24: الحدود وسنوات الإيراد والتواريخ مأخوذة من إعلانات زاتكا عن الموجات كما نشرتها Hyperp وSmartPro وLookupTax وEhsebly وEmplotec — وكلها متفقة على كل صف. وإشعار زاتكا لكل مكلّف هو المصدر المعتمد لذلك المكلّف.",
+  src4: "تصحيح: ذكرت بعض صفحات نيكسورا أن الموجة 25 تختبر سنوات 2022–2024. ويقول إعلان زاتكا 2022 أو 2023 أو 2024 أو 2025. وتستخدم هذه الحاسبة سنوات 2022–2025.",
+  src5: "الصياغة: أعلنت زاتكا الموجات 1–16 بصيغة «الربط ابتداءً من» تاريخ معين، والموجات 17–25 بصيغة «الربط قبل» تاريخ معين. ويقول الإعلان العربي للموجة 25 إن الربط يبدأ من 1 فبراير 2027، بينما تقول النسخة الإنجليزية «في موعد أقصاه 1 فبراير 2027». وفي الحالتين، كن جاهزًا قبل ذلك التاريخ.",
+  waveNone: "لا موجة بعد",
+  waveVal: "الموجة {n}"
+}
+};
+
+let lang = "en";
+let lastResult = null; /* { wave: number|null, readiness: number|null } — for the form prefill */
+
+function t(key) {
+  return (STR[lang] && STR[lang][key] !== undefined) ? STR[lang][key] : (STR.en[key] !== undefined ? STR.en[key] : key);
+}
+function fmt(template, vars) {
+  return template.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : "{" + k + "}"; });
+}
+function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+function fmtDate(iso) {
+  var d = new Date(iso + "T00:00:00");
+  if (lang === "ar") return d.getDate() + " " + MONTHS_AR[d.getMonth()] + " " + d.getFullYear();
+  return d.getDate() + " " + MONTHS_EN[d.getMonth()].slice(0, 3) + " " + d.getFullYear();
+}
+function daysUntil(iso) {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var d = new Date(iso + "T00:00:00");
+  return Math.round((d - today) / 86400000);
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* Find the first (earliest) wave the revenue matches.
+   rev: {2022: n, 2023: n, 2024: n, 2025: n} — missing years are undefined.
+   A wave matches when ANY of its reference years has revenue ABOVE the
+   threshold (strictly greater — "exceeded"). Waves are ordered by
+   threshold descending, so the first match is the earliest wave. */
+function findWave(rev) {
+  for (var i = 0; i < WAVES.length; i++) {
+    var w = WAVES[i];
+    for (var j = 0; j < w.years.length; j++) {
+      var y = w.years[j];
+      if (rev[y] !== undefined && rev[y] > w.threshold) return { wave: w, year: y };
+    }
+  }
+  return null;
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  var article = document.getElementById("article");
+  article.lang = l;
+  article.dir = (l === "ar") ? "rtl" : "ltr";
+  document.getElementById("btnEn").classList.toggle("active", l === "en");
+  document.getElementById("btnAr").classList.toggle("active", l === "ar");
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
+  renderWaveTable();
+  if (lastResult) renderResult(); /* re-render the result in the new language */
+}
+
+function renderWaveTable() {
+  var html = "<thead><tr><th>" + esc(t("thWave")) + "</th><th>" + esc(t("thThr")) + "</th><th>" + esc(t("thYears")) + "</th><th>" + esc(t("thDate")) + "</th></tr></thead><tbody>";
+  WAVES.forEach(function (w) {
+    var years = (lang === "ar") ? w.years.join(" أو ") : w.years.join(", ").replace(/, (\d+)$/, " or $1");
+    var thr = (lang === "ar") ? fmtNum(w.threshold) + " ر.س." : "SAR " + fmtNum(w.threshold);
+    var dateTxt = (w.kind === "deadline") ? fmt(t("kindBy"), { date: fmtDate(w.date) }) : fmt(t("kindFrom"), { date: fmtDate(w.date) });
+    html += '<tr' + (w.n === 25 ? ' class="hl"' : "") + '><td>' + w.n + "</td><td>" + thr + "</td><td>" + years + "</td><td>" + esc(dateTxt) + "</td></tr>";
+  });
+  html += "</tbody>";
+  document.getElementById("waveTable").innerHTML = html;
+}
+
+function waveDateLine(w) {
+  var d = daysUntil(w.date);
+  if (w.kind === "deadline") {
+    return d >= 0 ? fmt(t("waveDeadline"), { date: fmtDate(w.date), days: d })
+                  : fmt(t("waveDeadlinePast"), { date: fmtDate(w.date), days: -d });
+  }
+  return d >= 0 ? fmt(t("waveStart"), { date: fmtDate(w.date) })
+                : fmt(t("waveStartPast"), { date: fmtDate(w.date) });
+}
+
+function compute() {
+  var rev = {}, any = false;
+  [2022, 2023, 2024, 2025].forEach(function (y) {
+    var raw = document.getElementById("rev" + y).value.trim().replace(/,/g, "");
+    var n = (raw === "") ? null : Number(raw);
+    if (n !== null && !isNaN(n) && n >= 0) { rev[y] = n; any = true; }
+  });
+  var result = document.getElementById("result");
+  if (!any) {
+    result.hidden = false;
+    result.innerHTML = '<div class="result-box warn"><p style="margin:0;font-weight:700;">' + esc(t("needRevenue")) + "</p></div>";
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+  var match = findWave(rev);
+  var answers = [], allAnswered = true, yesCount = 0;
+  for (var i = 1; i <= 6; i++) {
+    var sel = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!sel) { allAnswered = false; answers.push(null); }
+    else { var v = (sel.value === "1"); answers.push(v); if (v) yesCount++; }
+  }
+  lastResult = {
+    rev: rev,
+    match: match,
+    answers: answers,
+    allAnswered: allAnswered,
+    readiness: allAnswered ? Math.round(yesCount / 6 * 100) : null
+  };
+  renderResult();
+}
+
+function renderResult() {
+  var r = lastResult;
+  if (!r) return;
+  var html = "<h2>" + esc(t("resultTitle")) + "</h2>";
+
+  /* --- Part A: wave --- */
+  if (r.match) {
+    var w = r.match.wave;
+    html += '<div class="result-box"><p class="big">' + esc(fmt(t("waveTitle"), { n: w.n })) + "</p>";
+    html += "<p>" + esc(fmt(t("waveLine"), { year: r.match.year, rev: fmtNum(r.rev[r.match.year]), n: w.n, thr: fmtNum(w.threshold) })) + "</p>";
+    html += "<p>" + esc(waveDateLine(w)) + "</p>";
+    if (w.n <= 9) html += '<p class="small">' + esc(t("caveat2021")) + "</p>";
+    html += "</div>";
+  } else {
+    var maxRev = Math.max(r.rev[2022] || 0, r.rev[2023] || 0, r.rev[2024] || 0, r.rev[2025] || 0);
+    html += '<div class="result-box warn"><p class="big">' + esc(t("noWaveTitle")) + "</p>";
+    html += "<p>" + esc(fmt(t("noWaveLine"), { rev: fmtNum(maxRev) })) + "</p>";
+    html += "<p>" + esc(t("noWaveNext")) + "</p>";
+    html += '<p class="small">' + esc(t("caveat2021")) + "</p></div>";
+  }
+
+  /* --- Part B: readiness --- */
+  if (r.allAnswered) {
+    var pct = r.readiness;
+    var band = (pct === 100) ? t("bandReady") : (pct >= 67) ? t("bandWay") : (pct >= 33) ? t("bandWork") : t("bandStart");
+    html += '<div class="result-box"><p class="big">' + esc(fmt(t("readyTitle"), { pct: pct })) + "</p>";
+    html += "<p>" + esc(band) + "</p>";
+    var missing = [];
+    r.answers.forEach(function (a, idx) { if (a === false) missing.push(idx); });
+    if (missing.length > 0) {
+      html += "<p><strong>" + esc(t("missingTitle")) + ":</strong></p><ol class=\"missing-list\">";
+      missing.slice(0, 3).forEach(function (idx) {
+        html += "<li>" + esc(t(QUIZ[idx].fix)) + "</li>";
+      });
+      html += "</ol>";
+    }
+    html += "</div>";
+  } else {
+    html += '<div class="result-box warn"><p style="margin:0;">' + esc(t("quizPrompt")) + "</p></div>";
+  }
+
+  /* --- Next steps --- */
+  html += "<h3>" + esc(t("nextTitle")) + "</h3><ul>";
+  if (r.match && r.match.wave.n === 25) {
+    html += "<li>" + esc(t("nextW25a")) + "</li><li>" + esc(t("nextW25b")) + "</li><li>" + esc(t("nextW25c")) + "</li>";
+  } else if (r.match) {
+    html += "<li>" + esc(t("nextPastA")) + "</li><li>" + esc(t("nextPastB")) + "</li>";
+  } else {
+    html += "<li>" + esc(t("noWaveNext")) + "</li>";
+  }
+  html += "</ul>";
+
+  /* --- Part C: email capture (result first, never gated) --- */
+  html += '<div class="capture"><h3>' + esc(t("capTitle")) + "</h3>";
+  html += "<p>" + esc(t("capText")) + "</p>";
+  html += '<form id="captureForm"><input type="email" id="capEmail" required placeholder="' + esc(t("capEmailPh")) + '" autocomplete="email">'
+    + '<input type="text" id="capName" placeholder="' + esc(t("capNamePh")) + '" autocomplete="name">'
+    + '<input type="text" id="capCompany" placeholder="' + esc(t("capCompanyPh")) + '" autocomplete="organization">'
+    + '<button type="submit">' + esc(t("capBtn")) + "</button></form>";
+  html += '<p class="small">' + esc(t("capPrivacy")) + '</p><p class="cap-status" id="capStatus" hidden></p></div>';
+
+  /* --- Upsell --- */
+  html += '<div class="upsell"><strong>' + esc(t("upsellTitle")) + "</strong> "
+    + '<a class="btn" href="https://payhip.com/b/M32p5">' + esc(t("upsellSprint")) + "</a> "
+    + '<a class="btn btn-ghost" href="https://payhip.com/b/h2Pyk">' + esc(t("upsellDiag")) + "</a></div>";
+
+  var result = document.getElementById("result");
+  result.hidden = false;
+  result.innerHTML = html;
+  document.getElementById("captureForm").addEventListener("submit", onCaptureSubmit);
+  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function onCaptureSubmit(e) {
+  e.preventDefault();
+  var status = document.getElementById("capStatus");
+  status.hidden = false;
+  if (!FORM_EMBED_URL) {
+    status.textContent = t("capNotReady");
+    return;
+  }
+  var email = document.getElementById("capEmail").value.trim();
+  var name = document.getElementById("capName").value.trim();
+  var company = document.getElementById("capCompany").value.trim();
+  var waveVal = lastResult && lastResult.match ? fmt(t("waveVal"), { n: lastResult.match.wave.n }) : t("waveNone");
+  var readVal = (lastResult && lastResult.readiness !== null) ? lastResult.readiness + "%" : "";
+  var params = new URLSearchParams();
+  params.set("usp", "pp_url");
+  if (ENTRY_EMAIL) params.set("entry." + ENTRY_EMAIL, email);
+  if (ENTRY_NAME && name) params.set("entry." + ENTRY_NAME, name);
+  if (ENTRY_COMPANY && company) params.set("entry." + ENTRY_COMPANY, company);
+  if (ENTRY_WAVE) params.set("entry." + ENTRY_WAVE, waveVal);
+  if (ENTRY_READINESS && readVal) params.set("entry." + ENTRY_READINESS, readVal);
+  var url = FORM_EMBED_URL + (FORM_EMBED_URL.indexOf("?") === -1 ? "?" : "&") + params.toString();
+  window.open(url, "_blank");
+  status.textContent = t("capOpened");
+}
+
+renderWaveTable();
+</script>
+
+</body>
+</html>
