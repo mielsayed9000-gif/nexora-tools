@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عدّاد دعم الأجور + التقارير الشهرية — مثال عملي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23fff' font-family='Arial'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f4f6f8; color: #1f2937; margin: 0; padding: 20px; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 22px 0 10px; }
+  .sub { color: #6b7280; font-size: 14px; margin-bottom: 16px; line-height: 1.8; }
+  .demo-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab-btn { background: #fff; color: #1f2937; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: #111827; color: #fff; border-color: #111827; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #e5e7eb; }
+  .card .n { font-size: 24px; font-weight: 800; }
+  .card .l { font-size: 13px; color: #6b7280; }
+  .card.green .n { color: #15803d; } .card.amber .n { color: #b45309; }
+  .card.blue .n { color: #1d4ed8; } .card.grey .n { color: #4b5563; }
+  .card.red .n { color: #b91c1c; } .card.dark .n { color: #111827; }
+  .banner { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 15px; line-height: 1.9; }
+  .banner b { color: #92400e; }
+  .banner .bad { color: #991b1b; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid #e5e7eb; text-align: right; font-size: 14px; vertical-align: top; }
+  th { background: #111827; color: #fff; }
+  tr:last-child td { border-bottom: none; }
+  tfoot td { font-weight: 800; background: #f9fafb; }
+  .small { font-size: 12px; color: #6b7280; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill.ready { background: #dcfce7; color: #166534; }
+  .pill.soon { background: #fef3c7; color: #92400e; }
+  .pill.soon2 { background: #ffedd5; color: #9a3412; }
+  .pill.urgent { background: #fee2e2; color: #991b1b; }
+  .pill.wait { background: #dbeafe; color: #1e40af; }
+  .pill.added { background: #e5e7eb; color: #374151; }
+  .pill.left { background: #fee2e2; color: #991b1b; }
+  .pill.rejected { background: #fee2e2; color: #991b1b; }
+  .pill.removed { background: #ffedd5; color: #9a3412; }
+  .pill.missed { background: #7f1d1d; color: #fff; }
+  button { background: #15803d; color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  button:disabled { background: #d1d5db; cursor: default; }
+  button.secondary { background: #111827; }
+  button.plain { background: #fff; color: #1f2937; border: 1px solid #d1d5db; }
+  .note { margin-top: 14px; font-size: 13px; color: #6b7280; line-height: 1.9; }
+  .warn { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.9; }
+  .riskbox { background: #fff7ed; border: 1px solid #fdba74; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.9; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .filters label { font-size: 12px; color: #6b7280; display: block; margin-bottom: 4px; }
+  .filters select { font-family: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+  .detail3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .dbox { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.9; }
+  .dbox h3 { margin: 0 0 6px; font-size: 15px; }
+  .dbox.ok h3 { color: #166534; } .dbox.warnbox h3 { color: #9a3412; } .dbox.badbox h3 { color: #991b1b; }
+  .importbox { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-top: 18px; }
+  .importbox textarea { width: 100%; min-height: 90px; font-family: inherit; font-size: 13px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; direction: rtl; }
+  .err { color: #991b1b; font-size: 13px; line-height: 1.9; margin-top: 8px; white-space: pre-line; }
+  .okmsg { color: #166534; font-size: 13px; margin-top: 8px; }
+  .amt { font-weight: 700; white-space: nowrap; }
+  .neg { color: #b91c1c; font-weight: 800; }
+  .pos { color: #15803d; font-weight: 800; }
+  @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } .detail3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="demo-badge">بيانات تجريبية — أسماء وتواريخ ومبالغ افتراضية للعرض فقط</span>
+  <h1>عدّاد دعم الأجور + التقارير الشهرية (صندوق تنمية الموارد البشرية)</h1>
+  <p class="sub">القاعدة: يوم التسجيل في التأمينات الاجتماعية = <b>اليوم الأول</b>. الموظف السعودي يصبح مؤهلًا للإضافة للدعم من <b>اليوم 91</b>، وآخر مهلة للتقديم هي <b>اليوم 180</b> — أي تأخير بعد اليوم 180 يعني خسارة الدعم كاملًا. اليوم: <b id="today"></b></p>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtnCounter">عدّاد الأهلية</button>
+    <button class="tab-btn" id="tabBtnReports">التقارير الشهرية</button>
+  </div>
+
+  <!-- ======================= TAB 1: COUNTER ======================= -->
+  <div id="tabCounter">
+    <div class="cards">
+      <div class="card green"><div class="n" id="cReady">0</div><div class="l">جاهز للإضافة الآن</div></div>
+      <div class="card amber"><div class="n" id="cSoon">0</div><div class="l">يقترب (أقل من 10 أيام للاستحقاق)</div></div>
+      <div class="card blue"><div class="n" id="cWait">0</div><div class="l">بانتظار اكتمال 90 يومًا</div></div>
+      <div class="card grey"><div class="n" id="cAdded">0</div><div class="l">مسجَّل محليًا كمضاف</div></div>
+      <div class="card red"><div class="n" id="cMissed">0</div><div class="l">فاتت المهلة — خسر الدعم</div></div>
+      <div class="card dark"><div class="n" id="cInelig">0</div><div class="l">غير مؤهل (راتب / عمر / دوام / مغادرة)</div></div>
+      <div class="card amber"><div class="n" id="cRisk">0 ريال</div><div class="l">قيمة معرضة للخسارة إذا فاتت المهلة</div></div>
+      <div class="card red"><div class="n" id="cLost">0 ريال</div><div class="l">فُرص ضائعة فعلًا (فاتت المهلة)</div></div>
+    </div>
+
+    <div class="banner" id="banner"></div>
+
+    <table>
+      <thead>
+        <tr><th>الموظف</th><th>تاريخ التأمينات</th><th>الاستحقاق (اليوم 91)</th><th>آخر مهلة (اليوم 180)</th><th>اليوم رقم</th><th>الحالة</th><th>القيمة المعرضة للخسارة</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div class="riskbox" id="riskbox"></div>
+
+    <p class="note">كيف يعمل: العدّاد يحسب من تاريخ التأمينات بالتواريخ المحلية. عند اليوم 120 يتحول للأصفر، وعند اليوم 150 للبرتقالي، وعند اليوم 170 للأحمر — وبعد اليوم 180 تتحول الحالة إلى "فاتت المهلة" ويُسجَّل المبلغ الضائع. زر "تسجيل محلي للإضافة" يسجّل التاريخ على جهازك فقط — <b>التقديم الفعلي يتم على بوابة هدف، وهذا العرض لا يرسل أي بيانات لأي جهة.</b></p>
+  </div>
+
+  <!-- ======================= TAB 2: MONTHLY REPORTS ======================= -->
+  <div id="tabReports" style="display:none">
+    <div class="cards">
+      <div class="card green"><div class="n" id="rYear">0 ريال</div><div class="l">إجمالي المستلم هذه السنة</div></div>
+      <div class="card blue"><div class="n" id="rExpected">0 ريال</div><div class="l">إجمالي المتوقع (حسب الأهلية)</div></div>
+      <div class="card red"><div class="n" id="rShort">0 ريال</div><div class="l">الفرق — دعم متوقع لم يصل</div></div>
+      <div class="card dark"><div class="n" id="rLastMonth">0 ريال</div><div class="l" id="rLastMonthLabel">مستلم آخر شهر</div></div>
+      <div class="card amber"><div class="n" id="rLost">0</div><div class="l">موظفون أُزيل عنهم الدعم</div></div>
+      <div class="card grey"><div class="n" id="rRejected">0</div><div class="l">موظفون مرفوضون</div></div>
+    </div>
+
+    <div class="warn" id="reconBox"></div>
+
+    <h2>جدول شهري لكل موظف — المبلغ + الحالة</h2>
+    <table>
+      <thead id="matrixHead"></thead>
+      <tbody id="matrixBody"></tbody>
+      <tfoot id="matrixFoot"></tfoot>
+    </table>
+
+    <h2>تفاصيل شهر — وتصفية</h2>
+    <div class="filters">
+      <div><label>الشهر</label><select id="fMonth"></select></div>
+      <div><label>الحالة</label>
+        <select id="fStatus">
+          <option value="all">كل الحالات</option>
+          <option value="supported">مدعوم</option>
+          <option value="removed">أُزيل الدعم</option>
+          <option value="rejected">مرفوض</option>
+          <option value="pending">لم يُصرف بعد</option>
+        </select>
+      </div>
+      <button class="plain" id="fClear">مسح التصفية</button>
+    </div>
+    <div class="detail3" id="detail3"></div>
+    <table>
+      <thead><tr><th>الموظف</th><th>الشهر</th><th>المبلغ</th><th>الحالة</th><th>السبب</th></tr></thead>
+      <tbody id="detailRows"></tbody>
+    </table>
+
+    <div class="importbox">
+      <h2 style="margin-top:0">استيراد شهر جديد من تقرير هدف</h2>
+      <p class="note" style="margin-top:0">الصق صفوف CSV أو ارفع ملف .csv بالأعمدة: <b>اسم الموظف، الشهر (YYYY-MM)، المبلغ، الحالة، السبب</b> — الحالات المقبولة: مدعوم، أُزيل الدعم، مرفوض، لم يُصرف بعد. الصفوف الصحيحة تُضاف، والصفوف الخاطئة تُعرض أخطاؤها بالأسفل ولا تُستورد.</p>
+      <textarea id="csvText" placeholder="مثال:&#10;سارة العتيبي,2026-12,2400,مدعوم,&#10;ماجد العتيبي,2026-12,0,أُزيل الدعم,توقف الصرف — نقص في مستندات المنشأة"></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
+        <button class="secondary" id="importBtn">استيراد الصفوف</button>
+        <input type="file" id="csvFile" accept=".csv,text/csv" style="font-family:inherit">
+        <button class="plain" id="exportBtn">تنزيل الملخص CSV</button>
+      </div>
+      <div class="err" id="importErrors"></div>
+      <div class="okmsg" id="importOk"></div>
+    </div>
+
+    <p class="note">المتوقع يُحسب من الأهلية: الموظف المؤهل (راتب 4,000–15,000، عمر 18–60، دوام كامل، بلا دعم سابق) الذي بلغ يومه الـ 91 قبل نهاية الشهر ولم يتجاوز يومه الـ 180 خلال الشهر. الدعم الشهري = 30% من الراتب بحد أقصى 3,000 ريال — نسبة وحدّ منشوران شائعًا، ويجب تأكيدهما من بوابة هدف. مدة الدعم القصوى المفترضة في حساب "القيمة المعرضة للخسارة" هي 24 شهرًا — افتراض للعرض فقط.</p>
+  </div>
+
+  <p class="note">تنبيه: الشروط الظاهرة (الراتب 4,000–15,000 ريال، العمر 18–60 سنة، دوام كامل، عدم الاستفادة السابقة) هي الشروط المنشورة شائعةً لبرامج دعم التوظيف — أكّدها من بوابة هدف قبل أي استخدام فعلي. هذا العرض التجريبي لا يقدّم أي طلب ولا يرسل أي بيانات لهدف أو لجسر، ولا يدّعي أي صفة رسمية.</p>
+</div>
+
+<script>
+/* ================= البيانات التجريبية ================= */
+const EMPLOYEES = [
+  { id: 1, name: "سارة العتيبي",   gosi: "2026-09-01", salary: 8000,  age: 28, fullTime: true,  priorSupport: false, status: "active" },
+  { id: 2, name: "محمد الشمري",   gosi: "2026-09-10", salary: 9500,  age: 32, fullTime: true,  priorSupport: false, status: "active" },
+  { id: 3, name: "نورة القحطاني", gosi: "2026-10-05", salary: 12000, age: 25, fullTime: true,  priorSupport: false, status: "active" },
+  { id: 4, name: "خالد الدوسري",  gosi: "2026-08-15", salary: 7000,  age: 41, fullTime: true,  priorSupport: false, status: "active" },
+  { id: 5, name: "عبدالله المطيري", gosi: "2026-09-20", salary: 10000, age: 35, fullTime: true,  priorSupport: false, status: "left", leftOn: "2026-11-25" },
+  { id: 6, name: "فهد الحربي",    gosi: "2026-08-20", salary: 16000, age: 45, fullTime: true,  priorSupport: false, status: "active" },
+  { id: 7, name: "ماجد العتيبي",  gosi: "2026-06-01", salary: 9000,  age: 30, fullTime: true,  priorSupport: false, status: "active",
+    supportRemoved: { month: "2026-11", reason: "توقف الصرف — نقص في مستندات المنشأة" } },
+  { id: 8, name: "سلطان الغامدي", gosi: "2026-05-20", salary: 8500,  age: 38, fullTime: true,  priorSupport: false, status: "active" }
+];
+
+/* status: supported | removed | rejected | pending */
+const DEFAULT_REPORTS = [
+  { name: "سارة العتيبي",   month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "سارة العتيبي",   month: "2026-10", amount: 0,    status: "pending",   reason: "" },
+  { name: "سارة العتيبي",   month: "2026-11", amount: 2400, status: "supported", reason: "" },
+  { name: "محمد الشمري",   month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "محمد الشمري",   month: "2026-10", amount: 0,    status: "pending",   reason: "" },
+  { name: "محمد الشمري",   month: "2026-11", amount: 0,    status: "pending",   reason: "" },
+  { name: "نورة القحطاني", month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "نورة القحطاني", month: "2026-10", amount: 0,    status: "pending",   reason: "" },
+  { name: "نورة القحطاني", month: "2026-11", amount: 0,    status: "pending",   reason: "" },
+  { name: "خالد الدوسري",  month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "خالد الدوسري",  month: "2026-10", amount: 0,    status: "pending",   reason: "" },
+  { name: "خالد الدوسري",  month: "2026-11", amount: 2100, status: "supported", reason: "" },
+  { name: "عبدالله المطيري", month: "2026-09", amount: 0,   status: "pending",   reason: "" },
+  { name: "عبدالله المطيري", month: "2026-10", amount: 0,   status: "pending",   reason: "" },
+  { name: "عبدالله المطيري", month: "2026-11", amount: 0,   status: "rejected",  reason: "مغادرة الموظف قبل اكتمال 90 يومًا" },
+  { name: "فهد الحربي",    month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "فهد الحربي",    month: "2026-10", amount: 0,    status: "rejected",  reason: "تجاوز الراتب الحد الأعلى (16,000 ريال)" },
+  { name: "فهد الحربي",    month: "2026-11", amount: 0,    status: "rejected",  reason: "تجاوز الراتب الحد الأعلى (16,000 ريال)" },
+  { name: "ماجد العتيبي",  month: "2026-09", amount: 2700, status: "supported", reason: "" },
+  { name: "ماجد العتيبي",  month: "2026-10", amount: 2700, status: "supported", reason: "" },
+  { name: "ماجد العتيبي",  month: "2026-11", amount: 0,    status: "removed",   reason: "توقف الصرف — نقص في مستندات المنشأة" },
+  { name: "سلطان الغامدي", month: "2026-09", amount: 0,    status: "pending",   reason: "" },
+  { name: "سلطان الغامدي", month: "2026-10", amount: 0,    status: "pending",   reason: "" },
+  { name: "سلطان الغامدي", month: "2026-11", amount: 0,    status: "pending",   reason: "" }
+];
+
+const STATUS_LABEL = { supported: "مدعوم", removed: "أُزيل الدعم", rejected: "مرفوض", pending: "لم يُصرف بعد" };
+const STATUS_PILL  = { supported: "ready", removed: "removed", rejected: "rejected", pending: "wait" };
+const STATUS_ALIASES = {
+  "مدعوم": "supported", "supported": "supported",
+  "أزيل الدعم": "removed", "أزيل": "removed", "removed": "removed",
+  "مرفوض": "rejected", "rejected": "rejected",
+  "لم يُصرف بعد": "pending", "لم يصرف بعد": "pending", "pending": "pending"
+};
+const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const MAX_MONTHS = 24; /* مدة الدعم القصوى المفترضة لحساب القيمة المعرضة للخسارة */
+
+/* ================= تواريخ محلية (لا UTC) ================= */
+function parseLocal(s) { const p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function fmtLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+function monthLabel(m) { const p = m.split("-"); return AR_MONTHS[Number(p[1]) - 1] + " " + p[0]; }
+function fmtMoney(n) { return (Number(n) || 0).toLocaleString("en-US") + " ريال"; }
+
+/* ================= منطق الأهلية ================= */
+function dayNumber(emp, today) { return daysBetween(parseLocal(emp.gosi), today) + 1; } /* يوم التسجيل = اليوم الأول */
+function day91(emp) { return addDays(parseLocal(emp.gosi), 90); }
+function day180(emp) { return addDays(parseLocal(emp.gosi), 179); }
+function monthlySupport(emp) { return Math.min(Math.round(emp.salary * 0.3), 3000); }
+
+function fieldCheck(emp) {
+  if (emp.salary < 4000 || emp.salary > 15000) return "الراتب خارج النطاق المؤهل (4,000 – 15,000 ريال)";
+  if (emp.age < 18 || emp.age > 60) return "العمر خارج النطاق المؤهل (18 – 60 سنة)";
+  if (!emp.fullTime) return "ليس دوامًا كاملًا";
+  if (emp.priorSupport) return "سبق له الاستفادة من الدعم";
+  return null;
+}
+
+function statusOf(emp, today) {
+  const fc = fieldCheck(emp);
+  if (fc) return { key: "ineligible", label: "غير مؤهل — " + fc, pill: "rejected" };
+  const d91 = day91(emp), d180 = day180(emp);
+  const dn = dayNumber(emp, today);
+  if (emp.status === "left") {
+    if (parseLocal(emp.leftOn) < d91) return { key: "left", label: "غير مؤهل — غادر قبل اكتمال 90 يومًا", pill: "left" };
+    return { key: "left", label: "غادر بعد الاستحقاق", pill: "left" };
+  }
+  if (saved[emp.id]) {
+    if (emp.supportRemoved) return { key: "removed", label: "أُزيل الدعم في " + monthLabel(emp.supportRemoved.month) + " — " + emp.supportRemoved.reason, pill: "removed" };
+    return { key: "added", label: "مسجَّل محليًا كمضاف في " + saved[emp.id] + " — التقديم الفعلي على بوابة هدف", pill: "added" };
+  }
+  if (dn > 180) return { key: "missed", label: "فاتت المهلة — خسر الدعم", pill: "missed", lost: monthlySupport(emp) * MAX_MONTHS };
+  if (dn >= 91) {
+    const left = 180 - dn;
+    if (dn >= 170) return { key: "ready-red", label: "جاهز — عاجل! باقي " + left + " أيام فقط للمهلة", pill: "urgent", due: d91, deadline: d180 };
+    if (dn >= 150) return { key: "ready-orange", label: "جاهز — باقي " + left + " يومًا للمهلة", pill: "soon2", due: d91, deadline: d180 };
+    if (dn >= 120) return { key: "ready-yellow", label: "جاهز — باقي " + left + " يومًا للمهلة", pill: "soon", due: d91, deadline: d180 };
+    return { key: "ready", label: "جاهز للإضافة", pill: "ready", due: d91, deadline: d180 };
+  }
+  const toGo = 91 - dn;
+  if (toGo <= 10) return { key: "soon", label: "يقترب — باقي " + toGo + " أيام — جهّز الورق", pill: "soon", due: d91, deadline: d180 };
+  return { key: "wait", label: "بانتظار — باقي " + toGo + " يومًا", pill: "wait", due: d91, deadline: d180 };
+}
+
+/* ================= التخزين المحلي ================= */
+const KEY = "hrdf-demo-v2";
+const RKEY = "hrdf-demo-v2-reports";
+let store = { getItem: function () { return null; }, setItem: function () {} };
+try { if (typeof localStorage !== "undefined") store = localStorage; } catch (e) {}
+function loadSaved() {
+  try { return JSON.parse(store.getItem(KEY) || "null") || null; } catch (e) { return null; }
+}
+function loadReports() {
+  try { const r = JSON.parse(store.getItem(RKEY) || "null"); if (Array.isArray(r) && r.length) return r; } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_REPORTS));
+}
+let saved = loadSaved();
+if (!saved) { saved = { 4: "2026-11-15", 7: "2026-08-30" }; try { store.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+let REPORTS = loadReports();
+function persist() { try { store.setItem(KEY, JSON.stringify(saved)); store.setItem(RKEY, JSON.stringify(REPORTS)); } catch (e) {} }
+
+/* ================= التقارير الشهرية ================= */
+function monthsList() {
+  const s = new Set(REPORTS.map(function (r) { return r.month; }));
+  return Array.from(s).sort();
+}
+function allNames() {
+  const names = EMPLOYEES.map(function (e) { return e.name; });
+  REPORTS.forEach(function (r) { if (names.indexOf(r.name) === -1) names.push(r.name); });
+  return names;
+}
+function recordFor(name, month) {
+  for (let i = 0; i < REPORTS.length; i++) if (REPORTS[i].name === name && REPORTS[i].month === month) return REPORTS[i];
+  return null;
+}
+function monthReceived(month) {
+  return REPORTS.filter(function (r) { return r.month === month && r.status === "supported"; })
+    .reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+}
+function expectedFor(emp, month) {
+  if (fieldCheck(emp)) return 0;
+  const start = parseLocal(month + "-01");
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+  if (day91(emp) > end || day180(emp) < start) return 0;
+  if (emp.status === "left" && emp.leftOn && parseLocal(emp.leftOn) < start) return 0;
+  return monthlySupport(emp);
+}
+function monthExpected(month) {
+  return EMPLOYEES.reduce(function (s, e) { return s + expectedFor(e, month); }, 0);
+}
+function summarize() {
+  const months = monthsList();
+  let received = 0, expected = 0;
+  const perMonth = months.map(function (m) {
+    const rec = monthReceived(m), exp = monthExpected(m);
+    received += rec; expected += exp;
+    return { month: m, received: rec, expected: exp, diff: rec - exp };
+  });
+  const removedNames = new Set(), removedValue = { v: 0 };
+  REPORTS.forEach(function (r) {
+    if (r.status !== "removed") return;
+    removedNames.add(r.name);
+    const emp = EMPLOYEES.find(function (e) { return e.name === r.name; });
+    if (emp) removedValue.v += expectedFor(emp, r.month);
+  });
+  const rejectedNames = new Set();
+  REPORTS.forEach(function (r) { if (r.status === "rejected") rejectedNames.add(r.name); });
+  /* مؤهلون لكن لم يُقدَّم طلبهم أصلًا: متوقع > 0 وسجل الشهر ما زال "لم يُصرف بعد" */
+  const neverFiled = {};
+  REPORTS.forEach(function (r) {
+    if (r.status !== "pending") return;
+    const emp = EMPLOYEES.find(function (e) { return e.name === r.name; });
+    if (!emp) return;
+    const exp = expectedFor(emp, r.month);
+    if (exp > 0) neverFiled[r.name] = (neverFiled[r.name] || 0) + exp;
+  });
+  let neverFiledValue = 0;
+  Object.keys(neverFiled).forEach(function (k) { neverFiledValue += neverFiled[k]; });
+  const last = perMonth[perMonth.length - 1];
+  const prev = perMonth[perMonth.length - 2];
+  const mom = (last && prev && prev.received) ? Math.round((last.received - prev.received) / prev.received * 1000) / 10 : null;
+  return { months: months, perMonth: perMonth, received: received, expected: expected, shortfall: expected - received,
+    lostCount: removedNames.size, lostValue: removedValue.v, rejectedCount: rejectedNames.size,
+    neverFiled: neverFiled, neverFiledValue: neverFiledValue,
+    lastMonth: last, mom: mom };
+}
+
+/* ================= CSV ================= */
+function splitCSVLine(line) {
+  const out = []; let cur = "", inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+    else if (c === "," && !inQ) { out.push(cur); cur = ""; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out.map(function (s) { return s.trim(); });
+}
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+  const records = [], errors = [];
+  lines.forEach(function (line, idx) {
+    const cols = splitCSVLine(line);
+    if (idx === 0 && (cols[0] === "الاسم" || cols[0] === "الموظف" || cols[0].toLowerCase() === "name")) return;
+    const ln = idx + 1;
+    if (cols.length < 4) { errors.push("السطر " + ln + ": عدد الأعمدة ناقص — المطلوب: الاسم، الشهر، المبلغ، الحالة، السبب"); return; }
+    const name = cols[0];
+    const month = cols[1];
+    const amount = Number(String(cols[2]).replace(/,/g, ""));
+    const status = STATUS_ALIASES[cols[3].replace(/[\u064B-\u0652]/g, "")]; /* جرّد التشكيل: "أُزيل الدعم" كما تظهر في التعليمات = "أزيل الدعم" في القاموس */
+    const reason = (cols[4] || "").trim();
+    if (!name) { errors.push("السطر " + ln + ": اسم الموظف فارغ"); return; }
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) { errors.push("السطر " + ln + ": الشهر غير صحيح — استخدم الصيغة YYYY-MM مثل 2026-12"); return; }
+    if (!isFinite(amount) || amount < 0) { errors.push("السطر " + ln + ": المبلغ غير صحيح — يجب أن يكون رقمًا ≥ صفر"); return; }
+    if (!status) { errors.push("السطر " + ln + ": الحالة غير معروفة — استخدم: مدعوم، أُزيل الدعم، مرفوض، لم يُصرف بعد"); return; }
+    if ((status === "removed" || status === "rejected") && !reason) { errors.push("السطر " + ln + ": الإزالة أو الرفض تحتاج سببًا مكتوبًا"); return; }
+    records.push({ name: name, month: month, amount: amount, status: status, reason: reason });
+  });
+  return { records: records, errors: errors };
+}
+function applyImport(records) {
+  let added = 0, updated = 0;
+  records.forEach(function (rec) {
+    const ex = recordFor(rec.name, rec.month);
+    if (ex) { ex.amount = rec.amount; ex.status = rec.status; ex.reason = rec.reason; updated++; }
+    else { REPORTS.push(rec); added++; }
+  });
+  persist();
+  return { added: added, updated: updated };
+}
+function buildSummaryCSV() {
+  const sum = summarize();
+  const q = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  let out = "الموظف,الشهر,المبلغ (ريال),الحالة,السبب\n";
+  const rows = REPORTS.slice().sort(function (a, b) {
+    return a.month === b.month ? (a.name < b.name ? -1 : 1) : (a.month < b.month ? -1 : 1);
+  });
+  rows.forEach(function (r) { out += [q(r.name), r.month, r.amount, STATUS_LABEL[r.status], q(r.reason)].join(",") + "\n"; });
+  out += "\nالشهر,المستلم (ريال),المتوقع (ريال),الفرق (ريال)\n";
+  sum.perMonth.forEach(function (p) { out += [p.month, p.received, p.expected, p.diff].join(",") + "\n"; });
+  out += "الإجمالي السنوي," + sum.received + "," + sum.expected + "," + (sum.received - sum.expected) + "\n";
+  return "\uFEFF" + out;
+}
+
+/* ================= العرض ================= */
+function todayLocal() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+function renderCounter() {
+  const today = todayLocal();
+  const el = function (id) { return document.getElementById(id); };
+  el("today").textContent = fmtLocal(today);
+  const tbody = el("rows");
+  tbody.innerHTML = "";
+  let ready = 0, soon = 0, wait = 0, added = 0, missed = 0, inelig = 0, risk = 0, lost = 0;
+  const readyNames = [], urgentNames = [], missedNames = [];
+  EMPLOYEES.forEach(function (emp) {
+    const st = statusOf(emp, today);
+    const d91 = day91(emp), d180 = day180(emp);
+    const dn = dayNumber(emp, today);
+    let riskCell = "—";
+    if (st.key === "ready" || st.key === "ready-yellow" || st.key === "ready-orange" || st.key === "ready-red") {
+      ready++;
+      const atRisk = monthlySupport(emp) * MAX_MONTHS;
+      risk += atRisk;
+      riskCell = fmtMoney(monthlySupport(emp)) + " شهريًا — " + fmtMoney(atRisk) + " إذا فاتت المهلة";
+      readyNames.push(emp.name);
+      if (st.key === "ready-red") urgentNames.push(emp.name);
+    } else if (st.key === "soon") { soon++; }
+    else if (st.key === "wait") { wait++; }
+    else if (st.key === "added") { added++; }
+    else if (st.key === "removed") { added++; }
+    else if (st.key === "missed") { missed++; lost += st.lost || 0; missedNames.push(emp.name + " (" + fmtMoney(st.lost || 0) + ")"); riskCell = "خسر " + fmtMoney(st.lost || 0); }
+    else if (st.key === "ineligible" || st.key === "left") { inelig++; }
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td><b>" + emp.name + "</b><br><span class='small'>راتب " + emp.salary.toLocaleString("en-US") + " ريال — عمر " + emp.age + " سنة — " + (emp.fullTime ? "دوام كامل" : "ليس دوامًا كاملًا") + "</span></td>" +
+      "<td>" + emp.gosi + "</td>" +
+      "<td>" + fmtLocal(d91) + "</td>" +
+      "<td>" + fmtLocal(d180) + "</td>" +
+      "<td>" + dn + "</td>" +
+      '<td><span class="pill ' + st.pill + '">' + st.label + "</span></td>" +
+      "<td>" + riskCell + "</td>" +
+      "<td>" + ((st.key === "ready" || st.key === "ready-yellow" || st.key === "ready-orange" || st.key === "ready-red")
+        ? '<button onclick="addToSupport(' + emp.id + ')">تسجيل محلي للإضافة</button>' : "") + "</td>";
+    tbody.appendChild(tr);
+  });
+  el("cReady").textContent = ready;
+  el("cSoon").textContent = soon;
+  el("cWait").textContent = wait;
+  el("cAdded").textContent = added;
+  el("cMissed").textContent = missed;
+  el("cInelig").textContent = inelig;
+  el("cRisk").textContent = fmtMoney(risk);
+  el("cLost").textContent = fmtMoney(lost);
+  let b = "";
+  if (readyNames.length) b += "<b>جاهز الآن:</b> " + readyNames.join("، ") + " — سجّل إضافتهم محليًا ثم قدّمهم على بوابة هدف.<br>";
+  if (urgentNames.length) b += "<b>عاجل (اليوم 170 فأكثر):</b> " + urgentNames.join("، ") + " — المهلة تقترب.<br>";
+  if (missedNames.length) b += '<span class="bad">فاتت المهلة:</span> ' + missedNames.join("، ") + " — الدعم ضاع نهائيًا.<br>";
+  if (!b) b = "لا يوجد موظف جاهز للإضافة اليوم.";
+  el("banner").innerHTML = b;
+  const atRiskEmps = EMPLOYEES.filter(function (e) {
+    const k = statusOf(e, today).key;
+    return k === "ready" || k === "ready-yellow" || k === "ready-orange" || k === "ready-red";
+  });
+  el("riskbox").innerHTML = atRiskEmps.length
+    ? "<b>الفلوس المعرضة للخسارة:</b> " + atRiskEmps.map(function (e) { return e.name + " — " + fmtMoney(monthlySupport(e) * MAX_MONTHS) + " (دعم " + fmtMoney(monthlySupport(e)) + " × " + MAX_MONTHS + " شهرًا)"; }).join("، ") + ". إذا فات اليوم 180 قبل التقديم على بوابة هدف، يضيع هذا المبلغ كاملًا."
+    : "لا توجد قيمة معرضة للخسارة حاليًا — كل الموظفين الجاهزين تم تسجيلهم أو لم يبلغوا نافذة الاستحقاق بعد.";
+}
+
+function renderReports() {
+  const sum = summarize();
+  const el = function (id) { return document.getElementById(id); };
+  el("rYear").textContent = fmtMoney(sum.received);
+  el("rExpected").textContent = fmtMoney(sum.expected);
+  el("rShort").textContent = fmtMoney(sum.shortfall);
+  const last = sum.lastMonth;
+  el("rLastMonth").textContent = last ? fmtMoney(last.received) : "0 ريال";
+  el("rLastMonthLabel").textContent = last
+    ? "مستلم " + monthLabel(last.month) + (sum.mom === null ? "" : (sum.mom >= 0 ? " (+" + sum.mom + "% عن الشهر السابق)" : " (" + sum.mom + "% عن الشهر السابق)"))
+    : "مستلم آخر شهر";
+  el("rLost").textContent = sum.lostCount + " — " + fmtMoney(sum.lostValue);
+  el("rRejected").textContent = sum.rejectedCount;
+  const rb = el("reconBox");
+  if (sum.shortfall > 0) {
+    let parts = [];
+    if (sum.lostValue > 0) parts.push(fmtMoney(sum.lostValue) + " بسبب إزالة دعم (ماجد العتيبي في نوفمبر)");
+    const nfNames = Object.keys(sum.neverFiled);
+    if (sum.neverFiledValue > 0) parts.push(fmtMoney(sum.neverFiledValue) + " لموظفين مؤهلين لم يُقدَّم طلبهم أصلًا (" + nfNames.map(function (n) { return n + " — " + fmtMoney(sum.neverFiled[n]); }).join("، ") + ")");
+    rb.innerHTML = "<b>مطابقة المتوقع مع المستلم:</b> كان المتوقع " + fmtMoney(sum.expected) + " ووصل فعليًا " + fmtMoney(sum.received) + " — الفرق <b>" + fmtMoney(sum.shortfall) + "</b> لم يصل. التفصيل: " + parts.join("، ") + ".";
+  } else if (sum.shortfall < 0) {
+    rb.innerHTML = "<b>مطابقة المتوقع مع المستلم:</b> وصل أكثر من المتوقع بفارق " + fmtMoney(-sum.shortfall) + " — راجع البيانات المستوردة.";
+  } else {
+    rb.innerHTML = "<b>مطابقة المتوقع مع المستلم:</b> المتوقع = المستلم (" + fmtMoney(sum.received) + ") — لا يوجد فرق.";
+  }
+  /* مصفوفة شهرية */
+  const months = sum.months;
+  const names = allNames();
+  let head = "<tr><th>الموظف</th>" + months.map(function (m) { return "<th>" + monthLabel(m) + "</th>"; }).join("") + "<th>الإجمالي</th></tr>";
+  el("matrixHead").innerHTML = head;
+  let body = "";
+  names.forEach(function (name) {
+    let rowTotal = 0;
+    body += "<tr><td><b>" + name + "</b></td>";
+    months.forEach(function (m) {
+      const rec = recordFor(name, m);
+      if (!rec) { body += "<td>—</td>"; return; }
+      if (rec.status === "supported") { rowTotal += Number(rec.amount) || 0; body += '<td><span class="amt">' + fmtMoney(rec.amount) + '</span><br><span class="pill ready">مدعوم</span></td>'; }
+      else if (rec.status === "removed") { body += '<td><span class="pill removed">أُزيل الدعم</span><br><span class="small">' + (rec.reason || "") + "</span></td>"; }
+      else if (rec.status === "rejected") { body += '<td><span class="pill rejected">مرفوض</span><br><span class="small">' + (rec.reason || "") + "</span></td>"; }
+      else { body += '<td><span class="pill wait">لم يُصرف بعد</span></td>'; }
+    });
+    body += '<td><span class="amt">' + fmtMoney(rowTotal) + "</span></td></tr>";
+  });
+  el("matrixBody").innerHTML = body;
+  let foot = "<tr><td>إجمالي الشهر</td>" + months.map(function (m) { return '<td><span class="amt">' + fmtMoney(monthReceived(m)) + "</span></td>"; }).join("") + '<td><span class="amt">' + fmtMoney(sum.received) + "</span></td></tr>";
+  foot += "<tr><td>المتوقع</td>" + months.map(function (m) { return "<td>" + fmtMoney(monthExpected(m)) + "</td>"; }).join("") + "<td>" + fmtMoney(sum.expected) + "</td></tr>";
+  foot += "<tr><td>الفرق</td>" + months.map(function (m) {
+    const d = monthReceived(m) - monthExpected(m);
+    return '<td class="' + (d < 0 ? "neg" : d > 0 ? "pos" : "") + '">' + (d <= 0 ? fmtMoney(d) : "+" + fmtMoney(d)) + "</td>";
+  }).join("") + '<td class="' + (sum.received - sum.expected < 0 ? "neg" : "") + '">' + fmtMoney(sum.received - sum.expected) + "</td></tr>";
+  el("matrixFoot").innerHTML = foot;
+  renderDetail();
+}
+
+function renderDetail() {
+  const el = function (id) { return document.getElementById(id); };
+  const fm = el("fMonth").value;
+  const fs = el("fStatus").value;
+  const box = el("detail3");
+  if (fm) {
+    const sup = REPORTS.filter(function (r) { return r.month === fm && r.status === "supported"; });
+    const rem = REPORTS.filter(function (r) { return r.month === fm && r.status === "removed"; });
+    const rej = REPORTS.filter(function (r) { return r.month === fm && r.status === "rejected"; });
+    box.innerHTML =
+      '<div class="dbox ok"><h3>مدعومون في ' + monthLabel(fm) + " (" + sup.length + ')</h3>' + (sup.length ? sup.map(function (r) { return r.name + " — " + fmtMoney(r.amount); }).join("<br>") : "لا أحد") + "</div>" +
+      '<div class="dbox warnbox"><h3>أُزيل عنهم الدعم (' + rem.length + ')</h3>' + (rem.length ? rem.map(function (r) { return r.name + " — " + (r.reason || "بدون سبب مسجّل"); }).join("<br>") : "لا أحد") + "</div>" +
+      '<div class="dbox badbox"><h3>مرفوضون (' + rej.length + ')</h3>' + (rej.length ? rej.map(function (r) { return r.name + " — " + (r.reason || "بدون سبب مسجّل"); }).join("<br>") : "لا أحد") + "</div>";
+  } else {
+    box.innerHTML = "";
+  }
+  let rows = REPORTS.slice().sort(function (a, b) {
+    return a.month === b.month ? (a.name < b.name ? -1 : 1) : (a.month < b.month ? -1 : 1);
+  });
+  if (fm) rows = rows.filter(function (r) { return r.month === fm; });
+  if (fs !== "all") rows = rows.filter(function (r) { return r.status === fs; });
+  el("detailRows").innerHTML = rows.length
+    ? rows.map(function (r) {
+      return "<tr><td><b>" + r.name + "</b></td><td>" + monthLabel(r.month) + "</td><td>" + (r.status === "supported" ? '<span class="amt">' + fmtMoney(r.amount) + "</span>" : "—") + '</td><td><span class="pill ' + STATUS_PILL[r.status] + '">' + STATUS_LABEL[r.status] + "</span></td><td>" + (r.reason || "—") + "</td></tr>";
+    }).join("")
+    : '<tr><td colspan="5" style="text-align:center; color:#6b7280">لا توجد سجلات تطابق التصفية الحالية.</td></tr>';
+}
+
+function fillMonthFilter() {
+  const sel = document.getElementById("fMonth");
+  const cur = sel.value;
+  const months = monthsList();
+  sel.innerHTML = '<option value="">كل الشهور</option>' + months.map(function (m) { return '<option value="' + m + '">' + monthLabel(m) + "</option>"; }).join("");
+  if (months.indexOf(cur) !== -1) sel.value = cur;
+  else if (months.length) sel.value = months[months.length - 1];
+}
+
+function addToSupport(id) {
+  saved[id] = fmtLocal(todayLocal());
+  persist();
+  renderCounter();
+}
+
+function switchTab(which) {
+  document.getElementById("tabCounter").style.display = which === "counter" ? "" : "none";
+  document.getElementById("tabReports").style.display = which === "reports" ? "" : "none";
+  document.getElementById("tabBtnCounter").classList.toggle("active", which === "counter");
+  document.getElementById("tabBtnReports").classList.toggle("active", which === "reports");
+  if (which === "reports") { fillMonthFilter(); renderReports(); }
+  if (which === "counter") renderCounter();
+}
+
+function init() {
+  document.getElementById("tabBtnCounter").addEventListener("click", function () { switchTab("counter"); });
+  document.getElementById("tabBtnReports").addEventListener("click", function () { switchTab("reports"); });
+  document.getElementById("fMonth").addEventListener("change", renderDetail);
+  document.getElementById("fStatus").addEventListener("change", renderDetail);
+  document.getElementById("fClear").addEventListener("click", function () {
+    document.getElementById("fMonth").value = "";
+    document.getElementById("fStatus").value = "all";
+    renderDetail();
+  });
+  document.getElementById("importBtn").addEventListener("click", function () {
+    const text = document.getElementById("csvText").value;
+    const errEl = document.getElementById("importErrors");
+    const okEl = document.getElementById("importOk");
+    errEl.textContent = ""; okEl.textContent = "";
+    if (!text.trim()) { errEl.textContent = "الصق صفوف CSV أولًا أو ارفع ملفًا."; return; }
+    const res = parseCSV(text);
+    if (res.records.length) {
+      const r = applyImport(res.records);
+      okEl.textContent = "تم استيراد " + res.records.length + " صفًا (" + r.added + " جديد، " + r.updated + " محدَّث).";
+      fillMonthFilter(); renderReports();
+    }
+    if (res.errors.length) errEl.textContent = "أخطاء لم تُستورد:\n" + res.errors.join("\n");
+    else if (!res.records.length) errEl.textContent = "لم يتم استيراد أي صف — تحقق من تنسيق الملف.";
+  });
+  document.getElementById("csvFile").addEventListener("change", function (ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () { document.getElementById("csvText").value = String(reader.result || ""); };
+    reader.readAsText(file, "UTF-8");
+    ev.target.value = "";
+  });
+  document.getElementById("exportBtn").addEventListener("click", function () {
+    const blob = new Blob([buildSummaryCSV()], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "hrdf-monthly-summary.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+  renderCounter();
+}
+
+if (typeof document !== "undefined") { init(); }
+</script>
+</body>
+</html>
