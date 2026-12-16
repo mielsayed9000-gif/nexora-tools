@@ -518,9 +518,9 @@
       <div class="trial-badge">نسخة تجريبية محدودة — حزمة شهري وطويل</div>
     </div>
     <div id="packagebar">
-        <button data-package="short">يومي + أسبوعي<br><span>750 ر.س ($199)</span></button>
-        <button data-package="long">شهري وطويل<br><span>1,125 ر.س ($299)</span></button>
-        <button data-package="full">النسخة الكاملة<br><span>1,875 ر.س ($499)</span></button>
+        <button data-package="short">يومي + أسبوعي<br><span>750 ر.س ($200)</span></button>
+        <button data-package="long">شهري وطويل<br><span>1,125 ر.س ($300)</span></button>
+        <button data-package="full">النسخة الكاملة<br><span>1,875 ر.س ($500)</span></button>
     </div>
     <p class="pkg-note">دفعة واحدة — مش اشتراك. الترقية = دفع الفرق بس (من الأولى للتانية 100 دولار / 375 ريال). النسخة الكاملة = 7 شهور ونص من Buildium (65 دولار/شهر) — وبعدها صفر للأبد.</p>
     <ul class="navlist" id="navlist"></ul>
@@ -568,13 +568,34 @@ const SEED = {
     { id: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", startDate: "2026-12-09", endDate: "2027-12-08", rentAmount: 24000, paymentCycle: "monthly", deposit: 3000, depositRefunded: 0, depositRefundedDate: null, vatApplicable: false, status: "active", notes: "مثال — عقد سكني", ejarNumber: "", ejarLinkedSince: null, ejarExpiry: null, createdAt: "2026-12-09", createdTs: "2026-12-09T09:40" }
   ],
   revenues: [
-    { id: "demo-rev-1", apartmentId: "demo-apt-1", date: "2026-12-09", ts: "2026-12-09T10:30", amount: 3000, method: "transfer", description: "دفعة إيجار — مستأجر تجريبي", paymentId: "demo-pay-1" }
+    { id: "demo-rev-1", apartmentId: "demo-apt-1", date: "2026-12-09", ts: "2026-12-09T10:30", amount: 3450, vatAmount: 450, method: "transfer", description: "دفعة إيجار شاملة الضريبة — مستأجر تجريبي", paymentId: "demo-pay-1" }
   ],
   expenses: [],
   payments: [
     { id: "demo-pay-1", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2026-11-01", amount: 3000, status: "paid", paidAmount: 3000, paidDate: "2026-12-09", method: "transfer", revenueId: "demo-rev-1", lateReason: "", graceDays: 0 },
     { id: "demo-pay-2", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2026-12-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "تأخر راتب", graceDays: 10 },
-    { id: "demo-pay-3", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2026-12-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 }
+    { id: "demo-pay-3", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2026-12-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-4", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-01-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-5", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-02-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-6", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-03-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-7", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-04-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-8", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-05-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-9", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-06-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-10", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-07-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-11", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-08-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-12", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-09-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-13", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-10-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-14", contractId: "demo-con-2", apartmentId: "demo-apt-2", tenantId: "demo-ten-2", dueDate: "2027-11-09", amount: 2000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-15", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-01-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-16", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-02-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-17", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-03-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-18", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-04-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-19", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-05-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-20", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-06-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-21", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-07-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-22", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-08-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-23", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-09-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
+    { id: "demo-pay-24", contractId: "demo-con-1", apartmentId: "demo-apt-1", tenantId: "demo-ten-1", dueDate: "2027-10-01", amount: 3000, status: "unpaid", paidAmount: 0, paidDate: null, method: null, revenueId: null, lateReason: "", graceDays: 0 },
   ],
   contractors: [
     { id: "seed-con-1", name: "مؤسسة الإتقان للصيانة", phone: "0500000000", specialty: "سباكة وكهرباء", seed: true },
@@ -601,7 +622,7 @@ const SEED = {
     { id: "seed-ej-2", contractId: "", ejarNumber: "EJ-2026-002", portalUrl: "https://www.ejar.sa", lastReconciled: "2026-12-02", status: "diff", checklist: {verified: true, paymentsMatch: false, datesMatch: false}, notes: "مثال على اختلاف متعمَّد: الإيجار في المنصة 7,500 بينما في المكتب 8,000، وتاريخ النهاية مختلف — يحتاج مراجعة مع المالك", seed: true }
   ],
   ejarImports: [
-    { id: "demo-ei-1", ejarNumber: "EJ-2026-201", landlordName: "مالك تجريبي", tenantName: "مستأجر تجريبي", apartmentId: "demo-apt-1", startDate: "2026-12-01", endDate: "2027-12-01", rentAmount: 24000, paymentCycle: "monthly", contractId: "", installmentCount: 12, createdDate: "2026-12-05", seed: true, notes: "مثال — استيراد يدوي من عقد إيجار" }
+    { id: "demo-ei-1", ejarNumber: "EJ-2026-201", landlordName: "مالك تجريبي", tenantName: "ضيف تجريبي", apartmentId: "demo-apt-2", startDate: "2026-12-09", endDate: "2027-12-08", rentAmount: 24000, paymentCycle: "monthly", contractId: "demo-con-2", installmentCount: 12, createdDate: "2026-12-09", seed: true, notes: "مثال — استيراد يدوي من عقد إيجار" }
   ],
   hotelRooms: [
     { id: "seed-hr-1", number: "101", type: "غرفة مزدوجة", capacity: 2, nightlyRate: 300, weeklyRate: 1800, monthlyRate: 6000, housekeeping: "clean", lastCleaned: "2026-12-04", notes: "مثال — غرفة فندقية", seed: true },
@@ -618,7 +639,7 @@ const SEED = {
     { id: "seed-ht-1", roomId: "seed-hr-3", createdDate: "2026-12-07", reason: "تحت التنظيف", done: false, doneDate: null, seed: true }
   ],
   ledgerManual: [],
-  settings: { commissionRate: 2.5, falNumber: "", officeName: "مكتب العمدة", shiftMode: "office", officeShiftEnd: "16:00", hotelShift1End: "08:00", hotelShift2End: "20:00" },
+  settings: { commissionRate: 2.5, falNumber: "", officeName: "", shiftMode: "office", officeShiftEnd: "16:00", hotelShift1End: "08:00", hotelShift2End: "20:00" },
   meta: { level: "ultimate" }
 };
 
@@ -1304,9 +1325,9 @@ function rangesOverlap(startStr, endStr, from, to){
 /* ================= النسخة الموحدة التجريبية — المستويات ================= */
 const LEVELS = [
   {id:'essential', label:'الأساسية', sar:375, usd:100},
-  {id:'pro', label:'البرو', sar:750, usd:199},
-  {id:'commercial', label:'التجارية', sar:1125, usd:299},
-  {id:'ultimate', label:'الشاملة', sar:1875, usd:499},
+  {id:'pro', label:'البرو', sar:750, usd:200},
+  {id:'commercial', label:'التجارية', sar:1125, usd:300},
+  {id:'ultimate', label:'الشاملة', sar:1875, usd:500},
 ];
 const LEVEL_RANK = {essential:0, pro:1, commercial:2, ultimate:3};
 let currentLevel = 'ultimate'; /* التجربة: كل المستويات مفتوحة — نبدأ بالشاملة لعرض كل شيء */
@@ -1314,9 +1335,9 @@ function levelAtLeast(l){ return (LEVEL_RANK[currentLevel] || 0) >= (LEVEL_RANK[
 function levelInfo(id){ return LEVELS.find(x=>x.id===id) || LEVELS[0]; }
 /* ================= الحزم الثلاث (دفعة واحدة — ليست اشتراكًا) ================= */
 const PACKAGES = [
-  {id:'short', label:'يومي + أسبوعي', usd:199, sar:750, desc:'فنادق وشقق مفروشة — حجوزات يومية وأسبوعية'},
-  {id:'long', label:'شهري وطويل', usd:299, sar:1125, desc:'شهري / ربع سنوي / نصف سنوي / سنوي — مع الإقامة الفندقية الطويلة'},
-  {id:'full', label:'النسخة الكاملة', usd:499, sar:1875, desc:'كل الحزم + الحسابات والميزانية'},
+  {id:'short', label:'يومي + أسبوعي', usd:200, sar:750, desc:'فنادق وشقق مفروشة — حجوزات يومية وأسبوعية'},
+  {id:'long', label:'شهري وطويل', usd:300, sar:1125, desc:'شهري / ربع سنوي / نصف سنوي / سنوي — إدارة إيجارات طويلة الأجل'},
+  {id:'full', label:'النسخة الكاملة', usd:500, sar:1875, desc:'كل الحزم + الحسابات والميزانية'},
 ];
 const PACKAGE_TABS = {
   short: ['dashboard','hotels','apartments','tenants','payments','revenues','expenses','search','backup'],
@@ -2468,6 +2489,8 @@ function renderApartments(){
         <div class="formgrid">
           <div class="field"><label>اسم الشقة</label><input required name="name" value="${esc(editing?.name)}"></div>
           <div class="field"><label>اسم المالك</label><input name="ownerName" value="${esc(editing?.ownerName)}" placeholder="اسم مالك الشقة — يظهر في كشف الحساب"></div>
+          <div class="field"><label>الملكية</label><select name="officeOwned"><option value="" ${!editing?.officeOwned?'selected':''}>مالك خارجي (اكتب اسمه فوق)</option><option value="1" ${editing?.officeOwned?'selected':''}>ملك المكتب نفسه</option></select><span class="muted" style="font-size:12px">وحدة بلا مالك وبلا تأكيد «ملك المكتب» هتظهر كتحذير — فلوسها مش هتتحول لفلوس مكتب بالصمت. تغيير اسم المالك ما بينقلش التحصيلات القديمة؛ التاريخ يفضل لصاحبه.</span></div>
+          <div class="field"><label>عمولة إدارة المكتب على هالوحدة (%) — فاضي = نسبة المكتب العامة</label><input type="number" min="0" max="100" step="0.1" name="mgmtRate" value="${esc(editing?.mgmtRate ?? '')}"></div>
           <div class="field"><label>العنوان</label><input name="address" value="${esc(editing?.address)}"></div>
           <div class="field full"><label>ملاحظات</label><textarea name="notes">${esc(editing?.notes)}</textarea></div>
         </div>
@@ -2568,7 +2591,7 @@ function updateSchedulePreview(){
   const plan = computeInstallmentPlan({startDate:start, endDate:end, rentAmount:amount, paymentCycle:cycle});
   const totalCheck = plan.amounts.reduce((s,a)=>s+a,0);
   let txt = `سيتم تقسيمها إلى ${plan.count} دفعة: ${plan.count>1 ? `الأولى ${fmtMoney(plan.amounts[0])} وآخر دفعة ${fmtMoney(plan.amounts[plan.amounts.length-1])}` : fmtMoney(plan.amounts[0])} — الإجمالي ${fmtMoney(totalCheck)}`;
-  if(vatOn) txt += ` + ضريبة قيمة مضافة 15% (${fmtMoney(Math.round(amount*0.15*100)/100)}) تُعرض بشكل منفصل ولا تُضاف للأقساط`;
+  if(vatOn) txt += ` + ضريبة قيمة مضافة 15% (${fmtMoney(Math.round(amount*0.15*100)/100)}) تُحصَّل فوق القسط عند الدفع وتُفصل في دفتر الضريبة`;
   else txt += ' (سكني — معفى من الضريبة)';
   if(plan.defaultedEnd) txt += ' (بافتراض مدة سنة لعدم تحديد تاريخ نهاية)';
   if(plan.truncated) txt += ' ⚠ الجدول مقيَّد بـ 240 دفعة — قسّم العقد أو قصّر مدته لعرض كل الدفعات';
@@ -2606,7 +2629,7 @@ function renderContracts(){
           </div>
           <div class="field"><label>مبلغ التأمين (﷼)</label><input type="number" step="0.01" min="0" name="deposit" value="${esc(editing?.deposit ?? 0)}"></div>
           <div class="field"><label>المسترد من التأمين (﷼)</label><input type="number" step="0.01" min="0" name="depositRefunded" value="${esc(editing?.depositRefunded ?? 0)}"></div>
-          <div class="field"><label>ضريبة القيمة المضافة</label><div><label style="font-size:13.5px;color:var(--text)"><input type="checkbox" name="vatApplicable" id="cf_vat" ${editing?.vatApplicable?'checked':''} style="width:auto"> عقد تجاري — يخضع لضريبة 15%</label></div><span class="muted" style="font-size:12px">السكني معفى. الضريبة تُسجَّل في دفتر الضريبة عند التحصيل (15% من المحصَّل) — لا تُضاف لقيمة القسط. الضريبة المعروضة للاسترشاد وليست إقرارًا ضريبيًا.</span></div>
+          <div class="field"><label>ضريبة القيمة المضافة</label><div><label style="font-size:13.5px;color:var(--text)"><input type="checkbox" name="vatApplicable" id="cf_vat" ${editing?.vatApplicable?'checked':''} style="width:auto"> عقد تجاري — يخضع لضريبة 15%</label></div><span class="muted" style="font-size:12px">السكني معفى. قيمة القسط من غير ضريبة؛ عند التحصيل على عقد تجاري سجّل المبلغ المستلم شامل الضريبة (القسط × 1.15) والبرنامج يفصل الضريبة (15% من قيمة القسط) في دفترها. للاسترشاد وليست إقرارًا ضريبيًا.</span></div>
           <div class="field"><label>الحالة</label>
             <select name="status">
               <option value="active" ${(!editing||editing?.status==='active')?'selected':''}>ساري</option>
@@ -2631,7 +2654,7 @@ function renderContracts(){
       <thead><tr><th class="idx">#</th><th>الشقة</th><th>المستأجر</th><th>البداية</th><th>النهاية</th><th>قيمة العقد</th><th>التأمين المحتجز</th><th>الضريبة</th><th>إيجار</th><th>الحالة</th><th></th></tr></thead>
       <tbody>
         ${DATA.contracts.length===0 ? `<tr class="empty-row"><td colspan="11">لسّه ما فيه عقود — أضف أول عقد والجدول بيتعبّى لوحده.</td></tr>` :
-          DATA.contracts.map((c,i)=>`
+          DATA.contracts.filter(c=>c.status!=='archived').map((c,i)=>`
             <tr>
               <td class="idx">${i+1}</td>
               <td>${esc(apartmentName(c.apartmentId))}</td>
@@ -2640,7 +2663,7 @@ function renderContracts(){
               <td>${dateCell(c.endDate)}</td>
               <td>${fmtMoney(c.rentAmount)}</td>
               <td>${(toNum(c.deposit)||0)>0 ? fmtMoney(Math.max(0,(toNum(c.deposit)||0)-(toNum(c.depositRefunded)||0))) + ((toNum(c.depositRefunded)||0)>0 ? `<div class="muted" style="font-size:11.5px">المسترد ${fmtMoney(c.depositRefunded)}</div>` : '') : '—'}</td>
-              <td>${c.vatApplicable ? fmtMoney(vatAmountOf(c)) + ' (15%)' + '<div class="muted" style="font-size:11.5px">للعرض فقط — لا تُحصَّل عبر الأقساط</div>' : '<span class="badge badge-upcoming">معفى</span>'}</td>
+              <td>${c.vatApplicable ? fmtMoney(vatAmountOf(c)) + ' (15%)' + '<div class="muted" style="font-size:11.5px">تُحصَّل مع كل قسط شاملةً — سجّل المستلم شامل الضريبة</div>' : '<span class="badge badge-upcoming">معفى</span>'}</td>
               <td>${(()=>{const info=ejarLinkInfo(c); if(!info.linked) return '<span class="badge badge-warn">غير مربوط</span>'; const d=info.days; const badge = info.status==='ended' ? 'badge-bad' : info.status==='ending' ? 'badge-warn' : 'badge-ok'; return '<span class="badge '+badge+'">مربوط على إيجار</span><div class="muted" style="font-size:11.5px">'+(info.since?('منذ '+fmtDate(info.since)):'—')+(d!==null?(d<0?(' — انتهى منذ '+(-d)+' يوم'):(' — باقي '+d+' يوم')):'')+'</div>';})()}</td>
               <td>${(()=>{const es=contractEffectiveStatus(c); return es==='ended'?'<span class="muted">منتهي</span>':es==='expired'?'<span class="badge badge-bad">منتهي المدة</span>':'ساري';})()}</td>
               <td class="actions">
@@ -2719,7 +2742,7 @@ function renderPayments(){
       <form id="markPaidForm">
         <div class="formgrid">
           <div class="field"><label>تاريخ الاستلام</label><input type="date" required name="paidDate" value="${todayStr()}"></div>
-          <div class="field"><label>المبلغ المستلم (﷼)</label><input type="number" step="0.01" min="0.01" required name="paidAmount" value="${markingPaid?remainingOf(markingPaid):''}"><span class="muted" style="font-size:12px">${markingPaid?`المتبقي على هذه الدفعة: ${fmtMoney(remainingOf(markingPaid))} من أصل ${fmtMoney(markingPaid.amount)}`:''}</span></div>
+          <div class="field"><label>المبلغ المستلم (﷼)${markingPaid && auditContractVat(markingPaid) ? ' — شامل الضريبة' : ''}</label><input type="number" step="0.01" min="0.01" required name="paidAmount" value="${markingPaid?auditGrossRemaining(markingPaid):''}"><span class="muted" style="font-size:12px">${markingPaid?`المتبقي قبل الضريبة: ${fmtMoney(remainingOf(markingPaid))} من أصل ${fmtMoney(markingPaid.amount)}${auditContractVat(markingPaid) ? ' + ضريبة 15% = المطلوب سداده ' + fmtMoney(auditGrossRemaining(markingPaid)) : ''}`:''}</span></div>
           <div class="field"><label>طريقة الدفع</label>
             <select name="method">
               <option value="transfer">تحويل بنكي</option>
@@ -2787,7 +2810,7 @@ function renderPayments(){
                   ? `<button class="btn ghost small" data-receipt-payment="${esc(p.id)}">إيصال قبض</button> <button class="btn ghost small" data-undo-payment="${esc(p.id)}">تراجع</button>`
                   : `${p.computed==='cancelled' ? '' : `<button class="btn small" data-mark-paid="${esc(p.id)}">${p.status==='partial'?'تسجيل باقي الدفعة':'تسجيل الدفع'}</button>`}
                      ${waButtonFor(p)}
-                     ${(p.computed==='overdue' || (p.computed==='partial' && p.dueDate < today)) ? `<button class=\"btn ghost small\" data-late-note=\"${esc(p.id)}\">سبب ومهلة</button>` : ''}
+                     ${(p.dueDate < today && p.status!=='paid') ? `<button class=\"btn ghost small\" data-late-note=\"${esc(p.id)}\">سبب ومهلة</button>` : ''}
                      ${p.status==='partial' ? `<button class="btn ghost small" data-undo-payment="${esc(p.id)}">تراجع</button>` : ''}`}
                 <button class="btn danger small" data-del-payment="${esc(p.id)}">حذف</button>
               </td>
@@ -3054,6 +3077,8 @@ function renderMaintenance(){
             <option value="حرجة" ${editingWO?.priority==='حرجة'?'selected':''}>حرجة</option>
           </select></div>
           <div class="field"><label>التكلفة (﷼)</label><input type="number" min="0" step="0.01" name="cost" value="${esc(editingWO?.cost ?? '')}"></div>
+          <div class="field"><label>المدفوع فعلًا للمقاول (﷼)</label><input type="number" min="0" step="0.01" name="paidAmount" value="${esc(editingWO?.paidAmount ?? '')}" placeholder="فاضي = لسه ما اتدفعش"></div>
+          <div class="field"><label>تاريخ الدفع للمقاول</label><input type="date" name="paidDate" value="${esc(editingWO?.paidDate || '')}"></div>
           <div class="field"><label>التاريخ</label><input type="date" name="date" value="${esc(editingWO?.date || todayStr())}"></div>
           <div class="field"><label>الحالة</label><select name="status">
             <option value="open" ${editingWO?.status==='open'?'selected':''}>مفتوح</option>
@@ -3142,7 +3167,9 @@ function renderDeals(){
       <h3>نسبة العمولة</h3>
       <form id="rateForm">
         <div class="formgrid">
-          <div class="field"><label>نسبة عمولة المكتب (%) — تُطبق على الصفقات الجديدة</label><input type="number" min="0" max="100" step="0.1" name="rate" value="${esc(rate)}"></div>
+          <div class="field"><label>نسبة عمولة الصفقات (%) — تُطبق على الصفقات الجديدة</label><input type="number" min="0" max="100" step="0.1" name="rate" value="${esc(rate)}"></div>
+          <div class="field"><label>عمولة إدارة الإيجارات العامة (%) — تُخصم من كشف المالك عند كل تحصيل جديد، وصفر = بلا عمولة</label><input type="number" min="0" max="100" step="0.1" name="managementRate" value="${esc(DATA.settings?.managementRate ?? 0)}"></div>
+          <div class="field"><label>تسجيل المكتب ضريبيًا</label><div><label style="font-size:13.5px;color:var(--text)"><input type="checkbox" name="vatRegistered" ${DATA.settings?.vatRegistered?'checked':''} style="width:auto"> المكتب مسجل في ضريبة القيمة المضافة (ضريبة على عمولة الإدارة)</label></div></div>
         </div>
         <div class="panel-actions"><button type="submit" class="btn">حفظ النسبة</button></div>
       </form>
@@ -3165,6 +3192,7 @@ function renderDeals(){
           <div class="field"><label>سعر الشراء (﷼) — لحساب الربحية</label><input type="number" min="0" step="0.01" name="buyPrice" value="${esc(editing?.buyPrice ?? '')}"></div>
           <div class="field"><label>تكاليف إضافية (﷼)</label><input type="number" min="0" step="0.01" name="costs" value="${esc(editing?.costs ?? '')}"></div>
           <div class="field"><label>نسبة العمولة لهذه الصفقة (%)</label><input type="number" min="0" max="100" step="0.1" name="commissionRate" value="${esc(editing?.commissionRate ?? rate)}"></div>
+          <div class="field"><label>ضريبة العمولة</label><div><label style="font-size:13.5px;color:var(--text)"><input type="checkbox" name="commissionVatIncluded" ${editing?.commissionVatIncluded?'checked':''} style="width:auto"> المبلغ المستلم شامل ضريبة 15% (المكتب مسجل ضريبيًا)</label></div></div>
           <div class="field"><label>العمولة المستلمة فعلًا (﷼)</label><input type="number" min="0" step="0.01" name="commissionReceivedAmount" value="${esc(editing?.commissionReceivedAmount ?? '')}" placeholder="0 إن لم تُستلم بعد"></div>
           <div class="field"><label>التاريخ</label><input type="date" name="date" value="${esc(editing?.date || todayStr())}"></div>
           <div class="field"><label>الحالة</label><select name="status">
@@ -3625,7 +3653,7 @@ function renderEjar(){
     </table>
 
     <h2 class="section-title">استيراد يدوي من عقد إيجار</h2>
-    <p class="muted" style="margin:4px 0 14px">انسخ 6 حقول من عقد إيجار بنفسك — <b>ما فيه أي ربط حي مع منصة إيجار، ولا مزامنة، ولا استيراد تلقائي.</b> البرنامج يبني الأقساط والتنبيهات من الحقول اللي تنسخها، والعقد الجديد بيظهر في تبويب العقود ودفعاته في تبويب الدفعات.</p>
+    <p class="muted" style="margin:4px 0 14px">انسخ حقول عقد إيجار بنفسك — <b>ما فيه أي ربط حي مع منصة إيجار، ولا مزامنة، ولا استيراد تلقائي.</b> البرنامج يبني الأقساط والتنبيهات من الحقول اللي تنسخها، والعقد الجديد بيظهر في تبويب العقود ودفعاته في تبويب الدفعات.</p>
     <div class="panel open" id="ejarImportPanel">
       <h3>استيراد عقد جديد من إيجار (يدوي)</h3>
       <form id="ejarImportForm">
@@ -3635,7 +3663,10 @@ function renderEjar(){
           <div class="field"><label>اسم المستأجر (من العقد)</label><input required name="imp_tenant"></div>
           <div class="field"><label>الشقة (من وحدات المكتب)</label><select required name="imp_apartment"><option value="">— اختر الشقة —</option>${DATA.apartments.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div>
           <div class="field"><label>تاريخ البداية (من العقد)</label><input type="date" required name="imp_start"></div>
-          <div class="field"><label>تاريخ النهاية (من العقد — اختياري)</label><input type="date" name="imp_end"></div>
+          <div class="field"><label>تاريخ النهاية (من العقد — اختياري؛ لو فاضي الأقساط تتبني على مدة سنة افتراضية)</label><input type="date" name="imp_end"></div>
+          <div class="field"><label>نوع العقد (إلزامي)</label><select required name="imp_vat"><option value="">— اختر —</option><option value="residential">سكني — معفى من الضريبة</option><option value="commercial">تجاري — خاضع لضريبة 15%</option></select></div>
+          <div class="field"><label>جوال المستأجر (اختياري — يميّزه عن نفس الاسم)</label><input name="imp_tenant_phone"></div>
+          <div class="field full"><label style="font-size:13.5px"><input type="checkbox" name="imp_confirm" style="width:auto"> تأكيد الأطراف: راجعت اسم المالك والمستأجر، وأي اختلاف عن المسجل عندي مقصود</label></div>
           <div class="field"><label>قيمة الإيجار الإجمالية (﷼)</label><input type="number" step="0.01" min="0" required name="imp_amount"></div>
           <div class="field"><label>نظام السداد (الأقساط)</label><select name="imp_cycle">
             <option value="monthly">شهري</option>
@@ -3889,7 +3920,7 @@ function renderAccounting(){
       <tbody>
         ${entries.length===0 ? `<tr class="empty-row"><td colspan="6">لسّه ما فيه قيود — هي تنبني لوحدها من الإيجارات والمصروفات والعمولات.</td></tr>` :
           entries.map((e,i)=>`<tr>
-            <td class="muted">ق-${String(i+1).padStart(4, '0')}</td>
+            <td class="muted">ق-${String(e.no || (i+1)).padStart(4, '0')}</td>
             <td>${fmtDate(e.date)}</td>
             <td>${esc(e.description)}</td>
             <td class="muted">${entrySourceLabel(e.source)}</td>
@@ -3926,12 +3957,13 @@ function renderAccounting(){
         return `
         <div class="bcard" style="margin-bottom:14px">
           <h3>كشف حساب — ${esc(name)}</h3>
-          <table><thead><tr><th>عدد الشقق</th><th>إجمالي التحصيل</th><th>إجمالي المصروفات</th><th>ضريبة مستحقة</th><th>المدفوع للمالك</th><th>التأمين المحتجز</th><th>الصافي المستحق للمالك</th></tr></thead>
+          <table><thead><tr><th>عدد الشقق</th><th>إجمالي التحصيل</th><th>إجمالي المصروفات</th><th>ضريبة مستحقة</th><th>عمولة إدارة المكتب</th><th>المدفوع للمالك</th><th>التأمين المحتجز</th><th>الصافي المستحق للمالك</th></tr></thead>
           <tbody><tr>
             <td>${st.apartments}</td>
             <td>${fmtMoney(st.collected)}</td>
             <td>${fmtMoney(st.spent)}</td>
             <td>${fmtMoney(st.vat)}</td>
+            <td>${fmtMoney(st.managementFee || 0)}</td>
             <td>${fmtMoney(st.paidOut)}</td>
             <td>${fmtMoney(st.deposits)}</td>
             <td><strong>${fmtMoney(st.net)}</strong></td>
@@ -3950,8 +3982,12 @@ function attachHandlers(){
   document.getElementById('apartmentForm')?.addEventListener('submit', async e=>{
     e.preventDefault();
     const fd = new FormData(e.target);
-    const val = {name: fd.get('name').trim(), ownerName: fd.get('ownerName').trim(), address: fd.get('address').trim(), notes: fd.get('notes').trim()};
+    const val = {name: fd.get('name').trim(), ownerName: fd.get('ownerName').trim(), address: fd.get('address').trim(), notes: fd.get('notes').trim(),
+      officeOwned: !!fd.get('officeOwned'),
+      mgmtRate: (fd.get('mgmtRate') === '' || fd.get('mgmtRate') === null) ? null : Math.max(0, Math.min(100, toNum(fd.get('mgmtRate'))||0))};
     if(!val.name) return;
+    if(!val.officeOwned && !val.ownerName){ showToast('اكتب اسم المالك، أو اختر «ملك المكتب نفسه» — ما بنخمّنش صاحب الفلوس'); return; }
+    if(val.officeOwned) val.ownerName = '';
     if(openPanel.editId){
       Object.assign(DATA.apartments.find(a=>a.id===openPanel.editId), val);
       showToast('تم حفظ التعديلات');
@@ -4072,10 +4108,12 @@ function attachHandlers(){
   });
   document.querySelectorAll('[data-edit-contract]').forEach(b=>b.addEventListener('click', ()=>{ openPanel={type:'contract', editId:b.dataset.editContract}; render(); }));
   document.querySelectorAll('[data-del-contract]').forEach(b=>b.addEventListener('click', ()=>{
-    askConfirm('سيتم حذف هذا العقد. الدفعات المرتبطة (المسددة والجزئية وغير المسددة) تبقى في السجل كأرشيف ولن تُحسب كمستحقات جارية. هل تريد المتابعة؟', async ()=>{
-      DATA.contracts = DATA.contracts.filter(c=>c.id!==b.dataset.delContract);
-      await persist(); showToast('تم حذف العقد'); render();
-    });
+    const c = DATA.contracts.find(x=>x.id===b.dataset.delContract);
+    const depHeld = c ? Math.max(0, (toNum(c.deposit)||0) - (toNum(c.depositRefunded)||0)) : 0;
+    askConfirm('سيتم أرشفة هذا العقد: يختفي من العقود الجارية ومستحقاته تتوقف، لكن دفعاته وإيصالاته وضريبته تبقى في السجل' + (depHeld > 0 ? '، والتأمين المحتجز (' + fmtMoney(depHeld) + ') يبقى التزامًا ظاهرًا حتى يُسترد' : '') + '. هل تريد المتابعة؟', async ()=>{
+      if(c){ c.status = 'archived'; c.deletedAt = todayStr(); }
+      await persist(); showToast('تمت أرشفة العقد — تاريخه وفلوسه محفوظة'); render();
+    }, 'أرشفة');
   }));
 
   // Payments
@@ -4163,7 +4201,8 @@ function attachHandlers(){
       const total = Math.round(receipts.reduce((s,r)=>s+(toNum(r.amount)||0),0)*100)/100;
       const totalVat = Math.round(receipts.reduce((s,r)=>s+auditVatSigned(r),0)*100)/100;
       if(total > 0){
-        DATA.revenues.push({id: genId(), apartmentId: p.apartmentId, date: todayStr(), amount: -total, vatAmount: -totalVat,
+        const _feeTotal = Math.round(receipts.reduce((s,r)=>s+(toNum(r.mgmtFee)||0),0)*100)/100; const _feeVatTotal = Math.round(receipts.reduce((s,r)=>s+(toNum(r.mgmtFeeVat)||0),0)*100)/100;
+        DATA.revenues.push({id: genId(), apartmentId: p.apartmentId, date: todayStr(), amount: -total, vatAmount: -totalVat, mgmtFee: -_feeTotal, mgmtFeeVat: -_feeVatTotal, mgmtRate: (receipts[0] && receipts[0].mgmtRate) || 0, _feeStamped: true, ownerName: auditAptOwner(p.apartmentId),
           method: receipts[0] ? receipts[0].method : 'transfer',
           description: 'عكس قيد — تراجع عن دفعة إيجار', paymentId: p.id});
       }
@@ -4211,7 +4250,11 @@ function attachHandlers(){
           if(inc > hotelBookingRemaining(bk) + 0.005){ showToast('المبلغ الجديد أكبر من المتبقي على الحجز (' + fmtMoney(hotelBookingRemaining(bk)) + ')'); return; }
         }
       }
+      if(rev.paymentId || rev.hotelBookingId) val.apartmentId = rev.apartmentId;
       Object.assign(rev, val);
+      if(rev.vatAmount !== undefined && rev.vatAmount !== null) rev.vatAmount = auditRound2(val.amount - val.amount / 1.15);
+      if(rev.mgmtRate) { rev.mgmtFee = auditRound2(auditReceiptApplied(rev) * rev.mgmtRate / 100); rev.mgmtFeeVat = (DATA.settings && DATA.settings.vatRegistered) ? auditRound2(rev.mgmtFee * 0.15) : 0; }
+      if(!rev.paymentId && !rev.hotelBookingId) rev.ownerName = auditAptOwner(rev.apartmentId);
       if(rev.paymentId){
         const p = DATA.payments.find(x=>x.id===rev.paymentId);
         if(p) recomputePaidAmount(p);
@@ -4310,6 +4353,7 @@ function attachHandlers(){
 
   // Backup
   document.getElementById('exportBtn')?.addEventListener('click', async ()=>{
+    if(auditDataIsEmpty()){ showToast('ما فيه بيانات لتصديرها — النسخة الفارغة ما بتترجعش، فما بنزّلهاش'); return; }
     const payload = {
       appName: "rent_manager_backup",
       exportedAt: new Date().toISOString(),
@@ -4329,7 +4373,8 @@ function attachHandlers(){
     DATA.meta = DATA.meta || {};
     DATA.meta.lastBackupAt = todayStr();
     await persist();
-    showToast('نزّلنا لك نسخة احتياطية — احتفظ فيها بمكان آمن');
+    if(typeof guardRecordBackup === 'function') guardRecordBackup();
+    showToast('بدأ تنزيل النسخة الاحتياطية — تأكد إنها اتحفظت عندك في مكان آمن');
   });
   document.getElementById('importFile')?.addEventListener('change', async ev=>{
     const file = ev.target.files[0];
@@ -4345,7 +4390,12 @@ function attachHandlers(){
       catch(ve){ showToast('تعذّر استيراد الملف — ' + (ve && ve.message ? ve.message : 'بيانات غير صالحة')); ev.target.value = ''; return; }
       const summary = backupSummary(incoming);
       askConfirm('سيؤدي الاستيراد إلى استبدال جميع البيانات الحالية.\nالسجلات في الملف: ' + (summary || 'لا سجلات') + '\nهنحتفظ بلقطة من بياناتك الحالية قبل الاستبدال تقدر ترجع لها من نفس الصفحة.\nهل تريد المتابعة؟', async ()=>{
-        auditSnapshotBeforeImport();
+        if(!auditSnapshotBeforeImport()){
+          auditWipeSiblingKeys();
+          showToast('ما قدرنا نحتفظ بلقطة أمان من بياناتك الحالية (مساحة المتصفح ممتلئة غالبًا) — أوقفنا الاستيراد وبياناتك زي ما هي. نزّل نسخة احتياطية أولًا ثم جرّب تاني');
+          render();
+          return;
+        }
         DATA = normalized;
         DATA.meta = DATA.meta || {};
         DATA.meta._forceNextPersist = true;
@@ -4437,8 +4487,9 @@ function attachHandlers(){
 
   // Wipe all data (backup page)
   document.getElementById('wipeBtn')?.addEventListener('click', ()=>{
-    askConfirm('سيتم مسح جميع البيانات نهائيًا من هذا الجهاز (الشقق، المستأجرون، العقود، الصفقات، الغرف والحجوزات، كل شيء). هل أنت متأكد؟', async ()=>{
+    askConfirm('سيتم مسح جميع البيانات نهائيًا من هذا الجهاز (الشقق، المستأجرون، العقود، الصفقات، الغرف والحجوزات، ولقطة ما قبل الاستيراد — كل شيء). رقم القفل وسجل الحركات يبقيان على الجهاز (إزالتهما من إعدادات القفل). هل أنت متأكد؟', async ()=>{
       DATA = emptyData();
+      auditWipeSiblingKeys();
       await persist();
       currentTab = 'dashboard';
       openPanel = null;
@@ -4455,8 +4506,12 @@ function attachHandlers(){
     const fd = new FormData(e.target);
     const val = {title: fd.get('title').trim(), apartmentId: fd.get('apartmentId'), contractorId: fd.get('contractorId')||'',
       priority: fd.get('priority'), cost: toNum(fd.get('cost'))||0, date: fd.get('date')||todayStr(),
+      paidAmount: Math.max(0, toNum(fd.get('paidAmount'))||0), paidDate: fd.get('paidDate')||'',
       status: fd.get('status'), notes: fd.get('notes').trim()};
     if(!val.title) return;
+    if(val.cost < 0 || val.paidAmount < 0){ showToast('التكلفة والمدفوع ما يكونوش بالسالب'); return; }
+    if(val.paidAmount > val.cost + 0.005){ showToast('المدفوع أكبر من تكلفة أمر الشغل'); return; }
+    if(val.paidAmount > 0 && !val.paidDate) val.paidDate = todayStr();
     if(openPanel.editId){ Object.assign(DATA.workOrders.find(w=>w.id===openPanel.editId), val); showToast('تم حفظ التعديلات'); }
     else { DATA.workOrders.push({id: genId(), ...val}); showToast('تمت إضافة أمر العمل'); }
     openPanel=null; await persist(); render();
@@ -4497,7 +4552,9 @@ function attachHandlers(){
     const fd = new FormData(e.target);
     DATA.settings = DATA.settings || {};
     DATA.settings.commissionRate = Math.max(0, Math.min(100, toNum(fd.get('rate'))||0));
-    await persist(); showToast('تم حفظ نسبة العمولة: ' + DATA.settings.commissionRate + '%'); render();
+    DATA.settings.managementRate = Math.max(0, Math.min(100, toNum(fd.get('managementRate'))||0));
+    DATA.settings.vatRegistered = !!fd.get('vatRegistered');
+    await persist(); showToast('تم حفظ النسب — عمولة الإدارة ' + DATA.settings.managementRate + '% على التحصيلات الجديدة بس'); render();
   });
 
   // Deals
@@ -4511,6 +4568,7 @@ function attachHandlers(){
       commissionRate: toNum(fd.get('commissionRate'))||0,
       commissionReceivedAmount: Math.max(0, toNum(fd.get('commissionReceivedAmount'))||0),
       commissionReceived: (toNum(fd.get('commissionReceivedAmount'))||0) > 0,
+      commissionVatIncluded: !!fd.get('commissionVatIncluded'),
       date: fd.get('date')||todayStr(), status: fd.get('status'), notes: fd.get('notes').trim()};
 
     /* خطة أقساط البيع (v3): تُقرأ من نموذج الصفقة وتُحفَظ معها؛ أعلام الدفع تُحفَظ عند التعديل */
@@ -4672,7 +4730,9 @@ function attachHandlers(){
     const val = {ejarNumber: fd.get('imp_ejarNumber').trim(), landlordName: fd.get('imp_landlord').trim(),
       tenantName: fd.get('imp_tenant').trim(), apartmentId: fd.get('imp_apartment'),
       startDate: fd.get('imp_start'), endDate: fd.get('imp_end'),
-      rentAmount: toNum(fd.get('imp_amount'))||0, paymentCycle: fd.get('imp_cycle')};
+      rentAmount: toNum(fd.get('imp_amount'))||0, paymentCycle: fd.get('imp_cycle'),
+      vatChoice: fd.get('imp_vat')||'', tenantPhone: (fd.get('imp_tenant_phone')||'').trim(),
+      confirmParties: !!fd.get('imp_confirm')};
     const box = document.getElementById('ejarImportFormError');
     const built = buildEjarImport(val);
     if(built.errors){
@@ -5010,8 +5070,10 @@ function guardMoneyMonth(monthStr) {
   const due = (DATA.payments || []).filter(p =>
     (p.dueDate || '').slice(0, 7) === month && paymentStatus(p) !== 'cancelled');
   const expected = Math.round(due.reduce((s, p) => s + (toNum(p.amount) || 0), 0) * 100) / 100;
-  const collected = Math.round(due.reduce((s, p) =>
-    s + Math.min(toNum(p.paidAmount) || 0, toNum(p.amount) || 0), 0) * 100) / 100;
+  /* اللي دخل فعلًا = إيصالات بتاريخ قبضها في الشهر (قبل الضريبة)، لا دفعات مستحقة الشهر */
+  const collected = Math.round((DATA.revenues || [])
+    .filter(r => r.paymentId && (r.date || '').slice(0, 7) === month)
+    .reduce((s, r) => s + (typeof auditReceiptApplied === 'function' ? auditReceiptApplied(r) : (toNum(r.amount) || 0)), 0) * 100) / 100;
   const owed = Math.round(due.reduce((s, p) => s + remainingOf(p), 0) * 100) / 100;
   const overdue = (DATA.payments || []).filter(p => countsAsOverdue(p));
   const overdueTotal = Math.round(overdue.reduce((s, p) => s + remainingOf(p), 0) * 100) / 100;
@@ -5032,11 +5094,18 @@ function guardMoneyMonth(monthStr) {
   const debtors = Object.values(byTenant).sort((a, b) => b.amount - a.amount);
   /* أهم متابعة النهارده: مهلة بتخلص الأول (الأقرب/المنتهية)، وإلا أكبر متأخر */
   let followUp = null;
-  if (overdue.length) {
-    const withGrace = overdue.map(p => ({ p, g: graceInfo(p) })).filter(x => x.g.has)
+  const graceSoon = (DATA.payments || []).filter(p => {
+    if (p.status === 'paid' || remainingOf(p) <= 0.005 || countsAsOverdue(p)) return false;
+    if (p.contractId && !contractById(p.contractId)) return false;
+    const g = graceInfo(p);
+    return g.has && g.left <= 3 && g.left >= 0;
+  });
+  const followPool = overdue.concat(graceSoon);
+  if (followPool.length) {
+    const withGrace = followPool.map(p => ({ p, g: graceInfo(p) })).filter(x => x.g.has)
       .sort((a, b) => a.g.left - b.g.left);
     const pick = withGrace.length ? withGrace[0].p
-      : overdue.slice().sort((a, b) => remainingOf(b) - remainingOf(a))[0];
+      : followPool.slice().sort((a, b) => remainingOf(b) - remainingOf(a))[0];
     const g = graceInfo(pick);
     followUp = {
       name: tenantName(pick.tenantId), apartment: apartmentName(pick.apartmentId),
@@ -5066,7 +5135,7 @@ function guardMoneyHtml() {
     '<h3>فلوسك فين؟ — شهر ' + esc(m.month) + '</h3>' +
     '<div class="guard-money-grid">' +
     '<div><div class="guard-money-num">' + fmtMoney(m.expected) + '</div><div class="muted">المفروض يدخل الشهر ده (' + m.dueCount + ' دفعة مستحقة)</div></div>' +
-    '<div><div class="guard-money-num">' + fmtMoney(m.collected) + '</div><div class="muted">اللي دخل فعلًا من دفعات الشهر</div></div>' +
+    '<div><div class="guard-money-num">' + fmtMoney(m.collected) + '</div><div class="muted">اللي دخل فعلًا الشهر ده (بتاريخ القبض، قبل الضريبة)</div></div>' +
     '<div><div class="guard-money-num">' + fmtMoney(m.owed) + '</div><div class="muted">اللي لسه عليهم من دفعات الشهر</div></div>' +
     '</div>' +
     '<p class="fineprint">وإجمالي المتأخرات من كل الشهور: ' + fmtMoney(m.overdueTotal) + ' (' + m.overdueCount + ' دفعة فات معادها ولسه ما اتدفعتش).</p>' +
@@ -5130,7 +5199,7 @@ function guardRenewalLineHtml(tenantId, tenantLabel) {
   const badge = r.verdict === 'renew' ? 'badge-ok' : r.verdict === 'no' ? 'badge-bad' : 'badge-warn';
   return '<li><b>' + esc(tenantLabel) + '</b> — <span class="badge ' + badge + '">' + esc(r.label) + '</span> ' +
     esc(r.reason) +
-    (r.suggestedMonthly ? ' الإيجار المقترح عند التجديد: حوالي ' + fmtMoney(r.suggestedMonthly) + ' شهريًا (اقتراح بس، القرار قرارك).' : '') +
+    (r.suggestedMonthly ? ' الإيجار المقترح عند التجديد: حوالي ' + fmtMoney(r.suggestedMonthly) + ' شهريًا — رقم استرشادي (الحالي +5% للملتزم تمامًا، +10% لو جدّدت رغم التأخير، مقرّب لأقرب 50) لا يعكس السوق ولا أي حد نظامي، راجعه بنفسك.' : '') +
     '</li>';
 }
 
@@ -5463,10 +5532,7 @@ if (typeof document !== 'undefined' && document.addEventListener) {
         return;
       }
     }
-    if (t.closest('#exportBtn')) {
-      /* بعد بدء التنزيل من المعالج الأصلي نسجّل الوقت والسجل */
-      setTimeout(() => { guardRecordBackup(); render(); }, 350);
-    }
+    /* تسجيل النسخة الاحتياطية يتم داخل معالج التصدير بعد بدء التنزيل فعلًا */
   }, true);
   document.addEventListener('change', e => {
     if (e.target && e.target.id === 'importFile' && e.target.files && e.target.files.length) {
@@ -5483,9 +5549,9 @@ if (typeof document !== 'undefined' && document.addEventListener) {
       return;
     }
     const paymentForms = ['markPaidForm', 'paymentForm', 'hotelBookingPaymentForm', 'revenueForm'];
-    if (paymentForms.includes(form.id)) guardAudit('payment', 'تسجيل دفعة (' + form.id + ')');
+    if (paymentForms.includes(form.id)) guardAudit('payment', 'محاولة تسجيل دفعة (' + form.id + ') — قد تُرفض بالتحقق');
     else if (form.id === 'shiftSettingsForm') guardAudit('settings', 'حفظ بيانات المكتب ونمط الشيفت');
-    else guardAudit(openPanel && openPanel.editId ? 'edit' : 'add', 'حفظ نموذج (' + form.id + ')');
+    else guardAudit(openPanel && openPanel.editId ? 'edit' : 'add', 'محاولة حفظ نموذج (' + form.id + ') — قد تُرفض بالتحقق');
   }, true);
 }
 
@@ -5526,6 +5592,7 @@ if (!GUARD_IS_DEMO && guardState.owner && typeof document !== 'undefined' && doc
 /* ---------- أدوات مشتركة ---------- */
 function auditRound2(n) { return Math.round((toNum(n) || 0) * 100) / 100; }
 function auditIsSeed(rec) {
+  if (rec && rec.realConverted) return false;
   return !!(rec && (rec.seed === true ||
     (typeof rec.id === 'string' && (rec.id.indexOf('demo-') === 0 || rec.id.indexOf('seed-') === 0))));
 }
@@ -5684,6 +5751,11 @@ async function loadData() {
       const qkey = STORAGE_KEY + ':quarantined:' + Date.now();
       if (window.storage && typeof window.storage.set === 'function') await window.storage.set(qkey, raw, false);
       else window.localStorage.setItem(qkey, raw);
+      try {
+        const idx = JSON.parse(window.localStorage.getItem(STORAGE_KEY + ':quarantined-index') || '[]');
+        idx.push(qkey);
+        window.localStorage.setItem(STORAGE_KEY + ':quarantined-index', JSON.stringify(idx));
+      } catch (e3) { /* تجاهل */ }
     } catch (e2) { /* حتى الحجر قد يفشل — الرسالة تكفي */ }
     DATA = null;
     showLoadError('تعذّرت قراءة البيانات المحفوظة على هذا الجهاز (' + (e && e.message ? e.message : 'ملف تالف') + '). تم حفظ نسخة من البيانات التالفة ولم تُستبدل ببيانات جديدة.');
@@ -6190,6 +6262,612 @@ if (typeof document !== 'undefined' && document.addEventListener) {
 auditApplyLockDom();
 
 /* =====================================================================
+   إصلاحات تدقيق GPT + Claude (14 كانون الأول 2026 مساءً).
+   كل عيب هنا أُعيد إنتاجه قبل إصلاحه. المبدأ: التاريخ لا يُعاد كتابته —
+   المالك والضريبة والعمولة تُختم على السجل وقت حدوثها، والمدفوع
+   يُجمَّد، والعقد المحذوف يُؤرشف ولا يختفي بفلوسه.
+   ===================================================================== */
+
+/* ---------- أدوات الختم ---------- */
+function auditAptOwner(aptId) {
+  const a = (DATA && DATA.apartments || []).find(x => x.id === aptId);
+  return a ? (a.ownerName || '').trim() : '';
+}
+function auditRecOwner(rec) {
+  if (rec && rec.ownerName !== undefined && rec.ownerName !== null) return String(rec.ownerName).trim();
+  return rec ? auditAptOwner(rec.apartmentId) : '';
+}
+function auditMgmtRateFor(aptId) {
+  const a = (DATA && DATA.apartments || []).find(x => x.id === aptId);
+  if (a && a.mgmtRate !== undefined && a.mgmtRate !== null && isFinite(Number(a.mgmtRate))) {
+    return Math.max(0, Math.min(100, Number(a.mgmtRate)));
+  }
+  const s = DATA && DATA.settings ? Number(DATA.settings.managementRate) : 0;
+  return isFinite(s) ? Math.max(0, Math.min(100, s)) : 0;
+}
+/* ترحيل/ختم لمرة واحدة على بيانات محمّلة أو مستوردة:
+   - المالك يُختم من الشقة الحالية (أفضل ما يمكن للتاريخ القديم)
+   - ضريبة صريحة تُطبَّع: شاملة الضريبة دائمًا (لا إدخال يدوي للضريبة)
+   - إيصال قديم بلا vatAmount على عقد خاضع: ختم vatLegacy (مبلغه أساس بلا ضريبة)
+   - عمولة إدارة قديمة = صفر (لا رجعية أبدًا)
+   - أمر شغل منجز قديم = مدفوع بالكامل بتاريخه (لا تتحرك أرصدة تاريخية)
+   - أرقام إيصالات/قيود دائمة تُسند بالترتيب الزمني مرة واحدة */
+function auditMigrate(data, markFeeStamped) {
+  if (!data || typeof data !== 'object') return data;
+  const aptOwner = id => {
+    const a = (data.apartments || []).find(x => x.id === id);
+    return a ? (a.ownerName || '').trim() : '';
+  };
+  ['revenues', 'expenses', 'workOrders', 'contracts'].forEach(k => {
+    (data[k] || []).forEach(rec => {
+      if (rec && rec.ownerName === undefined) rec.ownerName = aptOwner(rec.apartmentId);
+    });
+  });
+  (data.revenues || []).forEach(r => {
+    if (r.paymentId) {
+      const p = (data.payments || []).find(x => x.id === r.paymentId);
+      if (p && r.apartmentId !== p.apartmentId) {
+        r.apartmentId = p.apartmentId;
+        r.ownerName = aptOwner(p.apartmentId);
+      }
+      const c = p ? (data.contracts || []).find(x => x.id === p.contractId) : null;
+      if (r.vatAmount !== undefined && r.vatAmount !== null && isFinite(Number(r.vatAmount))) {
+        const amt = toNum(r.amount) || 0;
+        r.vatAmount = auditRound2(amt - amt / 1.15);
+      } else if (c && c.vatApplicable && r.vatLegacy === undefined) {
+        r.vatLegacy = true;
+      }
+    }
+    if (r.mgmtFee === undefined) { r.mgmtFee = 0; r.mgmtFeeVat = 0; r.mgmtRate = 0; }
+    if (markFeeStamped) r._feeStamped = true;
+  });
+  (data.workOrders || []).forEach(w => {
+    if (w.paidAmount === undefined) {
+      w.paidAmount = w.status === 'done' ? (toNum(w.cost) || 0) : 0;
+      w.paidDate = w.status === 'done' ? (w.date || '') : '';
+    }
+  });
+  /* أرقام دائمة: إيصال لكل إيراد، ومرجع قيد لكل سجل مالي */
+  let maxReceipt = 0, maxJournal = 0;
+  (data.revenues || []).forEach(r => { maxReceipt = Math.max(maxReceipt, toNum(r.receiptNo) || 0); });
+  ['revenues', 'expenses', 'deals', 'contracts', 'workOrders', 'ledgerManual'].forEach(k => {
+    (data[k] || []).forEach(rec => { maxJournal = Math.max(maxJournal, toNum(rec.journalNo) || 0); });
+  });
+  data.meta = data.meta || {};
+  maxReceipt = Math.max(maxReceipt, toNum(data.meta.receiptSeq) || 0);
+  (data.revenues || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+    .forEach(r => { if (!r.receiptNo) r.receiptNo = ++maxReceipt; });
+  data.meta.receiptSeq = maxReceipt;
+  maxJournal = Math.max(maxJournal, toNum(data.meta.journalSeq) || 0);
+  ['revenues', 'expenses', 'deals', 'contracts', 'workOrders', 'ledgerManual'].forEach(k => {
+    (data[k] || []).slice().sort((a, b) => ((a.date || a.startDate || '')).localeCompare(b.date || b.startDate || ''))
+      .forEach(rec => { if (!rec.journalNo) rec.journalNo = ++maxJournal; });
+  });
+  data.meta.journalSeq = maxJournal;
+  return data;
+}
+const _gptNormalizeData = normalizeData;
+normalizeData = function (d) {
+  const out = _gptNormalizeData(d);
+  out.settings = out.settings || {};
+  out.settings.managementRate = Math.max(0, Math.min(100, Number(d && d.settings && d.settings.managementRate) || 0));
+  out.settings.vatRegistered = !!(d && d.settings && d.settings.vatRegistered);
+  return auditMigrate(out, true);
+};
+/* عند كل حفظ: اختم الجديد فقط — مالك، عمولة إدارة بنسبة وقت التحصيل، أرقام دائمة */
+function auditStampNew() {
+  if (!DATA) return;
+  auditMigrate(DATA);
+  (DATA.revenues || []).forEach(r => {
+    if (r._feeStamped) return;
+    r._feeStamped = true;
+    if (!r.paymentId || !auditRecOwner(r)) return;
+    const rate = auditMgmtRateFor(r.apartmentId);
+    if (!(rate > 0)) return;
+    const base = auditReceiptApplied(r);
+    r.mgmtRate = rate;
+    r.mgmtFee = auditRound2(base * rate / 100);
+    r.mgmtFeeVat = (DATA.settings && DATA.settings.vatRegistered) ? auditRound2(r.mgmtFee * 0.15) : 0;
+  });
+}
+const _gptPersist = persist;
+persist = async function () {
+  try { auditStampNew(); } catch (e) { /* الختم لا يمنع الحفظ */ }
+  return _gptPersist();
+};
+/* بيانات الأمثلة تُختم أيضًا عند أول تحميل (عمولة صفر افتراضيًا) */
+try { if (typeof DATA !== 'undefined' && DATA) auditMigrate(DATA, true); } catch (e) { /* تجاهل */ }
+
+/* ---------- 1) إعادة بناء الجدول: المدفوع بالكامل مجمَّد ---------- */
+rebuildContractSchedule = function (contract, payments) {
+  const mine = payments.filter(p => p.contractId === contract.id);
+  const rest = payments.filter(p => p.contractId !== contract.id);
+  const paidSum = auditRound2(mine.reduce((s, p) => s + (toNum(p.paidAmount) || 0), 0));
+  let pool = auditRound2((toNum(contract.rentAmount) || 0) - paidSum);
+  if (pool < 0) pool = 0;
+  const plan = computeInstallmentPlan(contract);
+  const sorted = mine.slice().sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+  const frozen = [], open = [];
+  sorted.forEach(p => {
+    if ((toNum(p.paidAmount) || 0) > 0 && remainingOf(p) <= 0.005) frozen.push(p);
+    else open.push(p);
+  });
+  frozen.forEach(p => { p.status = 'paid'; });
+  /* خانات مفتوحة = جزئية/غير مدفوعة محتفَظ بها + جديدة حتى عدد الخطة */
+  const keptOpen = open.filter((p, i) =>
+    frozen.length + i < plan.dates.length ||
+    (toNum(p.paidAmount) || 0) > 0 ||
+    (toNum(p.graceDays) || 0) > 0 || !!(p.lateReason && String(p.lateReason).trim()));
+  const slots = Math.max(keptOpen.length, plan.dates.length - frozen.length, pool > 0 ? 1 : 0);
+  const shares = installmentAmounts(pool, Math.max(slots, 1));
+  keptOpen.forEach((p, i) => {
+    const planIdx = frozen.length + i;
+    if (planIdx < plan.dates.length && (toNum(p.paidAmount) || 0) === 0) p.dueDate = plan.dates[planIdx];
+    p.apartmentId = contract.apartmentId;
+    p.tenantId = contract.tenantId;
+    p.amount = auditRound2((toNum(p.paidAmount) || 0) + (shares[i] || 0));
+    if (remainingOf(p) <= 0.005 && (toNum(p.paidAmount) || 0) > 0) p.status = 'paid';
+    else if ((toNum(p.paidAmount) || 0) > 0) p.status = 'partial';
+    else p.status = 'unpaid';
+  });
+  const fresh = [];
+  for (let i = keptOpen.length; i < slots; i++) {
+    const planIdx = frozen.length + i;
+    fresh.push({
+      id: genId(), contractId: contract.id,
+      apartmentId: contract.apartmentId, tenantId: contract.tenantId,
+      dueDate: plan.dates[planIdx] || plan.dates[plan.dates.length - 1] || contract.startDate || todayStr(),
+      amount: shares[i] || 0, status: 'unpaid', paidAmount: 0, paidDate: null,
+      method: null, revenueId: null, graceDays: 0, lateReason: ''
+    });
+  }
+  return rest.concat(frozen, keptOpen, fresh)
+    .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+};
+
+/* ---------- 2+6) ضريبة تاريخية من الإيصال نفسه، لا من حالة العقد اليوم ---------- */
+auditVatSigned = function (r) {
+  const amt = toNum(r && r.amount) || 0;
+  if (r && r.vatAmount !== undefined && r.vatAmount !== null && isFinite(Number(r.vatAmount))) {
+    return auditRound2(Number(r.vatAmount));
+  }
+  if (!r || !r.paymentId) return 0;
+  if (r.vatLegacy) return auditRound2(amt * 0.15);
+  const p = (DATA.payments || []).find(x => x.id === r.paymentId);
+  const c = p ? (DATA.contracts || []).find(x => x.id === p.contractId) : null;
+  if (!c || !c.vatApplicable) return 0;
+  return auditRound2(amt * 0.15);
+};
+vatLedger = function () {
+  const rows = [];
+  (DATA.revenues || []).forEach(r => {
+    if (!r.paymentId) return;
+    const hasVat = (r.vatAmount !== undefined && r.vatAmount !== null && isFinite(Number(r.vatAmount))) || r.vatLegacy;
+    const p = (DATA.payments || []).find(x => x.id === r.paymentId);
+    const c = p ? (DATA.contracts || []).find(x => x.id === p.contractId) : null;
+    if (!hasVat && !(c && c.vatApplicable)) return;
+    rows.push({ date: r.date || '', tenant: p ? tenantName(p.tenantId) : '—',
+      apartment: apartmentName(r.apartmentId),
+      base: auditReceiptApplied(r), vat: auditVatSigned(r) });
+  });
+  (DATA.deals || []).filter(d => d.status === 'closed' && d.commissionVatIncluded).forEach(d => {
+    const gross = dealCommissionReceived(d);
+    if (gross > 0) rows.push({ date: d.date || '', tenant: d.clientName || '—',
+      apartment: 'عمولة صفقة — ' + (d.propertyName || ''),
+      base: auditRound2(gross / 1.15), vat: auditRound2(gross - gross / 1.15) });
+  });
+  (DATA.revenues || []).forEach(r => {
+    const fv = toNum(r.mgmtFeeVat) || 0;
+    if (fv !== 0) rows.push({ date: r.date || '', tenant: auditRecOwner(r) || '—',
+      apartment: 'ضريبة عمولة إدارة — ' + apartmentName(r.apartmentId),
+      base: toNum(r.mgmtFee) || 0, vat: fv });
+  });
+  rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const total = auditRound2(rows.reduce((s, x) => s + x.vat, 0));
+  return { rows, total };
+};
+
+/* ---------- 5+11) عقد مؤرشف/محذوف: لا مستحقات جارية، والفلوس تبقى ---------- */
+isContractEnded = function (contractId) {
+  if (!contractId) return false;
+  const c = contractById(contractId);
+  return !c || c.status === 'ended' || c.status === 'archived';
+};
+const _gptPaymentStatus = paymentStatus;
+paymentStatus = function (p) {
+  if (!p) return 'cancelled';
+  if (remainingOf(p) <= 0.005 && (toNum(p.paidAmount) || 0) > 0) return 'paid';
+  const c = p.contractId ? contractById(p.contractId) : null;
+  if (p.contractId && (!c || c.status === 'archived')) return 'cancelled';
+  return _gptPaymentStatus(p);
+};
+countsAsOverdue = function (p) {
+  if (!p || p.status === 'paid') return false;
+  if (remainingOf(p) <= 0.005) return false;
+  const c = p.contractId ? contractById(p.contractId) : null;
+  if (p.contractId && (!c || c.status === 'archived' || c.status === 'ended')) return false;
+  return auditGraceEnd(p) < todayStr();
+};
+
+/* ---------- 2+7+9+26) كشف المالك بالختم + عمولة إدارة + صيانة مدفوعة فقط ---------- */
+ownerNames = function () {
+  const names = [];
+  const add = n => { n = (n || '').trim(); if (n && !names.includes(n)) names.push(n); };
+  (DATA.apartments || []).forEach(a => add(a.ownerName));
+  ['revenues', 'expenses', 'workOrders', 'contracts'].forEach(k =>
+    (DATA[k] || []).forEach(r => add(r.ownerName)));
+  (DATA.ledgerManual || []).forEach(m => add(m.ownerName));
+  return names;
+};
+function auditWoPaid(w) {
+  if (w.paidAmount !== undefined && w.paidAmount !== null) return Math.max(0, toNum(w.paidAmount) || 0);
+  return w.status === 'done' ? (toNum(w.cost) || 0) : 0;
+}
+ownerStatement = function (name) {
+  const mine = r => auditRecOwner(r) === name;
+  const collected = (DATA.revenues || []).filter(mine).reduce((s, r) => s + (toNum(r.amount) || 0), 0);
+  const spent = (DATA.expenses || []).filter(e => mine(e) && !e.workOrderId)
+      .reduce((s, e) => s + (toNum(e.amount) || 0), 0)
+    + (DATA.workOrders || []).filter(mine).reduce((s, w) => s + auditWoPaid(w), 0);
+  const vat = (DATA.revenues || []).filter(mine).reduce((s, r) => s + auditVatSigned(r), 0);
+  const fee = (DATA.revenues || []).filter(mine)
+    .reduce((s, r) => s + (toNum(r.mgmtFee) || 0) + (toNum(r.mgmtFeeVat) || 0), 0);
+  const paidOut = (DATA.ledgerManual || []).filter(m => (m.ownerName || '').trim() === name)
+    .reduce((s, m) => s + (toNum(m.amount) || 0), 0);
+  const deposits = (DATA.contracts || []).filter(mine)
+    .reduce((s, c) => s + Math.max(0, (toNum(c.deposit) || 0) - (toNum(c.depositRefunded) || 0)), 0);
+  const depositsEnded = (DATA.contracts || []).filter(c => mine(c) && (c.status === 'ended' || c.status === 'archived'))
+    .reduce((s, c) => s + Math.max(0, (toNum(c.deposit) || 0) - (toNum(c.depositRefunded) || 0)), 0);
+  return { name, apartments: (DATA.apartments || []).filter(a => (a.ownerName || '').trim() === name).length,
+    collected: auditRound2(collected), spent: auditRound2(spent),
+    paidOut: auditRound2(paidOut), managementFee: auditRound2(fee),
+    net: auditRound2(collected - spent - paidOut - vat - fee), vat: auditRound2(vat),
+    deposits: auditRound2(deposits), depositsEnded: auditRound2(depositsEnded) };
+};
+ownerLedger = function (name) {
+  const mine = r => auditRecOwner(r) === name;
+  const rows = [];
+  (DATA.revenues || []).filter(mine)
+    .forEach(r => rows.push({ date: r.date || '', desc: 'تحصيل — ' + apartmentName(r.apartmentId), amount: toNum(r.amount) || 0 }));
+  (DATA.expenses || []).filter(e => mine(e) && !e.workOrderId)
+    .forEach(e => rows.push({ date: e.date || '', desc: 'مصروف — ' + (e.description || e.category || ''), amount: -(toNum(e.amount) || 0) }));
+  (DATA.workOrders || []).filter(mine).forEach(w => {
+    const paid = auditWoPaid(w);
+    if (paid > 0) rows.push({ date: w.paidDate || w.date || '', desc: 'صيانة مدفوعة — ' + (w.title || ''), amount: -paid });
+  });
+  (DATA.revenues || []).filter(mine).forEach(r => {
+    const v = auditVatSigned(r);
+    if (v !== 0) rows.push({ date: r.date || '', desc: (v > 0 ? 'ضريبة قيمة مضافة 15% — ' : 'عكس ضريبة — ') + apartmentName(r.apartmentId), amount: -v });
+    const f = (toNum(r.mgmtFee) || 0) + (toNum(r.mgmtFeeVat) || 0);
+    if (f !== 0) rows.push({ date: r.date || '', desc: 'عمولة إدارة المكتب' + (r.mgmtRate ? ' (' + r.mgmtRate + '%)' : '') + ' — ' + apartmentName(r.apartmentId), amount: -f });
+  });
+  (DATA.ledgerManual || []).filter(m => (m.ownerName || '').trim() === name)
+    .forEach(m => rows.push({ date: m.date || '', desc: 'دفع مستحقات للمالك', amount: -(toNum(m.amount) || 0) }));
+  rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  let bal = 0;
+  rows.forEach(r => { bal = auditRound2(bal + r.amount); r.balance = bal; });
+  return rows;
+};
+
+/* ---------- دفتر الأستاذ: ختم مالك + عمولة + ضريبة عمولة صفقة + صيانة مدفوعة ---------- */
+buildLedgerEntries = function () {
+  const entries = [];
+  const push = e => { e.amount = auditRound2(e.amount); if (e.amount !== 0) entries.push(e); };
+  (DATA.revenues || []).forEach(r => {
+    const amt = toNum(r.amount) || 0;
+    if (amt === 0) return;
+    const owner = auditRecOwner(r);
+    const who = r.paymentId ? (() => { const p = (DATA.payments || []).find(x => x.id === r.paymentId); return p ? tenantName(p.tenantId) : ''; })() : '';
+    const desc = r.hotelBookingId ? ('دفعة فندق — ' + (r.description || ''))
+      : (r.paymentId ? ('إيجار — ' + who + ' (' + apartmentName(r.apartmentId) + ')')
+      : ((r.description || 'إيراد') + ' — ' + apartmentName(r.apartmentId)));
+    const credit = owner ? 'ownersPayable' : 'otherIncome';
+    const vat = r.paymentId ? Math.abs(auditVatSigned(r)) : 0;
+    const fee = Math.abs(toNum(r.mgmtFee) || 0);
+    const feeVat = Math.abs(toNum(r.mgmtFeeVat) || 0);
+    const no = r.journalNo || '';
+    if (amt > 0) {
+      push({ date: r.date || '', description: desc, debitAccount: 'cash', creditAccount: credit, amount: amt - vat - fee - feeVat, source: 'revenue', ref: r.id, no });
+      if (vat > 0) push({ date: r.date || '', description: 'ضريبة قيمة مضافة (15%) — ' + desc, debitAccount: 'cash', creditAccount: 'vatPayable', amount: vat, source: 'vat', ref: r.id, no });
+      if (fee > 0) push({ date: r.date || '', description: 'عمولة إدارة المكتب — ' + desc, debitAccount: 'cash', creditAccount: 'commissionIncome', amount: fee, source: 'mgmt-fee', ref: r.id, no });
+      if (feeVat > 0) push({ date: r.date || '', description: 'ضريبة عمولة إدارة — ' + desc, debitAccount: 'cash', creditAccount: 'vatPayable', amount: feeVat, source: 'vat', ref: r.id, no });
+    } else {
+      push({ date: r.date || '', description: 'عكس — ' + desc, debitAccount: credit, creditAccount: 'cash', amount: -amt - vat - fee - feeVat, source: 'revenue', ref: r.id, no });
+      if (vat > 0) push({ date: r.date || '', description: 'عكس ضريبة (15%) — ' + desc, debitAccount: 'vatPayable', creditAccount: 'cash', amount: vat, source: 'vat', ref: r.id, no });
+      if (fee > 0) push({ date: r.date || '', description: 'عكس عمولة إدارة — ' + desc, debitAccount: 'commissionIncome', creditAccount: 'cash', amount: fee, source: 'mgmt-fee', ref: r.id, no });
+      if (feeVat > 0) push({ date: r.date || '', description: 'عكس ضريبة عمولة إدارة — ' + desc, debitAccount: 'vatPayable', creditAccount: 'cash', amount: feeVat, source: 'vat', ref: r.id, no });
+    }
+  });
+  (DATA.deals || []).filter(d => d.status === 'closed').forEach(d => {
+    const c = dealCommissionReceived(d);
+    if (!(c > 0)) return;
+    const desc = 'عمولة مستلمة — ' + (d.propertyName || '') + ' (' + (d.clientName || '') + ')';
+    if (d.commissionVatIncluded) {
+      const vat = auditRound2(c - c / 1.15);
+      push({ date: d.date || '', description: desc, debitAccount: 'cash', creditAccount: 'commissionIncome', amount: c - vat, source: 'deal', ref: d.id, no: d.journalNo || '' });
+      push({ date: d.date || '', description: 'ضريبة قيمة مضافة على عمولة — ' + desc, debitAccount: 'cash', creditAccount: 'vatPayable', amount: vat, source: 'vat', ref: d.id, no: d.journalNo || '' });
+    } else {
+      push({ date: d.date || '', description: desc, debitAccount: 'cash', creditAccount: 'commissionIncome', amount: c, source: 'deal', ref: d.id, no: d.journalNo || '' });
+    }
+  });
+  (DATA.expenses || []).forEach(e => {
+    const amt = toNum(e.amount) || 0;
+    if (amt === 0 || e.workOrderId) return;
+    const owner = auditRecOwner(e);
+    const debit = owner ? 'ownersPayable' : expenseAccount(e.category);
+    if (amt > 0) push({ date: e.date || '', description: (e.description || e.category || 'مصروف'), debitAccount: debit, creditAccount: 'cash', amount: amt, source: 'expense', ref: e.id, no: e.journalNo || '' });
+    else push({ date: e.date || '', description: 'عكس — ' + (e.description || e.category || 'مصروف'), debitAccount: 'cash', creditAccount: debit, amount: -amt, source: 'expense', ref: e.id, no: e.journalNo || '' });
+  });
+  (DATA.ledgerManual || []).forEach(m => {
+    const amt = toNum(m.amount) || 0;
+    if (!(amt > 0)) return;
+    push({ date: m.date || '', description: (m.ownerName ? ('دفع مستحقات — ' + m.ownerName + ': ') : '') + (m.description || 'قيد يدوي'), debitAccount: m.debitAccount, creditAccount: m.creditAccount, amount: amt, source: 'manual', id: m.id, ref: m.id, no: m.journalNo || '' });
+  });
+  (DATA.contracts || []).forEach(c => {
+    const dep = toNum(c.deposit) || 0;
+    if (dep > 0) push({ date: c.startDate || '', description: 'تأمين مستلم — عقد ' + apartmentName(c.apartmentId) + ' (' + tenantName(c.tenantId) + ')', debitAccount: 'cash', creditAccount: 'depositsPayable', amount: dep, source: 'deposit', ref: c.id, no: c.journalNo || '' });
+    const ref = toNum(c.depositRefunded) || 0;
+    if (ref > 0) push({ date: c.depositRefundedDate || c.endDate || c.startDate || '', description: 'استرداد تأمين — عقد ' + apartmentName(c.apartmentId) + ' (' + tenantName(c.tenantId) + ')', debitAccount: 'depositsPayable', creditAccount: 'cash', amount: ref, source: 'deposit-refund', ref: c.id, no: c.journalNo || '' });
+  });
+  (DATA.workOrders || []).forEach(w => {
+    const paid = auditWoPaid(w);
+    if (!(paid > 0)) return;
+    const owner = auditRecOwner(w);
+    push({ date: w.paidDate || w.date || '', description: 'صيانة مدفوعة — ' + (w.title || 'أمر شغل'), debitAccount: owner ? 'ownersPayable' : 'مصروف — صيانة', creditAccount: 'cash', amount: paid, source: 'workorder', ref: w.id, no: w.journalNo || '' });
+  });
+  entries.sort((a, b) => (a.date || '').localeCompare(b.date || '') || ((a.no || 0) - (b.no || 0)));
+  return entries;
+};
+maintenanceSpend = function (monthStr) {
+  const wo = (DATA.workOrders || []).filter(w => ((w.paidDate || w.date || '').slice(0, 7)) === monthStr)
+    .reduce((s, w) => s + auditWoPaid(w), 0);
+  const ex = (DATA.expenses || []).filter(e => (e.date || '').slice(0, 7) === monthStr && /صيانة/.test(e.category || ''))
+    .reduce((s, e) => s + (toNum(e.amount) || 0), 0);
+  return auditRound2(wo + ex);
+};
+
+/* ---------- 14) نسبة تحصيل الشيفت: المجموعة كاملة من الأول ---------- */
+const _gptShiftReportData = shiftReportData;
+shiftReportData = function (win) {
+  const base = _gptShiftReportData(win);
+  const revs = (DATA.revenues || []).filter(r => inShiftWindow(r, win));
+  const startD = localDateStr(win.start), endD = localDateStr(win.end);
+  const cohort = (DATA.payments || []).filter(p => {
+    if (!p.contractId || isContractEnded(p.contractId)) return false;
+    const dueInWin = (p.dueDate || '') >= startD && (p.dueDate || '') <= endD;
+    const overdueAtStart = auditGraceEnd(p) < startD && remainingOf(p) > 0.005;
+    const paidInWin = revs.some(r => r.paymentId === p.id && (toNum(r.amount) || 0) > 0);
+    return dueInWin || overdueAtStart || paidInWin;
+  });
+  const cohortIds = new Set(cohort.map(p => p.id));
+  const collectedOnCohort = auditRound2(revs
+    .filter(r => r.paymentId && cohortIds.has(r.paymentId))
+    .reduce((s, r) => s + auditReceiptApplied(r), 0));
+  const remainingCohort = auditRound2(cohort.reduce((s, p) => s + remainingOf(p), 0));
+  const denom = auditRound2(remainingCohort + Math.max(0, collectedOnCohort));
+  base.rate = denom > 0 ? Math.max(0, Math.min(100, Math.round(Math.max(0, collectedOnCohort) / denom * 100))) : 100;
+  base.dueAmt = remainingCohort;
+  base.dueList = cohort.filter(p => remainingOf(p) > 0.005);
+  return base;
+};
+
+/* ---------- 21+24+23) استيراد إيجار: ضريبة صريحة، مطابقة أطراف، لا ادعاء مطابقة ---------- */
+const _gptBuildEjarImport = buildEjarImport;
+buildEjarImport = function (val) {
+  const errs = validateEjarImport(val);
+  if (!val.vatChoice) errs.push('اختر نوع العقد: سكني معفى أو تجاري خاضع لضريبة 15% — ما بنخمّنش');
+  const apt = (DATA.apartments || []).find(a => a.id === val.apartmentId);
+  const aptOwner = apt ? (apt.ownerName || '').trim() : '';
+  const landlord = (val.landlordName || '').trim();
+  if (aptOwner && landlord && aptOwner !== landlord && !val.confirmParties) {
+    errs.push('اسم المالك في عقد إيجار («' + landlord + '») مختلف عن مالك الوحدة المسجل («' + aptOwner + '») — راجع، ولو متأكد علّم خانة التأكيد');
+  }
+  const sameName = (DATA.tenants || []).filter(t => t.name && t.name.trim() === (val.tenantName || '').trim());
+  if (sameName.length && !val.confirmParties) {
+    const t = sameName[0];
+    errs.push('فيه مستأجر مسجل بنفس الاسم' + (t.phone ? ' (جواله ' + t.phone + ')' : '') +
+      ' — لو هو نفس الشخص علّم خانة التأكيد، ولو شخص تاني ميّز الاسم');
+  }
+  if (errs.length) return { errors: errs };
+  const built = _gptBuildEjarImport(val);
+  if (built.errors) return built;
+  built.contract.vatApplicable = val.vatChoice === 'commercial';
+  built.contract.ownerName = aptOwner || landlord;
+  built.importRec.vatApplicable = built.contract.vatApplicable;
+  if (built.tenantIsNew && val.tenantPhone) built.tenant.phone = val.tenantPhone.trim();
+  return built;
+};
+ejarImportChecklist = function (imp) {
+  const pays = imp.contractId ? (DATA.payments || []).filter(p => p.contractId === imp.contractId) : [];
+  const sum = auditRound2(pays.reduce((s, p) => s + (toNum(p.amount) || 0), 0));
+  const items = [
+    { key: 'number', label: 'رقم عقد إيجار مكتوب', ok: !!(imp.ejarNumber && String(imp.ejarNumber).trim()) },
+    { key: 'parties', label: 'المالك والمستأجر مكتوبان', ok: !!(imp.landlordName && String(imp.landlordName).trim() && imp.tenantName && String(imp.tenantName).trim()) },
+    { key: 'dates', label: 'التواريخ سليمة (النهاية بعد البداية)', ok: !!(imp.startDate && imp.endDate && imp.endDate > imp.startDate) },
+    { key: 'amount', label: 'قيمة الإيجار أكبر من صفر', ok: (toNum(imp.rentAmount) || 0) > 0 },
+    { key: 'plan', label: 'الأقساط مبنية ومجموعها = قيمة العقد', ok: pays.length > 0 && Math.abs(sum - (toNum(imp.rentAmount) || 0)) < 0.01 }
+  ];
+  const passed = items.filter(i => i.ok).length;
+  return { items, passed, total: items.length, allOk: passed === items.length };
+};
+ejarImportStatusLabel = function (s) {
+  return s === 'matched' ? 'مكتمل الحقول' : 'ناقص حقول — راجع';
+};
+
+/* ---------- واتساب وإيصال: المبلغ المطلوب شامل الضريبة وبنودها ظاهرة ---------- */
+function auditGrossDue(p) {
+  const rem = remainingOf(p);
+  return auditContractVat(p) ? auditRound2(rem * 1.15) : rem;
+}
+const _gptBuildWaLink = buildWaLink;
+buildWaLink = function (tenant, payment) {
+  const phone = normalizePhone(tenant && (tenant.phone || tenant.phone2));
+  if (!phone) return null;
+  const rem = remainingOf(payment);
+  const gross = auditGrossDue(payment);
+  const vatLine = gross > rem
+    ? ' (منها ضريبة قيمة مضافة ' + fmtMoney(auditRound2(gross - rem)) + ' على عقد تجاري)'
+    : '';
+  const msg = 'السلام عليكم ' + tenant.name + '، نذكركم بأن دفعة إيجار ' + apartmentName(payment.apartmentId) +
+    ' مستحقة بتاريخ ' + payment.dueDate + '، والمبلغ المطلوب سداده ' + fmtMoney(gross) + vatLine + '. شكرًا لكم.';
+  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+};
+const _gptReceiptHtml = receiptHtml;
+receiptHtml = function (rc) {
+  const p = rc.paymentId ? DATA.payments.find(x => x.id === rc.paymentId) : null;
+  const vat = auditVatSigned(rc);
+  const base = auditReceiptApplied(rc);
+  return '<div class="panel open" id="receiptPanel">' +
+    '<h3>إيصال قبض رقم ' + (rc.receiptNo || '—') + '</h3>' +
+    '<div class="receipt-card"><table><tbody>' +
+    '<tr><td>التاريخ</td><td>' + fmtDate(rc.date) + '</td></tr>' +
+    '<tr><td>المستأجر</td><td>' + esc(p ? tenantName(p.tenantId) : '—') + '</td></tr>' +
+    '<tr><td>الشقة</td><td>' + esc(apartmentName(rc.apartmentId)) + '</td></tr>' +
+    (vat !== 0
+      ? '<tr><td>قيمة الإيجار قبل الضريبة</td><td>' + fmtMoney(base) + '</td></tr>' +
+        '<tr><td>ضريبة قيمة مضافة 15%</td><td>' + fmtMoney(vat) + '</td></tr>'
+      : '') +
+    '<tr><td>المبلغ المستلم</td><td><strong>' + fmtMoney(rc.amount) + '</strong></td></tr>' +
+    '<tr><td>طريقة الدفع</td><td>' + esc(rc.method || '—') + '</td></tr>' +
+    (p ? '<tr><td>المتبقي على الدفعة (قبل الضريبة)</td><td>' + fmtMoney(remainingOf(p)) + ' من أصل ' + fmtMoney(p.amount) +
+      (auditContractVat(p) && remainingOf(p) > 0 ? ' — المطلوب سداده شامل الضريبة ' + fmtMoney(auditGrossDue(p)) : '') + '</td></tr>' : '') +
+    '</tbody></table></div>' +
+    '<p class="muted" style="font-size:12.5px;margin-top:8px">هذا الإيصال ليس فاتورة ضريبية — بل سند قبض من واقع سجلات البرنامج.</p>' +
+    '<div class="panel-actions"><button type="button" class="btn" onclick="window.print()">طباعة الإيصال</button><button type="button" class="btn ghost" id="closeReceipt">إغلاق</button></div>' +
+    '</div>';
+};
+
+/* ---------- 15+16) مسح شامل صادق + نسخة فارغة لا تُصدَّر ---------- */
+function auditWipeSiblingKeys() {
+  try {
+    try { window.localStorage.removeItem(AUDIT_SNAPSHOT_KEY); } catch (e) { /* تجاهل */ }
+    try {
+      const idx = JSON.parse(window.localStorage.getItem(STORAGE_KEY + ':quarantined-index') || '[]');
+      idx.forEach(k => { try { window.localStorage.removeItem(k); } catch (e) { /* تجاهل */ } });
+      window.localStorage.removeItem(STORAGE_KEY + ':quarantined-index');
+    } catch (e) { /* تجاهل */ }
+    const keys = [];
+    for (let i = 0; i < (window.localStorage.length || 0); i++) keys.push(window.localStorage.key(i));
+    keys.forEach(k => {
+      if (k && (k === AUDIT_SNAPSHOT_KEY || k.indexOf(STORAGE_KEY + ':quarantined:') === 0)) {
+        window.localStorage.removeItem(k);
+      }
+    });
+  } catch (e) { /* تجاهل */ }
+}
+const _gptEmptyData = emptyData;
+emptyData = function () {
+  const d = _gptEmptyData();
+  d.settings = d.settings || {};
+  d.settings.officeName = '';
+  d.settings.managementRate = 0;
+  d.settings.vatRegistered = false;
+  d.meta = d.meta || {};
+  if (DATA && DATA.meta) {
+    d.meta.receiptSeq = toNum(DATA.meta.receiptSeq) || 0;
+    d.meta.journalSeq = toNum(DATA.meta.journalSeq) || 0;
+  }
+  return d;
+};
+function auditDataIsEmpty() {
+  if (!DATA) return true;
+  return BACKUP_COLLECTIONS.every(k => !Array.isArray(DATA[k]) || DATA[k].length === 0);
+}
+
+/* ---------- 26) وحدات بلا مالك: تحذير ظاهر، لا تحويل صامت لفلوس مكتب ---------- */
+function auditUnclassifiedUnits() {
+  return (DATA.apartments || []).filter(a => !(a.ownerName || '').trim() && !a.officeOwned);
+}
+
+/* ---------- 30) أرقام عربية عشرية + تحقق رقمي لا يبتلع بصمت ---------- */
+const _gptToNum = toNum;
+toNum = function (v) {
+  if (typeof v === 'string') v = v.replace(/٫/g, '.');
+  return _gptToNum(v);
+};
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('submit', e => {
+    const form = e.target;
+    if (!form || !form.id || typeof FormData === 'undefined') return;
+    let fd;
+    try { fd = new FormData(form); } catch (err) { return; }
+    const bad = msg => { e.preventDefault(); e.stopPropagation(); showToast(msg); };
+    const num = name => { const v = fd.get(name); return (v === null || v === '') ? null : toNum(v); };
+    if (form.id === 'dealForm') {
+      const rate = num('commissionRate');
+      if (rate !== null && (rate < 0 || rate > 100)) return bad('نسبة العمولة لازم تكون بين صفر و100%');
+      if ((num('buyPrice') || 0) < 0 || (num('costs') || 0) < 0) return bad('سعر الشراء والتكاليف ما يكونوش بالسالب');
+    }
+    if (form.id === 'contractForm') {
+      if ((num('deposit') || 0) < 0 || (num('depositRefunded') || 0) < 0) return bad('التأمين والمسترد منه ما يكونوش بالسالب');
+      if ((num('depositRefunded') || 0) > (num('deposit') || 0) + 0.005) return bad('المسترد من التأمين أكبر من التأمين نفسه');
+    }
+    if (form.id === 'lateNoteForm' || form.id === 'graceForm') {
+      const g = num('graceDays');
+      if (g !== null && (g < 0 || g > 365 || Math.floor(g) !== g)) return bad('أيام المهلة لازم تكون عددًا صحيحًا بين صفر و365');
+    }
+    if (form.id === 'requestForm') {
+      const b1 = num('budgetMin'), b2 = num('budgetMax');
+      if ((b1 !== null && b1 < 0) || (b2 !== null && b2 < 0)) return bad('الميزانية ما تكونش بالسالب');
+      if (b1 !== null && b2 !== null && b2 > 0 && b1 > b2) return bad('الحد الأدنى للميزانية أكبر من الحد الأقصى');
+    }
+  }, true);
+}
+
+/* ---------- 26) تحذير وحدات غير مصنفة على الرئيسية والحسابات ---------- */
+const _gptDecorate = auditDecorate;
+auditDecorate = function () {
+  _gptDecorate();
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  if (auditIsLocked()) return;
+  const staff = typeof guardIsStaff === 'function' && guardIsStaff();
+  if (staff) return;
+  const main = document.getElementById('main');
+  if (!main || !main.insertAdjacentHTML) return;
+  const un = auditUnclassifiedUnits();
+  if (un.length && (currentTab === 'dashboard' || currentTab === 'apartments' || currentTab === 'accounting') &&
+      !document.getElementById('auditUnclassified')) {
+    main.insertAdjacentHTML('afterbegin',
+      '<div class="alert-warn" id="auditUnclassified" style="font-size:15px;line-height:1.9">' +
+      '<b>' + un.length + ' وحدة بلا مالك مسجل وبلا تأكيد «ملك المكتب»:</b> ' +
+      un.map(a => esc(a.name)).join('، ') +
+      ' — تحصيلاتها بتتحسب حاليًا فلوس مكتب. افتح تعديل الوحدة واكتب المالك أو أكّد إنها ملك المكتب.</div>');
+  }
+};
+
+/* ---------- شيفت المكتب: حصيلة اليوم كله، لا ما قبل نهاية الشيفت فقط ---------- */
+const _gptShiftWindows = shiftWindows;
+shiftWindows = function (now) {
+  const w = _gptShiftWindows(now);
+  if (w.mode === 'office') {
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    w.current = { key: 'office', label: 'شيفت اليوم', start: w.current.start, end };
+    const s = shiftSettings();
+    const p = String(s.officeEnd || '16:00').split(':');
+    const officeEnd = new Date(now); officeEnd.setHours(+p[0] || 16, +p[1] || 0, 0, 0);
+    w.officeEnded = now >= officeEnd;
+  }
+  return w;
+};
+const _gptRenderShiftReport = renderShiftReport;
+renderShiftReport = function () {
+  const now = new Date();
+  const w = shiftWindows(now);
+  if (w.mode === 'office') {
+    return w.officeEnded ? shiftHarvestHtml(w.current) : shiftPlanHtml(w.current);
+  }
+  return _gptRenderShiftReport();
+};
+
+/* إعدادات الشيفت تحمل اسم المكتب — الحفظ ما يمسحوش */
+const _gptShiftSettings = shiftSettings;
+shiftSettings = function () {
+  const s = _gptShiftSettings();
+  s.officeName = (DATA && DATA.settings && DATA.settings.officeName) || '';
+  return s;
+};
+
+/* =====================================================================
    العمدة — النسخة التجريبية المحدودة (تُحقن عبر build-v4.py في نسخة
    مشتقة من التجريبية فقط؛ الرئيسية/التجريبية/البيع لا تتغير).
    حزمة «شهري وطويل» فقط (1,125 ر.س) بحدود سجلات واضحة:
@@ -6244,6 +6922,7 @@ function limitedBannerHtml() {
   return '<div class="honest-box" id="limitedBanner" style="font-size:14.5px">' +
     '<b>نسخة تجريبية محدودة</b> — حزمة «شهري وطويل» (1,125 ر.س) للتجربة ببيانات مثال. ' +
     'حدود التجربة: <b>5 وحدات / 10 مستأجرين / 10 عقود</b> من سجلاتك إنت (الأمثلة ما بتتحسبش في الحد)، والبيانات الظاهرة أمثلة للتعلم تقدر تمسحها. ' +
+    'بياناتك هنا مش بتتنقل لوحدها للنسخة المدفوعة: امسح الأمثلة، صدّر نسخة احتياطية من التجربة، واستوردها في ملف البيع. ' +
     limitedBuyHtml() + '</div>';
 }
 function limitedLockedCardHtml() {
@@ -6281,6 +6960,11 @@ function limitedDecorate() {
     });
     main.insertAdjacentHTML('beforeend', limitedLockedCardHtml());
   }
+  /* نمط شيفت الفندق مش في الحزمة دي */
+  main.querySelectorAll('select[name="shiftMode"], input[name="hotelShift1End"], input[name="hotelShift2End"]').forEach(inp => {
+    const f = inp.closest ? inp.closest('.field') : null;
+    if (f) f.style.display = 'none';
+  });
   if (currentTab === 'deals') {
     /* خطة أقساط البيع: الحقول والزر والملخص مقفولين بملاحظة */
     main.querySelectorAll('[data-sale-plan]').forEach(b => { b.style.display = 'none'; });
@@ -6340,9 +7024,22 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   }, true);
   document.addEventListener('submit', e => {
     const form = e.target;
-    if (!form || !form.id || (openPanel && openPanel.editId)) return;
+    if (!form || !form.id) return;
     const formMap = { apartmentForm: 'apartments', tenantForm: 'tenants', contractForm: 'contracts' };
-    if (formMap[form.id] && limitedAtCap(formMap[form.id])) {
+    /* تعديل سجل مثال وتحويله لشغل حقيقي بيتحسب في الحد زي الإضافة */
+    if (formMap[form.id] && openPanel && openPanel.editId) {
+      const kind = formMap[form.id];
+      const rec = DATA && DATA[kind] ? DATA[kind].find(r => r.id === openPanel.editId) : null;
+      if (rec && typeof auditIsSeed === 'function' && auditIsSeed(rec)) {
+        if (limitedAtCap(kind)) {
+          e.preventDefault(); e.stopPropagation();
+          limitedShowUpgrade(kind);
+          return;
+        }
+        rec.realConverted = true; /* تحويل المثال لشغل حقيقي بيتحسب في الحد من دلوقتي */
+      }
+    }
+    if (formMap[form.id] && !(openPanel && openPanel.editId) && limitedAtCap(formMap[form.id])) {
       e.preventDefault(); e.stopPropagation();
       limitedShowUpgrade(formMap[form.id]);
       return;
