@@ -1,0 +1,107 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>اليوم اللي ما عشتوش — ديمو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#faf6ee;color:#22304a;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}.badge{display:inline-block;background:#fdf0d3;color:#8a5a08;padding:2px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:10px 0 4px;line-height:1.3}.sub{color:#5a6579;margin:0 0 22px}
+.card{background:#fff;border:1px solid #e2d9c4;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 30px rgba(34,48,74,.06)}
+.card.night{background:#1d2f52;color:#e9edf6;border-color:#33477a}.card.night .hint{color:#aebbd6}
+.step{font-size:.85rem;font-weight:800;color:#a86a0d;letter-spacing:.02em}.night .step{color:#f2d492}
+h2{margin:4px 0 6px;font-size:1.45rem}.hint{color:#5a6579;margin:0 0 14px;font-size:.96rem}
+textarea{width:100%;min-height:64px;border:1.5px solid #d8cdb2;border-radius:12px;padding:12px 14px;font:inherit;font-size:1.05rem;background:#fffdf7;color:#22304a;resize:vertical}
+textarea:focus{outline:3px solid #f2d492;border-color:#c07f1e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid #d8cdb2;background:#fffdf7;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer;min-height:44px}
+.chip:hover{background:#fdf0d3}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;background:#c07f1e;color:#fff}
+.btn:hover{background:#a86a0d}.btn.ghost{background:transparent;color:#22304a;border:1.5px solid #d8cdb2}.night .btn.ghost{color:#e9edf6;border-color:#4a5f8f}
+.btn.good{background:#2e7d4f}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.msg{display:none;margin-top:12px;background:#fdf0d3;border-radius:12px;padding:10px 14px}.msg.show{display:block}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.compare{grid-template-columns:1fr}}
+.side{border-radius:14px;padding:16px;background:#fdf6e3;border:1px solid #ecd9a8}.side.lived{background:#eef3fb;border-color:#c9d6ee}
+.side b{display:block;font-size:.85rem;margin-bottom:6px}.side p{margin:0;font-size:1.12rem;font-weight:600}
+.result{display:none;text-align:center;padding:8px 0}.result.show{display:block}.result .big{font-size:1.6rem;font-weight:800;margin:6px 0}
+.counter{text-align:center;font-size:1.05rem}.counter b{font-size:1.7rem;color:#2e7d4f}
+.hidden{display:none!important}.foot{color:#5a6579;font-size:.9rem;text-align:center;margin-top:26px}
+.sample{width:100%;margin-bottom:4px}
+</style></head><body><main class="wrap">
+<span class="badge">ديمو تجريبي — جرّبه دلوقتي في دقيقة</span>
+<h1>اليوم اللي ما عشتوش</h1>
+<p class="sub">الصبح تكتب أمنية واحدة ليومك، بكلماتك أنت. وبالليل تحط سطرين جنب بعض: اليوم اللي عشته، واليوم اللي اتمنيته. والأمنية اللي ما اتعاشتش ما بتموتش — بتستناك لبكرة.</p>
+<button class="btn ghost sample" id="sampleBtn" type="button">مش عارف تبدأ؟ جرّب بمثال جاهز</button>
+
+<section class="card" id="morningCard">
+<div class="step">١ — الصبح ☀️</div><h2>النهاردة أتمنى أن…</h2>
+<p class="hint">حاجة واحدة بس، بحجم اليوم، وفيها شخص أو مكان أو فعل واضح. الأداة مش هتقترح عليك أمنية أبدًا — الكلام كلامك.</p>
+<div class="chips" id="chips"></div>
+<textarea id="wish" placeholder="مثال: أتصل بأمي وأقعد أكلمها على رواقة" maxlength="160"></textarea>
+<div class="msg" id="wishMsg"></div>
+<div class="row"><button class="btn" id="saveWish" type="button">دي أمنيتي النهاردة</button></div>
+</section>
+
+<section class="card night hidden" id="eveningCard">
+<div class="step">٢ — بالليل 🌙</div><h2>يومك كان عامل إزاي فعلًا؟</h2>
+<p class="hint">سطر واحد بكلماتك، من غير تجميل.</p>
+<textarea id="lived" placeholder="مثال: رحت الشغل، رجعت تعبان، قعدت على التليفون" maxlength="160"></textarea>
+<div class="msg" id="livedMsg"></div>
+<div class="row"><button class="btn" id="showCompare" type="button">شوف السطرين جنب بعض</button>
+<button class="btn ghost" id="heavyDay" type="button">يوم تقيل</button></div>
+</section>
+
+<section class="card hidden" id="compareCard">
+<div class="step">٣ — المقارنة</div><h2>سطرين… وانت اللي كتبت الاتنين</h2>
+<div class="compare">
+<div class="side"><b>☀️ اللي اتمنيته الصبح</b><p id="wishOut"></p></div>
+<div class="side lived"><b>🌙 اللي عشته فعلًا</b><p id="livedOut"></p></div>
+</div>
+<p class="hint" style="margin-top:14px">عشت أمنيتك النهاردة؟</p>
+<div class="row">
+<button class="btn good" data-outcome="lived" type="button">عشتها ✓</button>
+<button class="btn" data-outcome="carry" type="button">لسه… آخدها معايا لبكرة</button>
+<button class="btn ghost" data-outcome="letgo" type="button">خلاص، هسيبها</button>
+</div>
+<div class="result" id="result"><div class="big" id="resultTitle"></div><p id="resultText" class="hint"></p>
+<div class="row" style="justify-content:center"><button class="btn ghost" id="again" type="button">جرّب يوم جديد</button></div></div>
+</section>
+
+<section class="card counter"><div>أيام عشتها زي ما اتمنيت</div><b id="count">0</b> <span id="ofDays">من 0 يوم</span>
+<p class="hint">الرقم الوحيد اللي بيظهر… وبيكبر. مفيش سلسلة بتتكسر، ومفيش لوم.</p></section>
+
+<p class="foot">من غير ذكاء اصطناعي، ومن غير ما الأداة تألّف جملة واحدة عن حياتك.<br>كل حاجة بتتكتب هنا بتفضل في متصفحك بس — الديمو ده مش بيبعت أي حاجة لأي حد.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scaffolds=["أتصل بـ","أمشي إلى","أقعد مع","أزور","أقرأ","ألعب مع"];
+scaffolds.forEach(s=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=s+"…";b.onclick=()=>{$("wish").value=s+" ";$("wish").focus()};$("chips").appendChild(b)});
+let state=JSON.parse(localStorage.getItem("day-demo")||'{"lived":0,"days":0,"carry":""}');
+function renderCount(){$("count").textContent=state.lived;$("ofDays").textContent="من "+state.days+" يوم"}
+renderCount();
+if(state.carry){$("wish").value=state.carry;$("wishMsg").textContent="أمنيتك من امبارح لسه مستنياك 🌅";$("wishMsg").classList.add("show")}
+const vague=["سعيد","سعيدة","مبسوط","ناجح","أفضل","احسن","أحسن","مرتاح","هادي"];
+$("sampleBtn").onclick=()=>{$("wish").value="أتصل بأمي وأقعد أكلمها على رواقة";$("lived").value="رحت الشغل، رجعت تعبان، وقعدت على التليفون لحد ما نمت";$("wishMsg").classList.remove("show");$("wish").focus()};
+$("saveWish").onclick=()=>{
+ const w=$("wish").value.trim();
+ if(w.length<8){$("wishMsg").textContent="اكتب أمنية صغيرة وواضحة… مين؟ فين؟ إيه بالظبط؟";$("wishMsg").classList.add("show");return}
+ if(vague.some(v=>w.includes(v))&&w.split(/\s+/).length<5){$("wishMsg").textContent="دي أمنية كبيرة وحلوة، بس خلّيها بحجم النهاردة: مين؟ فين؟ إيه أصغر نسخة منها تقدر تعيشها النهاردة؟";$("wishMsg").classList.add("show");return}
+ $("wishMsg").classList.remove("show");
+ $("eveningCard").classList.remove("hidden");
+ $("eveningCard").scrollIntoView({behavior:"smooth"});
+};
+function finish(kind){
+ state.days++;
+ if(kind==="lived"){state.lived++;state.carry="";$("resultTitle").textContent="عشتها ✓";$("resultText").textContent="دي كانت أمنيتك الصبح، وعشتها بالليل. الرقم كبر."}
+ if(kind==="carry"){state.carry=$("wish").value.trim();$("resultTitle").textContent="لسه معاك لبكرة 🌅";$("resultText").textContent="الأمنية ما ماتتش — هتستناك بكرة الصبح زي ما هي، بكلماتك."}
+ if(kind==="letgo"){state.carry="";$("resultTitle").textContent="خلاص، سبتها";$("resultText").textContent="بكرة أمنية جديدة. من غير لوم ومن غير ما حاجة تتخصم منك."}
+ if(kind==="heavy"){state.carry=$("wish").value.trim();$("resultTitle").textContent="بكرة يوم جديد";$("resultText").textContent="مفيش مقارنة النهاردة ومفيش أسئلة. أمنيتك محمولة لبكرة بهدوء."}
+ localStorage.setItem("day-demo",JSON.stringify(state));renderCount();
+ $("result").classList.add("show");$("result").scrollIntoView({behavior:"smooth"});
+}
+$("showCompare").onclick=()=>{
+ const l=$("lived").value.trim();
+ if(l.length<4){$("livedMsg").textContent="اكتب سطر واحد بس عن يومك الحقيقي.";$("livedMsg").classList.add("show");return}
+ $("livedMsg").classList.remove("show");
+ $("wishOut").textContent=$("wish").value.trim();$("livedOut").textContent=l;
+ $("compareCard").classList.remove("hidden");$("compareCard").scrollIntoView({behavior:"smooth"});
+};
+document.querySelectorAll("[data-outcome]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-outcome]").forEach(x=>x.disabled=true);finish(b.dataset.outcome)});
+$("heavyDay").onclick=()=>{$("wishOut").textContent=$("wish").value.trim();$("livedOut").textContent="يوم تقيل — من غير مقارنة";$("compareCard").classList.remove("hidden");document.querySelectorAll("[data-outcome]").forEach(x=>x.disabled=true);finish("heavy")};
+$("again").onclick=()=>location.reload();
+</script></body></html>
