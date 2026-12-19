@@ -486,7 +486,7 @@
 <div id="app">
   <nav class="side">
     <div class="brand">
-      <div class="brand-mark"><span>R</span><div><div class="title">Real Estate Solution</div><div class="brand-caption">Phase One — يومي وأسبوعي</div></div></div>
+      <div class="brand-mark"><span>R</span><div><div class="title">Real Estate Solution</div><div class="brand-caption">Phase One — يومي وأسبوعي — تجريبي</div></div></div>
       <div class="sub">إدارة الحجوزات اليومية والأسبوعية والغرف</div>
       <div class="trial-badge">نسخة تجريبية محدودة — Phase One يومي وأسبوعي</div>
     </div>
@@ -1306,11 +1306,11 @@ const LEVEL_RANK = {essential:0, pro:1, commercial:2, ultimate:3};
 let currentLevel = 'ultimate'; /* التجربة: كل المستويات مفتوحة — نبدأ بالشاملة لعرض كل شيء */
 function levelAtLeast(l){ return (LEVEL_RANK[currentLevel] || 0) >= (LEVEL_RANK[l] || 0); }
 function levelInfo(id){ return LEVELS.find(x=>x.id===id) || LEVELS[0]; }
-/* ================= الحزم الثلاث (دفعة واحدة — ليست اشتراكًا) ================= */
+/* ================= المراحل الثلاث (دفعة واحدة — ليست اشتراكًا) ================= */
 const PACKAGES = [
   {id:'short', label:'يومي + أسبوعي', usd:200, sar:750, desc:'فنادق وشقق مفروشة — حجوزات يومية وأسبوعية'},
   {id:'long', label:'شهري وطويل', usd:300, sar:1125, desc:'شهري / ربع سنوي / نصف سنوي / سنوي — إدارة إيجارات طويلة الأجل'},
-  {id:'full', label:'النسخة الكاملة', usd:500, sar:1875, desc:'كل الحزم + الحسابات والميزانية'},
+  {id:'full', label:'النسخة الكاملة', usd:500, sar:1875, desc:'كل المراحل + الحسابات والميزانية'},
 ];
 const PACKAGE_TABS = {
   short: ['dashboard','hotels','apartments','tenants','payments','revenues','expenses','search','backup'],
@@ -1873,7 +1873,7 @@ function downloadICS(){
   const blob = new Blob([buildICS()], {type:'text/calendar;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = 'alomda-calendar-' + todayStr() + '.ics';
+  a.href = url; a.download = 'real-estate-solution-calendar-' + todayStr() + '.ics';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 2000);
 }
@@ -1918,7 +1918,7 @@ function showLoadError(msg){
       const blob = new Blob([quarantinedRaw], {type:'application/json'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'alomda-quarantined-data.json';
+      a.href = url; a.download = 'real-estate-solution-quarantined-data.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url), 2000);
     });
@@ -2118,7 +2118,7 @@ function render(){
   else if(currentTab==='budget') main.innerHTML = renderBudget();
   attachHandlers();  const pkg = packageInfo(currentPackage);
   const tabLabel = (TABS.find(t=>t.id===currentTab)||{}).label || '';
-  if(typeof main.insertAdjacentHTML === 'function') main.insertAdjacentHTML('afterbegin', `<div class="crumb">الحزمة: <b>${esc(pkg.label)}</b> ← ${esc(tabLabel)}</div>`);
+  if(typeof main.insertAdjacentHTML === 'function') main.insertAdjacentHTML('afterbegin', `<div class="crumb">المرحلة: <b>${esc(pkg.label)}</b> ← ${esc(tabLabel)}</div>`);
   /* بحث سريع فوق القوائم (§7): فلترة فورية بدون إعادة تحميل */
   if(['apartments','tenants','contracts','hotels'].includes(currentTab)){
     const tables = main.querySelectorAll('table');
@@ -4411,7 +4411,7 @@ function attachHandlers(){
       const tabDef = TABS.find(t=>t.id===currentTab);
       if(!packageAllows(currentTab)) currentTab = 'dashboard';
       renderPackageBar();
-      showToast('الحزمة الحالية: ' + packageInfo(currentPackage).label);
+      showToast('المرحلة الحالية: ' + packageInfo(currentPackage).label);
       render();
     });
   }
@@ -6840,8 +6840,8 @@ shiftSettings = function () {
   return s;
 };
 
-/* Real Estate Solution — نسخة بيع Real Estate Solution Phase One (يومي وأسبوعي) (750 ر.س / $200)
-   تُحقن في ملف مشتق من نسخة البيع الموحّدة المُصلحة: حزمة واحدة ثابتة،
+/* نسخة بيع Real Estate Solution Phase One (يومي وأسبوعي) (750 ر.س / $200)
+   تُحقن في ملف مشتق من نسخة البيع الموحّدة المُصلحة: مرحلة واحدة ثابتة،
    بلا حدود سجلات، بلا بانر تجربة. العقود الشهرية/الطويلة وخطة أقساط
    البيع والتسعير الشهري مقفولة بملاحظة ترقية صادقة (الترقية للشهري
    والطويل بالفرق 375 ر.س، وللكاملة بالفرق 1,125 ر.س). */
@@ -6851,7 +6851,7 @@ function dailyWeeklyLockedCardHtml() {
     '<li>خطة أقساط البيع (حجز + دفعات + تسليم).</li>' +
     '<li>التسعير الشهري وباقة 30 ليلة.</li></ul>' +
     '<p>Phase One دي Real Estate Solution Phase One (يومي وأسبوعي) كاملة بلا حدود سجلات: حجوزات يومية وأسبوعية بسعر أسبوعي حقيقي، غرف، تنظيف وإشغال.</p>' +
-    '<p>الترقية بدفع الفرق فقط: لـPhase Two (شهري وطويل) 375 ر.س، ولـPhase Three — Full Package ‏1,125 ر.س، وبياناتك بتتنقل بتصدير نسخة احتياطية من هنا واستيرادها في الملف الجديد.</p>' +
+    '<p>الترقية بدفع الفرق فقط: لـPhase Two (شهري وطويل) 375 ر.س، ولـPhase Three — Full Package 1,125 ر.س، وبياناتك بتتنقل بتصدير نسخة احتياطية من هنا واستيرادها في الملف الجديد.</p>' +
     '<p class="fineprint">بصراحة: الإدخال يدوي — ما فيه ربط حي مع إيجار أو Booking أو Airbnb، ولا قالب استيراد Excel/CSV، ورقم المالك قفل عابر على الجهاز مش تشفير.</p></div>';
 }
 function dailyWeeklyDecorate() {
@@ -6872,9 +6872,9 @@ function dailyWeeklyDecorate() {
   /* قفل التسعير الشهري: إخفاء الحقول والخيارات */
   main.querySelectorAll('input[name="monthlyRate"]').forEach(inp => {
     const f = inp.closest ? inp.closest('.field') : null;
-    if (f) f.style.display = 'none'; inp.value = '';
+    if (f) f.style.display = 'none'; /* preserve stored monthlyRate for upgrade */
   });
-  main.querySelectorAll('select[name="pricingMethod"] option[value="package30"], select[name="pricingMethod"] option[value="calendar"]').forEach(o => o.remove());
+  main.querySelectorAll('select[name="pricingMethod"] option[value="package30"], select[name="pricingMethod"] option[value="calendar"]').forEach(o => { if(!o.selected) o.remove(); });
   main.querySelectorAll('th, td').forEach(c => {
     if (/شهري مفروش|السعر الشهري/.test(c.textContent || '')) c.style.display = 'none';
   });
@@ -6904,6 +6904,268 @@ render = function () {
   _dailyWeeklyRender();
   try { dailyWeeklyDecorate(); } catch (e) { /* التزيين لا يكسر البرنامج */ }
 };
+
+/* Real Estate Solution Phase One — Claude audit fixes (19 Dec 2026).
+   Critical/high only: clear-samples orphaning, long-term first screen,
+   monthly column misalignment, checkout with balance, mobile identity. */
+PACKAGE_TABS.short = ['dashboard','hotels','revenues','expenses','backup'];
+function phaseOneIsSeed(rec){ return typeof auditIsSeed==='function' && auditIsSeed(rec); }
+function phaseOneMine(list){ return (list||[]).filter(r=>!phaseOneIsSeed(r)); }
+
+/* C1: clearing examples must never orphan the user's own bookings.
+   A sample room carrying a real booking becomes the user's room. */
+const _phaseOneClearExamples = auditClearExamples;
+auditClearExamples = function(){
+  const userBookings = phaseOneMine(DATA.hotelBookings);
+  const keepRoomIds = new Set(userBookings.map(b=>b.roomId));
+  (DATA.hotelRooms||[]).forEach(r=>{
+    if(phaseOneIsSeed(r) && keepRoomIds.has(r.id)){ r.seed=false; r.realConverted=true; r.notes=((r.notes||'')+' (وحدة احتفظنا بها لأن عليها حجزك)').trim(); }
+  });
+  const removed = _phaseOneClearExamples();
+  /* drop any booking whose room vanished (defensive; keeps dashboard alive) */
+  const roomIds = new Set((DATA.hotelRooms||[]).map(r=>r.id));
+  DATA.hotelBookings = (DATA.hotelBookings||[]).filter(b=>roomIds.has(b.roomId) || phaseOneIsSeed(b)===false && keepRoomIds.has(b.roomId));
+  DATA.hotelBookings = (DATA.hotelBookings||[]).filter(b=>roomIds.has(b.roomId));
+  return removed;
+};
+
+/* C2: first screen = Today for daily/weekly, onboarding from real records */
+firstRunSteps = function(){
+  const rooms = phaseOneMine(DATA.hotelRooms), bookings = phaseOneMine(DATA.hotelBookings);
+  const s1 = rooms.length>0, s2 = bookings.length>0;
+  const s3 = bookings.some(b=>(toNum(b.paidAmount)||0)>0 || b.status==='checked-out');
+  return {s1,s2,s3,done:[s1,s2,s3].filter(Boolean).length};
+};
+firstRunStepsHtml = function(){
+  const st = firstRunSteps();
+  if(st.done===3) return '';
+  const mark = ok => ok ? '<span class="done">✓ تم</span>' : '<span class="muted">لم يتم بعد</span>';
+  return '<div class="steps-card"><h3>ابدأ في 3 خطوات — خطوة '+st.done+' من 3</h3><ol>'+
+    '<li>أضف أول غرفة أو وحدة وسعرها الليلي والأسبوعي '+mark(st.s1)+'</li>'+
+    '<li>سجّل أول حجز '+mark(st.s2)+'</li>'+
+    '<li>سجّل أول دفعة أو خروج '+mark(st.s3)+'</li></ol>'+
+    '<p class="muted" style="font-size:13px;margin:0">السجلات المعلّمة «مثال» للتعلم فقط ولا تُحسب في خطواتك. احذف الأمثلة وابدأ ببياناتك من الزر أعلاه متى جاهزت.</p></div>';
+};
+renderDashboard = function(){
+  const today = todayStr();
+  const occ = hotelOccupancy(today), co = hotelCheckoutsToday(today), cl = hotelCleaningList(today);
+  const bookings = DATA.hotelBookings||[];
+  const checkins = bookings.filter(b=>b.checkIn===today && b.status!=='cancelled' && b.status!=='no-show');
+  const unpaid = bookings.filter(b=>b.status!=='cancelled' && b.status!=='no-show' && hotelBookingRemaining(b)>0);
+  const unpaidSum = unpaid.reduce((s,b)=>s+hotelBookingRemaining(b),0);
+  const overdueOut = bookings.filter(b=>b.status==='checked-in' && b.checkOut<today);
+  const backup = backupHealth();
+  const roomOf = id => (DATA.hotelRooms||[]).find(r=>r.id===id);
+  return '<div class="pagehead"><div><h1>اليوم</h1><p>Real Estate Solution Phase One — الحجوزات اليومية والأسبوعية</p></div></div>'+
+    (!backup.ok ? '<div class="alert-warn">⚠ '+esc(backup.label)+' — صدّر نسخة احتياطية من صفحة «النسخ الاحتياطي».</div>' : '')+
+    (staleData ? '<div class="alert-bad">⚠ البيانات تغيّرت في تبويب آخر — حدّث الصفحة قبل الحفظ.</div>' : '')+
+    firstRunStepsHtml()+
+    '<div class="quick-actions"><button class="btn" data-phaseone-quick="booking">+ حجز جديد</button>'+
+    '<button class="btn" data-phaseone-quick="room">+ غرفة / وحدة</button>'+
+    '<button class="btn ghost" data-phaseone-quick="hotels">الحجوزات والغرف</button></div>'+
+    '<div class="stats">'+
+    '<div class="stat"><div class="label">الغرف / الوحدات</div><div class="value">'+occ.total+'</div></div>'+
+    '<div class="stat"><div class="label">الإشغال اليوم</div><div class="value">'+occ.pct+'%</div><div class="label">'+occ.occupied+' من '+occ.total+' مشغولة</div></div>'+
+    '<div class="stat"><div class="label">دخول اليوم</div><div class="value">'+checkins.length+'</div></div>'+
+    '<div class="stat"><div class="label">خروج اليوم</div><div class="value">'+co.length+'</div></div>'+
+    '<div class="stat"><div class="label">تحتاج تنظيف</div><div class="value">'+cl.length+'</div></div>'+
+    '<div class="stat"><div class="label">مبالغ غير محصّلة</div><div class="value '+(unpaidSum>0?'neg':'')+'">'+fmtMoney(unpaidSum)+'</div><div class="label">على '+unpaid.length+' حجز</div></div>'+
+    '<div class="stat"><div class="label">إيراد ليالي اليوم</div><div class="value">'+fmtMoney(hotelNightlyRevenue(today))+'</div></div>'+
+    '</div>'+
+    (overdueOut.length ? '<div class="alert-bad">⚠ خروج متأخر: '+overdueOut.map(b=>esc(b.guestName||'ضيف')+' (غرفة '+esc(roomOf(b.roomId)?roomOf(b.roomId).number:'—')+'، كان الخروج '+esc(fmtDate(b.checkOut))+')').join('، ')+'</div>' : '')+
+    (co.length||cl.length ? '<div class="alert-warn">'+(co.length?'خروج اليوم: '+co.map(b=>esc(b.guestName||'ضيف')+' (غرفة '+esc(roomOf(b.roomId)?roomOf(b.roomId).number:'—')+')').join('، '):'')+(co.length&&cl.length?' — ':'')+(cl.length?'غرف تحتاج تنظيف: '+cl.map(x=>esc(x.room.number)).join('، '):'')+'</div>' : '')+
+    '<p class="muted" style="font-size:12.5px">'+esc(backup.label)+' · الإدخال يدوي — لا ربط حي مع إيجار أو Booking أو Airbnb، ولا قالب استيراد Excel/CSV.</p>';
+};
+
+function phaseOneFixesDecorate(){
+  /* nav identity + order labels */
+  document.querySelectorAll('#navlist button').forEach(b=>{
+    const t=(b.textContent||'').trim();
+    if(t.indexOf('الفنادق')===0) b.innerHTML='<span>الحجوزات والغرف</span>';
+    if(t==='لوحة التحكم') b.innerHTML='<span>اليوم</span>';
+  });
+  document.querySelectorAll('.crumb').forEach(c=>{ c.textContent='Real Estate Solution Phase One — يومي وأسبوعي'; });
+  const main=document.getElementById('main'); if(!main||!main.querySelectorAll) return;
+  /* C3: hide monthly column by index, header and body together */
+  main.querySelectorAll('table').forEach(tbl=>{
+    const heads=tbl.querySelectorAll('thead th');
+    heads.forEach((th,i)=>{
+      if(/الشهري مفروش|السعر الشهري/.test(th.textContent||'')){
+        tbl.querySelectorAll('tr').forEach(tr=>{ const c=tr.children[i]; if(c) c.style.display='none'; });
+      }
+    });
+  });
+  main.querySelectorAll('.stat').forEach(s=>{
+    if(/إيراد المفروش الشهري|إيراد الشهر حسب/.test(s.textContent||'')) s.style.display='none';
+  });
+  main.querySelectorAll('p').forEach(p=>{
+    if((p.textContent||'').indexOf('باقة 30 ليلة')>-1 && (p.textContent||'').indexOf('طريقة «أسبوعي»')>-1){
+      p.textContent='الإجمالي المؤكد لكل حجز يُحفظ عند إنشائه ولا يتغيّر بتغيّر أسعار الغرفة لاحقًا. طريقة «أسبوعي»: أسابيع كاملة بالسعر الأسبوعي + ليالي الباقي بالليلي على ألا تتجاوز سعر أسبوع — فلا قفزة سعرية عند 7 ليالٍ. الحجز الملغى و«لم يحضر» لا يحجزان الغرفة ولا يدخلان في الإيراد.';
+    }
+  });
+  /* agreed total only for fixed pricing */
+  const method=main.querySelector('select[name="pricingMethod"]');
+  const total=main.querySelector('input[name="agreedTotal"]');
+  if(method&&total){
+    const field=total.closest?total.closest('.field'):null;
+    const sync=()=>{ if(field) field.style.display=(method.value==='fixed')?'':'none'; };
+    method.addEventListener('change',sync); sync();
+    const lbl=field?field.querySelector('label'):null;
+    if(lbl) lbl.textContent='الإجمالي المتفق عليه (ر.س) — للسعر الثابت فقط';
+  }
+  /* payment: do not prefill full amount; add mada */
+  const payForm=document.getElementById('hotelBookingPaymentForm');
+  if(payForm){
+    const amt=payForm.querySelector('input[name="paidAmount"]');
+    if(amt&&amt.value&&!amt.dataset.phaseoneCleared){ amt.placeholder='المتبقي '+amt.value; amt.value=''; amt.dataset.phaseoneCleared='1'; }
+    const sel=payForm.querySelector('select[name="method"]');
+    if(sel&&!sel.querySelector('option[value="mada"]')){
+      const o=document.createElement('option'); o.value='mada'; o.textContent='مدى / شبكة'; sel.insertBefore(o,sel.firstChild);
+    }
+  }
+  /* guest phone field (saved via submit capture below) */
+  const bf=document.getElementById('hotelBookingForm');
+  if(bf&&!bf.querySelector('input[name="guestPhone"]')){
+    const guest=bf.querySelector('input[name="guestName"]');
+    const gf=guest&&guest.closest?guest.closest('.field'):null;
+    if(gf) gf.insertAdjacentHTML('afterend','<div class="field"><label>جوال الضيف (اختياري)</label><input type="tel" name="guestPhone" dir="ltr" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx"></div>');
+  }
+  if(bf&&openPanel&&openPanel.editId){
+    const b=(DATA.hotelBookings||[]).find(x=>x.id===openPanel.editId);
+    const ph=bf.querySelector('input[name="guestPhone"]');
+    if(b&&ph&&b.guestPhone&&!ph.value) ph.value=b.guestPhone;
+  }
+  /* room type: keep current value selectable */
+  const typeSel=main.querySelector('#hotelRoomForm select[name="type"]');
+  if(typeSel&&openPanel&&openPanel.type==='hotelRoom'&&openPanel.editId){
+    const r=(DATA.hotelRooms||[]).find(x=>x.id===openPanel.editId);
+    if(r&&r.type&&!typeSel.querySelector('option[value="'+CSS.escape(r.type)+'"]')){
+      const o=document.createElement('option'); o.value=r.type; o.textContent=r.type; o.selected=true; typeSel.appendChild(o);
+    }
+  }
+  /* zero-room booking path */
+  const addB=document.getElementById('addBookingBtn');
+  if(addB&&(DATA.hotelRooms||[]).length===0){ addB.textContent='+ أضف غرفة أولًا'; }
+}
+if(typeof document!=='undefined'&&document.addEventListener){
+  const st=document.createElement('style');
+  st.textContent='@media(max-width:820px){.brand{display:block!important}.side-foot{display:block!important}.stats{grid-template-columns:1fr 1fr!important}main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}input,select,textarea{font-size:16px!important}}'+
+    '.btn{min-height:44px}#toast{width:min(92vw,480px);max-width:92vw}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}'+
+    '@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}';
+  if(document.head) document.head.appendChild(st);
+  document.addEventListener('click',e=>{
+    const t=e.target; if(!t||!t.closest) return;
+    const q=t.closest('[data-phaseone-quick]');
+    if(q){ e.preventDefault(); e.stopPropagation();
+      currentTab='hotels';
+      openPanel=q.dataset.phaseoneQuick==='booking'?{type:'hotelBooking',editId:null}:q.dataset.phaseoneQuick==='room'?{type:'hotelRoom',editId:null}:null;
+      if(q.dataset.phaseoneQuick==='booking'&&(DATA.hotelRooms||[]).length===0){ openPanel={type:'hotelRoom',editId:null}; showToast('أضف غرفة أو وحدة أولًا، ثم سجّل الحجز'); }
+      render(); return;
+    }
+    const addB=t.closest('#addBookingBtn');
+    if(addB&&(DATA.hotelRooms||[]).length===0){ e.preventDefault(); e.stopPropagation(); openPanel={type:'hotelRoom',editId:null}; render(); showToast('أضف غرفة أو وحدة أولًا، ثم سجّل الحجز'); return; }
+    /* checkout with balance: never silent */
+    const co=t.closest('[data-booking-checkout]');
+    if(co){
+      const b=(DATA.hotelBookings||[]).find(x=>x.id===co.dataset.bookingCheckout);
+      const rem=b?hotelBookingRemaining(b):0;
+      if(b&&rem>0&&!co.dataset.phaseoneConfirmed){
+        e.preventDefault(); e.stopPropagation();
+        askConfirm('على هذا الضيف مبلغ غير محصّل: '+fmtMoney(rem)+'. تسجيل الخروج الآن يُبقي المبلغ مسجلًا على الحجز ويمكنك تحصيله لاحقًا من زر «تسجيل دفعة». هل تريد تسجيل الخروج مع بقاء المبلغ؟',async()=>{
+          hotelCheckoutBooking(b.id); await persist(); showToast('تم تسجيل الخروج — المبلغ المتبقي ما زال مسجلًا على الحجز'); render();
+        },'خروج مع بقاء المبلغ');
+      }
+    }
+  },true);
+  document.addEventListener('submit',e=>{
+    const f=e.target; if(!f||!f.id) return;
+    if(f.id==='hotelRoomForm'){
+      const fd=new FormData(f);
+      const nightly=toNum(fd.get('nightlyRate'))||0, weekly=toNum(fd.get('weeklyRate'))||0;
+      if(weekly>0&&nightly>0&&weekly>7*nightly&&!f.dataset.phaseoneWarned){
+        e.preventDefault(); e.stopPropagation(); f.dataset.phaseoneWarned='1';
+        showToast('تنبيه: السعر الأسبوعي أعلى من 7 ليالٍ بالسعر الليلي — اضغط حفظ مرة أخرى للتأكيد');
+      }
+    }
+    if(f.id==='hotelBookingForm'){
+      const fd=new FormData(f);
+      const room=(DATA.hotelRooms||[]).find(r=>r.id===fd.get('roomId'));
+      if(room&&(room.housekeeping==='dirty'||room.housekeeping==='cleaning')&&!f.dataset.phaseoneWarned){
+        e.preventDefault(); e.stopPropagation(); f.dataset.phaseoneWarned='1';
+        showToast('تنبيه: هذه الغرفة تحتاج تنظيفًا — اضغط إضافة الحجز مرة أخرى للتأكيد');
+        return;
+      }
+      const phone=(fd.get('guestPhone')||'').toString().trim();
+      if(phone){
+        const before=new Set((DATA.hotelBookings||[]).map(b=>b.id));
+        const editId=openPanel&&openPanel.editId;
+        setTimeout(async()=>{
+          let b=editId?(DATA.hotelBookings||[]).find(x=>x.id===editId):(DATA.hotelBookings||[]).find(x=>!before.has(x.id));
+          if(b){ b.guestPhone=phone; await persist(); }
+        },50);
+      }
+    }
+  },true);
+}
+const _phaseOneFixesRender=render;
+render=function(){ _phaseOneFixesRender(); try{phaseOneFixesDecorate();}catch(e){} };
+
+/* Logic audit criticals: level gate, orphan tasks, phantom VAT, scope caps */
+const _phaseOneCleaning = hotelCleaningList;
+hotelCleaningList = function(d){ return _phaseOneCleaning(d).filter(x=>x && x.room); };
+const _phaseOneMigrate = auditMigrate;
+auditMigrate = function(data, mark){
+  const out = _phaseOneMigrate(data, mark);
+  if(out && Array.isArray(out.revenues)){
+    out.revenues.forEach(r=>{
+      const p = r.paymentId ? (out.payments||[]).find(x=>x.id===r.paymentId) : null;
+      const c = p ? (out.contracts||[]).find(x=>x.id===p.contractId) : null;
+      if(!(c && c.vatApplicable)) r.vatAmount = 0;
+    });
+  }
+  if(out){ out.meta = out.meta || {}; out.meta.level = 'ultimate'; }
+  return out;
+};
+if(typeof document!=='undefined' && document.addEventListener){
+  document.addEventListener('submit', e=>{
+    const f=e.target; if(!f||!f.id) return;
+    const fd=new FormData(f);
+    if(f.id==='hotelRoomForm'){
+      const rates=['nightlyRate','weeklyRate'].map(k=>toNum(fd.get(k))||0);
+      if(rates.some(v=>v<0)){ e.preventDefault(); e.stopPropagation(); showToast('الأسعار لا يمكن أن تكون سالبة'); }
+      else if(!(rates[0]>0) && !(rates[1]>0)){ e.preventDefault(); e.stopPropagation(); showToast('حدّد سعرًا ليليًا أو أسبوعيًا أكبر من صفر'); }
+    }
+    if(f.id==='hotelBookingForm'){
+      const nights=hotelNights({checkIn:fd.get('checkIn'),checkOut:fd.get('checkOut')});
+      const method=fd.get('pricingMethod');
+      if(nights>=30){ e.preventDefault(); e.stopPropagation(); showToast('Phase One للحجوزات اليومية والأسبوعية حتى 29 ليلة — الإقامات 30 ليلة فأكثر في Phase Two'); return; }
+      if(method==='package30'||method==='calendar'){ e.preventDefault(); e.stopPropagation(); showToast('هذا الحجز بتسعير شهري من Phase Two — لم يُغيَّر ولم يُحفظ في Phase One'); return; }
+      const room=(DATA.hotelRooms||[]).find(r=>r.id===fd.get('roomId'));
+      if(method==='weekly' && room && !((toNum(room.weeklyRate)||0)>0)){ e.preventDefault(); e.stopPropagation(); showToast('حدّد السعر الأسبوعي للغرفة أولًا، أو اختر التسعير الليلي'); }
+    }
+  }, true);
+  document.addEventListener('click', e=>{
+    const t=e.target; if(!t||!t.closest) return;
+    const del=t.closest('[data-del-room]');
+    if(del && (DATA.hotelTasks||[]).some(x=>x.roomId===del.dataset.delRoom && !x.done)){
+      /* cascade-close orphan cleaning tasks after the room is deleted */
+      setTimeout(async()=>{ DATA.hotelTasks=(DATA.hotelTasks||[]).filter(x=>x.roomId!==del.dataset.delRoom); await persist(); },300);
+    }
+    const cancel=t.closest('[data-booking-cancel],[data-booking-noshow]');
+    if(cancel){
+      const id=cancel.dataset.bookingCancel||cancel.dataset.bookingNoshow;
+      const b=(DATA.hotelBookings||[]).find(x=>x.id===id);
+      if(b && (toNum(b.paidAmount)||0)>0 && !cancel.dataset.phaseoneConfirmed){
+        e.preventDefault(); e.stopPropagation();
+        askConfirm('على هذا الحجز مدفوعات مسجلة ('+fmtMoney(b.paidAmount)+'). الإلغاء هنا لا يسجّل استردادًا تلقائيًا — سجّل الاسترداد في المصروفات. هل تريد المتابعة؟',async()=>{
+          b.status=cancel.dataset.bookingCancel?'cancelled':'no-show'; await persist(); render();
+        },'متابعة مع تسجيل الاسترداد يدويًا');
+      }
+    }
+  }, true);
+}
+const _phaseOneLevelRender = render;
+render = function(){ currentLevel='ultimate'; if(DATA){DATA.meta=DATA.meta||{};DATA.meta.level='ultimate';} _phaseOneLevelRender(); };
 
 /* Real Estate Solution Phase One — limited demo (daily + weekly).
    Caps: 5 rooms/units + 10 bookings of the visitor's own records
@@ -6937,12 +7199,12 @@ function phaseOneShowUpgrade(kind) {
   showToast('وصلت لحد التجربة — النسخة الكاملة بلا حدود');
 }
 function phaseOneBannerHtml() {
-  return '<div class="honest-box" id="phaseOneBanner" style="font-size:14.5px">' +
-    '<b>نسخة تجريبية محدودة</b> — Real Estate Solution Phase One (يومي وأسبوعي، 750 ر.س / $200) للتجربة ببيانات مثال. ' +
-    'حدود التجربة: <b>5 غرف/وحدات / 10 حجوزات</b> من سجلاتك إنت (الأمثلة ما بتتحسبش في الحد)، والبيانات الظاهرة أمثلة للتعلم تقدر تمسحها. ' +
-    'الإدخال يدوي — لا ربط حي مع إيجار أو Booking أو Airbnb، ولا قالب استيراد Excel/CSV. ' +
-    'بياناتك هنا مش بتتنقل لوحدها للنسخة المدفوعة: صدّر نسخة احتياطية من التجربة واستوردها في ملف الشراء. ' +
-    '<a href="' + esc(PHASE_ONE_BUY_LINK) + '" target="_blank" rel="noopener"><b>النسخة الكاملة بلا حدود من هنا</b></a></div>';
+  const rooms = DATA&&DATA.hotelRooms?DATA.hotelRooms.filter(r=>!(typeof auditIsSeed==='function'&&auditIsSeed(r))).length:0;
+  const bookings = DATA&&DATA.hotelBookings?DATA.hotelBookings.filter(r=>!(typeof auditIsSeed==='function'&&auditIsSeed(r))).length:0;
+  return '<div class="honest-box" id="phaseOneBanner" style="font-size:14.5px;padding:10px 14px">' +
+    '<b>نسخة تجريبية محدودة</b> — غرفك: '+rooms+' من 5 · حجوزاتك: '+bookings+' من 10 (الأمثلة لا تُحسب). ' +
+    'الإدخال يدوي، بلا ربط حي مع إيجار أو Booking أو Airbnb. ' +
+    '<a href="' + esc(PHASE_ONE_BUY_LINK) + '" target="_blank" rel="noopener"><b>النسخة الكاملة بلا حدود (750 ر.س / $200)</b></a></div>';
 }
 function phaseOneDecorate() {
   if (!DATA) return;
@@ -6957,6 +7219,12 @@ function phaseOneDecorate() {
         'ومتاح في النسخة المدفوعة. التصدير والمسح للبدء من جديد شغالين عادي.</p>';
     }
   }
+  main.querySelectorAll('#dailyWeeklyLockedCard p').forEach(p=>{
+    if((p.textContent||'').indexOf('بلا حدود سجلات')>-1) p.textContent='أنت في النسخة التجريبية المحدودة من Phase One (5 غرف / 10 حجوزات من سجلاتك). النسخة المدفوعة بلا حدود سجلات.';
+    if((p.textContent||'').indexOf('رقم المالك')>-1) p.textContent='بصراحة: الإدخال يدوي — لا ربط حي مع إيجار أو Booking أو Airbnb، ولا قالب استيراد Excel/CSV.';
+  });
+  const locked=document.getElementById('dailyWeeklyLockedCard');
+  if(locked&&!locked.querySelector('[data-phaseone-buy]')) locked.insertAdjacentHTML('beforeend','<p><a data-phaseone-buy href="'+esc(PHASE_ONE_BUY_LINK)+'" target="_blank" rel="noopener"><b>اشتري Phase One بلا حدود — 750 ر.س / $200</b></a></p>');
   if (!document.getElementById('phaseOneBanner')) main.insertAdjacentHTML('afterbegin', phaseOneBannerHtml());
 }
 if (typeof document !== 'undefined' && document.addEventListener) {
