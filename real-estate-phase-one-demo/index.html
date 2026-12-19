@@ -483,33 +483,6 @@
 </style>
 </head>
 <body>
-<div id="trialLock" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f6efdc;padding:20px;box-sizing:border-box">
-  <div style="max-width:380px;width:100%;text-align:center">
-    <div style="font-size:52px;line-height:1;font-family:'Aref Ruqaa','Markazi Text',serif;color:#2b2118">R</div>
-    <h1 style="margin:12px 0 4px;font-size:24px;font-family:'Aref Ruqaa','Markazi Text',serif;color:#2b2118">Real Estate Solution Phase One — نسخة تجريبية محدودة</h1>
-    <p style="color:#7d6c54;margin:0 0 16px">هذه النسخة التجريبية محمية. أدخل الرقم السري للمتابعة.</p>
-    <input id="trialPin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري" style="width:100%;padding:12px 14px;font-size:18px;text-align:center;border:1.5px solid #d8cba6;border-radius:10px 13px 9px 12px;box-sizing:border-box">
-    <button id="trialUnlockBtn" style="width:100%;margin-top:10px;padding:12px;font-size:17px;background:#2b2118;color:#f6efdc;border:0;border-radius:10px 13px 9px 12px;cursor:pointer">دخول</button>
-    <p id="trialPinErr" style="display:none;color:#b0512c;margin:10px 0 0">الرقم غير صحيح — حاول مرة أخرى.</p>
-  </div>
-</div>
-<script>
-(function(){
-  var PIN = "1223";
-  var KEY = 'real-estate-phase-one-demo-unlocked-v1';
-  var lock = document.getElementById('trialLock');
-  try { if (localStorage.getItem(KEY) === '1') { lock.style.display = 'none'; return; } } catch(e){}
-  lock.style.display = 'flex';
-  function tryUnlock(){
-    var v = document.getElementById('trialPin').value.trim();
-    if (v === PIN) { try { localStorage.setItem(KEY, '1'); } catch(e){} lock.style.display = 'none'; }
-    else { document.getElementById('trialPinErr').style.display = 'block'; document.getElementById('trialPin').value = ''; document.getElementById('trialPin').focus(); }
-  }
-  document.getElementById('trialUnlockBtn').addEventListener('click', tryUnlock);
-  document.getElementById('trialPin').addEventListener('keydown', function(e){ if (e.key === 'Enter') tryUnlock(); });
-  document.getElementById('trialPin').focus();
-})();
-</script>
 <div id="app">
   <nav class="side">
     <div class="brand">
