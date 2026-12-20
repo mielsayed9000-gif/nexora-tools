@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CQC Care Home Readiness &amp; Recovery System — Nexora Studio</title>
+<meta name="description" content="Independent self-assessment and 90-day improvement-planning tool for residential care homes in England. Works offline; data stays on your device. Not endorsed by or affiliated with CQC.">
+<style>
+:root{
+  --paper:#faf5ea; --card:#fffdf7; --ink:#33291f; --soft:#6f6152; --line:#e6d9c3;
+  --clay:#b0502a; --clay-dark:#8f3e20; --teal:#1e6b64; --teal-soft:#e3efe9;
+  --sage:#7d8c5c; --amber:#b07d1e; --amber-bg:#f7ecd2; --red:#a83a2e; --red-bg:#f6e0da;
+  --green:#3e7a3a; --green-bg:#e6efdc; --grey-bg:#efe9db; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.25;color:#3a2c1e}
+h1{font-size:2rem;margin:.2rem 0 .4rem} h2{font-size:1.45rem;margin:1.4rem 0 .6rem}
+h3{font-size:1.12rem;margin:1rem 0 .4rem}
+p{margin:.45rem 0} small{color:var(--soft)}
+a{color:var(--teal)}
+.wrap{display:flex;max-width:1280px;margin:0 auto;min-height:100vh}
+/* side navigation */
+nav.side{width:250px;flex:0 0 250px;padding:1.2rem .9rem;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:1rem .95rem;margin-bottom:1rem;box-shadow:0 2px 0 var(--line)}
+.brand .mark{font-family:Georgia,serif;font-size:1.25rem;color:var(--clay-dark)}
+.brand p{font-size:.88rem;color:var(--soft);margin:.3rem 0 0}
+nav.side button.nav{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;
+  background:transparent;border:1.5px solid transparent;border-radius:12px;cursor:pointer;
+  font:inherit;font-size:1rem;padding:.65rem .8rem;margin:.15rem 0;color:var(--ink);min-height:48px}
+nav.side button.nav:hover{background:#f3ead7}
+nav.side button.nav.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:600}
+nav.side .dot{width:10px;height:10px;border-radius:50%;background:var(--clay);flex:0 0 10px}
+nav.side button.nav.active .dot{background:var(--teal)}
+main{flex:1;min-width:0;padding:1.4rem 1.6rem 4rem}
+section.view{display:none} section.view.active{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;margin:0 0 1.1rem;box-shadow:0 2px 0 var(--line)}
+.card.warm{background:#fdf3e2}
+.card.teal{background:var(--teal-soft)}
+.sample-banner{background:#f3e2c7;border:2px dashed var(--clay);border-radius:var(--radius);
+  padding:.8rem 1rem;margin-bottom:1.1rem;font-weight:600;color:var(--clay-dark)}
+.warn{background:var(--amber-bg);border:1.5px solid var(--amber);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
+.danger{background:var(--red-bg);border:1.5px solid var(--red);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
+.notice{background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
+.grid{display:grid;gap:1rem} .grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.big-index{font-family:Georgia,serif;font-size:3.2rem;line-height:1;color:var(--teal)}
+.big-index.clay{color:var(--clay)}
+label{display:block;font-weight:600;margin:.7rem 0 .25rem}
+input[type=text],input[type=date],input[type=search],select,textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;
+  border:1.5px solid #cbb894;border-radius:10px;
+  padding:.6rem .7rem;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #e8b98a;outline-offset:1px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;border-radius:12px;cursor:pointer;
+  font:inherit;font-weight:600;font-size:1rem;padding:.75rem 1.3rem;min-height:52px;margin:.25rem .35rem .25rem 0}
+.btn:hover{background:#17554f}
+.btn.clay{background:var(--clay)} .btn.clay:hover{background:var(--clay-dark)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn.small{padding:.45rem .9rem;min-height:44px;font-size:.95rem}
+.btn.danger-btn{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn.danger-btn:hover{background:var(--red-bg)}
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.98rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .6rem;text-align:left;vertical-align:top}
+th{background:#f3ead7;font-family:Georgia,serif}
+.table-scroll{overflow-x:auto}
+.pill{display:inline-block;border-radius:999px;padding:.12rem .65rem;font-size:.88rem;font-weight:600;white-space:nowrap}
+.pill.green{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber)}
+.pill.red{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
+.pill.grey{background:var(--grey-bg);color:var(--soft);border:1px solid #cbb894}
+.pill.teal{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.bar{height:14px;background:#eee2cb;border-radius:999px;overflow:hidden;min-width:90px}
+.bar>div{height:100%;background:var(--sage);border-radius:999px}
+.bar>div.low{background:var(--clay)} .bar>div.mid{background:#d9a441}
+/* statement cards */
+.stmt-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.stmt-id{font-family:Georgia,serif;font-size:1.3rem;color:var(--clay-dark);background:#f7e8d4;
+  border:1.5px solid var(--line);border-radius:10px;padding:.1rem .6rem}
+.score-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.score-btn{flex:1 1 120px;min-height:58px;border:2px solid #cbb894;background:#fff;border-radius:12px;
+  cursor:pointer;font:inherit;padding:.45rem .3rem;color:var(--ink)}
+.score-btn b{display:block;font-size:1.35rem;font-family:Georgia,serif}
+.score-btn span{font-size:.82rem;color:var(--soft)}
+.score-btn:hover{border-color:var(--teal)}
+.score-btn.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.score-btn.sel span{color:#d8ebe4}
+.score-btn.sel.zero{background:var(--red);border-color:var(--red)}
+.score-btn.sel.zero span{color:#f3d5cf}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.chip{border:2px solid #cbb894;background:#fff;border-radius:999px;cursor:pointer;font:inherit;
+  padding:.5rem 1.05rem;min-height:48px}
+.chip.active{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:600}
+details{margin:.5rem 0} summary{cursor:pointer;font-weight:600;color:var(--teal);padding:.4rem 0;min-height:44px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.4rem 1.4rem}
+.kv div{padding:.3rem 0;border-bottom:1px dotted var(--line)}
+.kv b{display:block;font-size:.86rem;color:var(--soft);font-weight:600}
+.footer{color:var(--soft);font-size:.9rem;border-top:1.5px dashed var(--line);margin-top:2rem;padding-top:1rem}
+.print-only{display:none}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#3a2c1e;color:#fdf6e9;
+  border-radius:12px;padding:.8rem 1.3rem;font-weight:600;z-index:50;box-shadow:0 4px 18px rgba(58,44,30,.35);
+  max-width:92vw;text-align:center}
+@media (max-width:860px){
+  .wrap{flex-direction:column}
+  nav.side{width:100%;flex:none;height:auto;position:static;padding:.8rem .8rem 0}
+  nav.side .links{display:flex;overflow-x:auto;gap:.35rem;padding-bottom:.5rem}
+  nav.side button.nav{width:auto;white-space:nowrap}
+  main{padding:1rem .9rem 3.5rem}
+  h1{font-size:1.6rem} .big-index{font-size:2.5rem}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav.side,.no-print,.btn,.chips,.score-row,details summary{display:none !important}
+  main{padding:0}
+  section.view{display:none !important}
+  body[data-print="dashboard"] #view-dashboard,
+  body[data-print="plan"] #view-plan,
+  body[data-print="pir"] #view-pir,
+  body[data-print="assessment"] #view-assessment,
+  body[data-print="evidence"] #view-evidence,
+  body[data-print="actions"] #view-actions,
+  body[data-print="audits"] #view-audits,
+  body[data-print="kloe"] #view-kloe{display:block !important}
+  .card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+  input,select,textarea{border:none;padding:0;min-height:0;background:#fff}
+  textarea{display:none}
+  .print-only{display:block;white-space:pre-wrap;border-bottom:1px dotted #bbb;padding:.3rem 0}
+  table{font-size:10.5pt} th{background:#eee}
+  .table-scroll{overflow:visible}
+}
+
+@media screen {
+  :root {
+    --paper:#faf7ef; --ink:#293c36; --muted:#59554e; --soft:#59554e;
+    --teal:#205851; --teal-d:#153f39; --clay:#994529; --amber:#805412;
+    --green:#386736; --teal-soft:#dcece4; --radius:18px;
+  }
+  body {font:1.125rem/1.55 system-ui,sans-serif}
+  h1,h2,h3,header.top h1 {font-family:Georgia,serif;color:#194f49}
+  .card {box-shadow:0 3px 0 #eee9df}
+  button,select,summary,input:not([type=checkbox],[type=radio],[type=hidden]) {min-height:48px}
+  input,textarea,select {max-width:100%;font-size:1rem}
+  :focus-visible {outline:3px solid #994529;outline-offset:3px}
+  .home-link {display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    font:600 1rem system-ui;color:#205851;text-underline-offset:4px}
+  .brand,header.top {background:#eef3e9}
+  @media(max-width:900px) {
+    nav.tabs .row {flex-wrap:nowrap;overflow-x:auto;padding:6px}
+    .tab {flex:none}
+    .grid>* {min-width:0}
+    .card {overflow-wrap:anywhere}
+  }
+  @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+}
+@media print {.home-link {display:none}}
+</style>
+</head>
+<body data-print="dashboard"><div style="background:#205851;color:#fff;padding:10px 16px;font:600 15px system-ui;text-align:center">Demo — explore with the sample data. Your entries stay in this browser. <a style="color:#ffe9b8" href="https://payhip.com/nexorastudiossa">Get the full version</a></div><p style="margin:8px 16px"><a href="../index.html">← Assessments</a></p>
+<div class="wrap">
+<nav class="side" aria-label="Main">
+  <div class="brand">
+    <div class="mark">Nexora Studio</div>
+    <p><strong>CQC Care Home</strong><br>Readiness &amp; Recovery System</p>
+    <p>For residential care homes in England. Works offline — your information stays on this device.</p>
+  </div>
+  <div class="links" id="navlinks"></div>
+</nav>
+<main>
+  <div id="sample-banner"></div>
+  <section class="view" id="view-dashboard"></section>
+  <section class="view" id="view-assessment"></section>
+  <section class="view" id="view-plan"></section>
+  <section class="view" id="view-evidence"></section>
+  <section class="view" id="view-audits"></section>
+  <section class="view" id="view-actions"></section>
+  <section class="view" id="view-pir"></section>
+  <section class="view" id="view-kloe"></section>
+  <section class="view" id="view-help"></section>
+  <div class="footer">
+    <p><strong>Honest limits:</strong> this is a scored self-assessment and planning tool only. It is not endorsed by or
+    affiliated with CQC, it does not guarantee any rating, it is not a CQC inspection or a mock inspection by an
+    inspector, and it is not legal advice. Always check the current CQC framework wording yourself, because CQC
+    frameworks change. CQC has announced it will replace the 34 quality statements and remove scoring; no final
+    framework or start date had been published as at 1 Dec 2026. This tool follows the current framework. It is not a
+    substitute for professional, clinical, legal or regulatory advice, a professional audit or inspection, statutory
+    notifications or other legal duties. &nbsp;|&nbsp; Nexora Studio</p>
+  </div>
+</main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+
+<script>
+/*LOGIC-START*/
+"use strict";
+/* Nexora CQC Care Home Recovery System — pure logic.
+   Mirrors 01_CQC_Readiness_Assessment.xlsx (v3) formulas exactly:
+   Dashboard, Self-Assessment helpers, Recovery Plan Engine settings,
+   Evidence Register (+90 days), 12 Audits, Action Log, PIR Draft. */
+const DATA = {"statements": [{"id": "S1", "kq": "Safe", "title": "Learning culture", "prompt": "Do we have an open, honest safety culture where concerns are listened to, incidents are investigated and reported properly, and lessons are learned and shared?", "evidencePrompt": "Incident log with investigations; lessons-learned notes; team meeting minutes; duty of candour records", "owner": "Registered Manager", "action": "Review the last 3 months of incidents, complete any open investigations and hold a lessons-learned session with staff", "evidenceCheck": "Incident log shows every incident investigated, closed and a lesson recorded", "order": 1, "applicable": true}, {"id": "S2", "kq": "Safe", "title": "Safe systems, pathways and transitions", "prompt": "Are our care systems safe, managed and monitored, and do people get continuous safe care when they move between services (admission, hospital, discharge)?", "evidencePrompt": "Admission and hospital transfer records; hospital passports; discharge checklists; handover records", "owner": "Deputy Manager", "action": "Introduce a hospital transfer and admission checklist and audit the last 5 transfers against it", "evidenceCheck": "5 recent transfers audited; checklist in use with signed handovers", "order": 2, "applicable": true}, {"id": "S3", "kq": "Safe", "title": "Safeguarding", "prompt": "Do we work with people and partners to keep people safe from abuse, neglect and avoidable harm, and share concerns quickly with the right agencies?", "evidencePrompt": "Safeguarding log and referrals; staff training records; safeguarding policy; partner correspondence", "owner": "Registered Manager", "action": "Reconcile the safeguarding log with local authority referrals and refresh staff safeguarding knowledge. Notify CQC without delay (statutory notification: abuse or allegation of abuse, Regulation 18).", "evidenceCheck": "Log matches referrals; CQC notified without delay (Regulation 18); spot-check of 5 staff shows they know how to raise a concern", "order": 3, "applicable": true}, {"id": "S4", "kq": "Safe", "title": "Involving people to manage risks", "prompt": "Do we manage risks together with each person, so their care is safe and supportive and still lets them do the things that matter to them?", "evidencePrompt": "Individual risk assessments signed with people or representatives; positive risk-taking records", "owner": "Clinical/Care Lead", "action": "Re-review every resident risk assessment with the person or their representative, recording their views", "evidenceCheck": "100% of risk assessments reviewed in date with the person's views recorded", "order": 4, "applicable": true}, {"id": "S5", "kq": "Safe", "title": "Safe environments", "prompt": "Do we find and control risks in the building and equipment, and make sure facilities and technology support safe care?", "evidencePrompt": "Fire, legionella, gas and electrical certificates; maintenance log; equipment servicing records", "owner": "Maintenance Lead", "action": "Check all safety certificates and equipment servicing are in date and close any overdue maintenance", "evidenceCheck": "Certificate tracker fully in date; maintenance log has no overdue items", "order": 5, "applicable": true}, {"id": "S6", "kq": "Safe", "title": "Safe and effective staffing", "prompt": "Do we have enough suitably qualified, skilled and experienced staff, who are supported, supervised and developed, and work well together to meet people's needs?", "evidencePrompt": "Dependency tool and rotas; recruitment files; supervision matrix; training matrix", "owner": "Registered Manager", "action": "Run a dependency assessment, align rotas to it, and bring supervisions and recruitment checks up to date", "evidenceCheck": "Rotas match dependency tool for 4 weeks; supervision matrix fully in date", "order": 6, "applicable": true}, {"id": "S7", "kq": "Safe", "title": "Infection prevention and control", "prompt": "Do we assess and manage infection risk, prevent spread, and share concerns quickly with the relevant agencies?", "evidencePrompt": "IPC audits; cleaning schedules; outbreak plan; IPC training records", "owner": "IPC Lead", "action": "Complete a full IPC audit, update cleaning schedules and run IPC refresher sessions", "evidenceCheck": "IPC audit score at target; cleaning schedules signed daily", "order": 7, "applicable": true}, {"id": "S8", "kq": "Safe", "title": "Medicines optimisation", "prompt": "Are medicines safe and right for each person, and are people involved in decisions about their medicines, including when things change?", "evidencePrompt": "MAR charts; medication audits; PRN protocols; competency assessments; medicines reviews", "owner": "Medication Lead", "action": "Audit all MAR charts, write missing PRN protocols and complete medication competency checks for all trained staff", "evidenceCheck": "Medication audit shows no unexplained gaps; every PRN has a protocol; competencies in date", "order": 8, "applicable": true}, {"id": "E1", "kq": "Effective", "title": "Assessing needs", "prompt": "Do we assess people's health, care, wellbeing and communication needs with them, and review them regularly?", "evidencePrompt": "Pre-admission assessments; care plan reviews; communication profiles", "owner": "Clinical/Care Lead", "action": "Bring all needs assessments and monthly care plan reviews up to date with the person involved", "evidenceCheck": "Care plan audit shows reviews in date and person's involvement recorded", "order": 9, "applicable": true}, {"id": "E2", "kq": "Effective", "title": "Delivering evidence-based care and treatment", "prompt": "Do we plan and deliver care with people, including what matters to them, in line with legislation and current good practice?", "evidencePrompt": "Policies referencing current guidance; care plans; clinical tools (falls, skin, nutrition)", "owner": "Clinical/Care Lead", "action": "Check key policies and clinical tools against current guidance and update out-of-date ones", "evidenceCheck": "Policy register shows all key policies reviewed within 12 months", "order": 10, "applicable": true}, {"id": "E3", "kq": "Effective", "title": "How staff, teams and services work together", "prompt": "Do our teams work well together and with other services, sharing assessments so people do not have to repeat their story?", "evidencePrompt": "Handover records; GP and district nurse communication logs; multidisciplinary notes", "owner": "Deputy Manager", "action": "Standardise shift handover and keep a professional visits log", "evidenceCheck": "Handover sheets complete for 2 weeks; visits log in use", "order": 11, "applicable": true}, {"id": "E4", "kq": "Effective", "title": "Supporting people to live healthier lives", "prompt": "Do we support people to manage their health and wellbeing to maximise independence and choice, and prevent or reduce future care needs?", "evidencePrompt": "Health action plans; oral care, hydration, mobility and screening records", "owner": "Clinical/Care Lead", "action": "Add health promotion goals (oral care, hydration, mobility) to each care plan", "evidenceCheck": "Sample of 5 care plans shows health goals and progress notes", "order": 12, "applicable": true}, {"id": "E5", "kq": "Effective", "title": "Monitoring and improving outcomes", "prompt": "Do we routinely monitor people's care and outcomes, and use the results to improve, so outcomes are positive and consistent?", "evidencePrompt": "Weight, falls, pressure ulcer and incident trend data; outcome reviews", "owner": "Registered Manager", "action": "Set up monthly outcome tracking (falls, weight, skin, incidents) and review trends at governance meetings", "evidenceCheck": "Two months of trend data reviewed with actions minuted", "order": 13, "applicable": true}, {"id": "E6", "kq": "Effective", "title": "Consent to care and treatment", "prompt": "Do we tell people about their rights around consent and respect them, including following the Mental Capacity Act and DoLS where relevant?", "evidencePrompt": "Consent records; mental capacity assessments; best-interest decisions; DoLS tracker", "owner": "Registered Manager", "action": "For each resident with a restriction (e.g. bed rails, locked door): complete a decision-specific mental capacity assessment; where the person lacks capacity, record the best-interests decision; where the person is deprived of their liberty, apply to the supervisory body (local authority) for a DoLS authorisation; keep a DoLS tracker (application date, authorisation, expiry, conditions, CQC notified (date)); notify CQC of each DoLS outcome or withdrawal (Regulation 18(4A)–(4B)) — notify on the outcome or withdrawal, not on making the application. The legal definition of deprivation of liberty changed on 2 June 2026 – check current DHSC guidance. Seek specialist or legal advice where unsure.", "evidenceCheck": "Every restriction has a decision-specific capacity assessment and best-interests record; DoLS tracker shows application or authorisation status, expiry dates and conditions for each relevant resident; DoLS tracker records the CQC notification date for each outcome or withdrawal", "order": 14, "applicable": true}, {"id": "C1", "kq": "Caring", "title": "Kindness, compassion and dignity", "prompt": "Do we always treat people with kindness, empathy and compassion, and respect their privacy and dignity?", "evidencePrompt": "Resident and relative feedback; observations of care; dignity audits", "owner": "Registered Manager", "action": "Carry out monthly dignity observations and feed results back to staff", "evidenceCheck": "Observation records show positive interactions; feedback themes actioned", "order": 15, "applicable": true}, {"id": "C2", "kq": "Caring", "title": "Treating people as individuals", "prompt": "Do we treat people as individuals and shape care around their needs, preferences, strengths, background and protected characteristics?", "evidencePrompt": "Life histories; personalised care plans; cultural and religious preferences recorded", "owner": "Activities Coordinator", "action": "Complete or refresh life history and preference profiles for every resident", "evidenceCheck": "100% of residents have a current life history and preferences page", "order": 16, "applicable": true}, {"id": "C3", "kq": "Caring", "title": "Independence, choice and control", "prompt": "Do we promote people's independence, help them understand their rights, and give them choice and control over their care and daily life?", "evidencePrompt": "Care plans showing choices; resident meeting minutes; independence goals", "owner": "Clinical/Care Lead", "action": "Add daily choice and independence goals to care plans and record outcomes", "evidenceCheck": "Care notes evidence choices offered and independence supported", "order": 17, "applicable": true}, {"id": "C4", "kq": "Caring", "title": "Responding to people's immediate needs", "prompt": "Do we listen to and understand people's needs and wishes, and respond promptly to discomfort, concern or distress?", "evidencePrompt": "Call-bell response data; pain assessments; distress/behaviour support plans", "owner": "Deputy Manager", "action": "Review call-bell response times and pain/distress plans; act on any delays", "evidenceCheck": "Call-bell response times within the home's target for 4 weeks", "order": 18, "applicable": true}, {"id": "C5", "kq": "Caring", "title": "Workforce wellbeing and enablement", "prompt": "Do we look after staff wellbeing and give them what they need to deliver person-centred care?", "evidencePrompt": "Staff survey; supervision records; wellbeing initiatives; sickness data", "owner": "Registered Manager", "action": "Run a short staff wellbeing survey and agree 3 actions with the team", "evidenceCheck": "Survey results shared; 3 actions in Action Log with progress", "order": 19, "applicable": true}, {"id": "R1", "kq": "Responsive", "title": "Person-centred care", "prompt": "Do we make sure people are at the centre of their care and that care responds to their changing needs, in partnership with them?", "evidencePrompt": "Care plans reviewed after changes; resident/relative involvement records", "owner": "Clinical/Care Lead", "action": "Ensure every care plan is updated within 48 hours of a change, with the person involved", "evidenceCheck": "Care plan audit: changes reflected within 48 hours in sampled plans", "order": 20, "applicable": true}, {"id": "R2", "kq": "Responsive", "title": "Care provision, integration, and continuity", "prompt": "Do we understand the needs of people and the local community so care is joined up, flexible and supports choice and continuity?", "evidencePrompt": "Links with GP, community teams and local services; continuity of staff allocation", "owner": "Deputy Manager", "action": "Map local service links and introduce key-worker allocation for continuity", "evidenceCheck": "Key-worker list in place; partner contact list current", "order": 21, "applicable": true}, {"id": "R3", "kq": "Responsive", "title": "Providing information", "prompt": "Do we give people accurate, up-to-date information in formats that suit them (Accessible Information Standard)?", "evidencePrompt": "Service user guide; easy read and large print materials; communication needs recorded", "owner": "Administrator", "action": "Update the service user guide and provide accessible formats for people who need them", "evidenceCheck": "Guide dated within 12 months; accessible formats available on request", "order": 22, "applicable": true}, {"id": "R4", "kq": "Responsive", "title": "Listening to and involving people", "prompt": "Do we make it easy for people to give feedback and complain, involve them in decisions, and show what changed as a result?", "evidencePrompt": "Complaints log; resident and relative meetings; 'You said, we did' records", "owner": "Registered Manager", "action": "Publish a 'You said, we did' board and close all open complaints within policy timescales", "evidenceCheck": "Complaints log fully closed in timescale; board updated monthly", "order": 23, "applicable": true}, {"id": "R5", "kq": "Responsive", "title": "Equity in access", "prompt": "Do we make sure everyone can access the care, support and treatment they need when they need it?", "evidencePrompt": "Access to GP, dentist, optician, podiatry; referral tracking", "owner": "Deputy Manager", "action": "Create a health appointments tracker and close overdue referrals", "evidenceCheck": "Tracker shows no overdue routine health checks", "order": 24, "applicable": true}, {"id": "R6", "kq": "Responsive", "title": "Equity in experiences and outcomes", "prompt": "Do we actively look for and act on information about people most likely to have a poorer experience or outcome, and tailor care to tackle inequality?", "evidencePrompt": "Equality data; analysis of feedback and outcomes by group; adjustments made", "owner": "Registered Manager", "action": "Review outcomes and feedback by protected characteristic and agree adjustments", "evidenceCheck": "Equality review completed with at least one tailored adjustment evidenced", "order": 25, "applicable": true}, {"id": "R7", "kq": "Responsive", "title": "Planning for the future", "prompt": "Do we support people to plan for important life changes, including end of life, so they can make informed choices in good time?", "evidencePrompt": "Advance care plans; ReSPECT/DNACPR forms; end-of-life care plans", "owner": "Clinical/Care Lead", "action": "Offer advance care planning conversations to every resident and record wishes", "evidenceCheck": "Every resident offered an advance care plan; wishes recorded or decline noted", "order": 26, "applicable": true}, {"id": "W1", "kq": "Well-led", "title": "Shared direction and culture", "prompt": "Do we have a shared vision, strategy and culture based on transparency, equity, human rights, inclusion and engagement?", "evidencePrompt": "Vision and values statement; staff and resident engagement records; business plan", "owner": "Provider/Nominated Individual", "action": "Agree and publish the home's vision and values with staff and residents", "evidenceCheck": "Values displayed; staff can describe them in spot-checks", "order": 27, "applicable": true}, {"id": "W2", "kq": "Well-led", "title": "Capable, compassionate and inclusive leaders", "prompt": "Do we have inclusive leaders at all levels who understand the service, model shared values and lead with integrity and openness?", "evidencePrompt": "Leadership structure; manager registration; leadership training; visibility on the floor", "owner": "Provider/Nominated Individual", "action": "Confirm leadership structure, registered manager status and a leadership development plan", "evidenceCheck": "Structure chart current; development plan in place for senior team", "order": 28, "applicable": true}, {"id": "W3", "kq": "Well-led", "title": "Freedom to speak up", "prompt": "Do we foster a culture where people and staff feel safe to speak up and are confident they will be heard and acted on?", "evidencePrompt": "Whistleblowing policy; speak-up records; staff survey results", "owner": "Registered Manager", "action": "Refresh the whistleblowing route and remind all staff how to speak up", "evidenceCheck": "Staff spot-check shows awareness of how to raise a concern", "order": 29, "applicable": true}, {"id": "W4", "kq": "Well-led", "title": "Workforce equality, diversity and inclusion", "prompt": "Do we value diversity in our workforce and work towards an inclusive, fair culture where all staff are treated equally?", "evidencePrompt": "EDI policy; workforce data; fair recruitment and promotion records", "owner": "Registered Manager", "action": "Review workforce EDI data and recruitment practice; agree one improvement", "evidenceCheck": "EDI review minuted with an improvement action logged", "order": 30, "applicable": true}, {"id": "W5", "kq": "Well-led", "title": "Governance, management and sustainability", "prompt": "Do we have clear responsibilities, roles and accountability, and good governance that uses reliable information about risk and performance to deliver sustainable quality care?", "evidencePrompt": "Governance meeting minutes; audit schedule; quality improvement plan; provider oversight visits", "owner": "Provider/Nominated Individual", "action": "Restart a monthly governance meeting that reviews all audits, incidents and this action plan", "evidenceCheck": "Monthly governance minutes show audits reviewed and actions tracked", "order": 31, "applicable": true}, {"id": "W6", "kq": "Well-led", "title": "Partnerships and communities", "prompt": "Do we work with partners and the local community so services are joined up, sharing information and learning?", "evidencePrompt": "Partnership contacts; community links; local authority and health liaison records", "owner": "Registered Manager", "action": "Record partnership working and set up at least one new community link", "evidenceCheck": "Partner log current; one community activity evidenced", "order": 32, "applicable": true}, {"id": "W7", "kq": "Well-led", "title": "Learning, improvement and innovation", "prompt": "Do we focus on continuous learning, innovation and improvement, and share learning to improve practice?", "evidencePrompt": "Quality improvement plan; learning from audits and incidents; innovation examples", "owner": "Registered Manager", "action": "Create a single quality improvement plan linked to audit and incident findings", "evidenceCheck": "QIP updated monthly with closed actions evidenced", "order": 33, "applicable": true}, {"id": "W8", "kq": "Well-led", "title": "Environmental sustainability – sustainable development", "prompt": "NOT CURRENTLY ASSESSED BY CQC FOR CARE HOMES. CQC: ‘Environmental sustainability is assessed in NHS trusts (at trust level)... We do not currently assess the environmental sustainability quality statement in other service types.’ Excluded from all scoring. Optional good practice: understand and reduce environmental impact.", "evidencePrompt": "Energy and waste records; sustainability plan; green initiatives", "owner": "Provider/Nominated Individual", "action": "Write a short sustainability plan (energy, waste, food waste) with one measurable target", "evidenceCheck": "Plan in place; baseline and first month's figures recorded", "order": 34, "applicable": false}], "audits": [{"n": 1, "name": "Medication (Month 1)", "linked": "S8", "checks": ["MAR charts complete with no unexplained gaps", "PRN protocols in place for every PRN medicine", "Controlled drugs register balanced and double-signed", "Medicines stored at correct temperature (records complete)", "Allergies recorded on MAR and care plan", "Covert medication has best-interest and pharmacist advice", "Staff giving medicines have an in-date competency", "Medicines reviews completed as scheduled"]}, {"n": 2, "name": "Care plans (Month 2)", "linked": "E1", "checks": ["Pre-admission assessment on file", "Care plan reviewed within the last month", "Person or representative involvement recorded", "Risk assessments match the care plan", "Life history and preferences completed", "Changes reflected within 48 hours", "Daily notes reflect the care plan", "Advance care plan offered and recorded"]}, {"n": 3, "name": "Staffing (Month 3)", "linked": "S6", "checks": ["Rota matches dependency assessment", "Agency use recorded with induction", "DBS and references on file for new starters", "Right-to-work checks on file", "Supervisions in date", "Annual appraisals in date", "Staff sickness monitored", "Skill mix on each shift appropriate"]}, {"n": 4, "name": "Infection control (Month 4)", "linked": "S7", "checks": ["Hand hygiene facilities stocked", "Cleaning schedules signed", "PPE available and used correctly", "Laundry segregation followed", "Clinical waste stored securely", "Mattress and equipment checks completed", "IPC training in date", "Outbreak plan current"]}, {"n": 5, "name": "Safeguarding (Month 5)", "linked": "S3", "checks": ["Safeguarding log current", "Referrals made in timescale", "Outcomes of referrals recorded", "Notifications to CQC submitted where required", "Staff training in date", "Staff can describe how to raise a concern (spot-check)", "Policy reviewed within 12 months", "Lessons learned shared"]}, {"n": 6, "name": "Complaints (Month 6)", "linked": "R4", "checks": ["Complaints log current", "Acknowledged within policy timescale", "Responded to within policy timescale", "Outcome and learning recorded", "Complainant told how to escalate", "Compliments recorded", "Themes reviewed at governance", "'You said, we did' updated"]}, {"n": 7, "name": "Nutrition and hydration (Month 7)", "linked": "E4", "checks": ["Nutritional risk screening in date", "Weights recorded as planned", "Weight loss acted on (GP/dietitian)", "Fluid charts complete where needed", "Special diets and textures followed", "Allergies known by kitchen", "Mealtime experience observed positive", "Menu choice offered"]}, {"n": 8, "name": "Environment (Month 8)", "linked": "S5", "checks": ["Fire safety checks completed", "Fire risk assessment current", "Legionella checks completed", "Hoists and slings serviced (LOLER)", "Water temperatures within safe range", "Window restrictors in place", "Maintenance requests closed", "Building clean and free of hazards"]}, {"n": 9, "name": "Records (Month 9)", "linked": "W5", "checks": ["Records legible, dated and signed", "Records stored securely", "Data protection training in date", "Retention policy followed", "Daily notes complete each shift", "Body maps completed where needed", "Archived records indexed", "Access to records controlled"]}, {"n": 10, "name": "Training (Month 10)", "linked": "S6", "checks": ["Mandatory training matrix current", "Induction completed for new starters", "Care Certificate (or equivalent) progress tracked", "Moving and handling training in date", "MCA/DoLS training in date", "Dementia training in date", "Competency checks completed", "Training gaps have a booked date"]}, {"n": 11, "name": "Incidents and accidents (Month 11)", "linked": "S1", "checks": ["All incidents recorded", "Incidents investigated", "Falls analysed for trends", "Duty of candour applied where required", "Notifications submitted where required", "Actions completed", "Learning shared with staff", "Monthly trend review completed"]}, {"n": 12, "name": "Feedback (Month 12)", "linked": "R4", "checks": ["Resident meeting held this month", "Relative feedback collected", "Staff feedback collected", "Survey results analysed", "Feedback themes actioned", "Actions shared back with people", "Professional feedback sought", "Feedback reviewed at governance"]}], "pir": [{"ref": "1.1", "section": "1. Successes and barriers to good care", "question": "What is going well, and the impact this is having on people using the service", "responseType": "Text", "wordLimit": "500", "evidenceSource": "C1, S8, W5"}, {"ref": "1.2", "section": "1. Successes and barriers to good care", "question": "Barriers that make it difficult to provide good quality care (including ones outside your control)", "responseType": "Text", "wordLimit": "500", "evidenceSource": "S6, E6"}, {"ref": "2.1", "section": "2. People who use your service", "question": "Number of people currently receiving support with regulated activities from the service", "responseType": "Number*", "wordLimit": "-", "evidenceSource": "Dashboard"}, {"ref": "2.2", "section": "2. Care needs and preferences", "question": "Number of people served notice to leave in the past 12 months solely because of a change in care needs", "responseType": "Number", "wordLimit": "-", "evidenceSource": "R2"}, {"ref": "2.3", "section": "2. Care needs and preferences", "question": "Number of people served notice to leave in the past 12 months for any other reason", "responseType": "Number", "wordLimit": "-", "evidenceSource": "R2"}, {"ref": "2.3a", "section": "2. Care needs and preferences", "question": "If any: the other reasons for asking people to leave", "responseType": "Text", "wordLimit": "500", "evidenceSource": "R2"}, {"ref": "2.4", "section": "2. Care needs and preferences", "question": "Number of people currently supported with each listed dependency (dementia; detained under the Mental Health Act; mental health needs; drug or alcohol misuse; eating disorders; sensory impairments; learning disability or autistic spectrum disorder; physical disabilities)", "responseType": "Numbers (one per dependency)", "wordLimit": "-", "evidenceSource": "E1"}, {"ref": "2.5", "section": "2. Care needs and preferences", "question": "Number of people in each age band listed on the form", "responseType": "Numbers (one per band)", "wordLimit": "-", "evidenceSource": "E1"}, {"ref": "2.6", "section": "2. Care needs and preferences", "question": "Number of people currently nursed or cared for in bed", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S4"}, {"ref": "2.7", "section": "2. Care needs and preferences", "question": "Do people have specific communication needs or preferences?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "R3"}, {"ref": "2.7a", "section": "2. Care needs and preferences", "question": "If yes: how you have met these needs", "responseType": "Text", "wordLimit": "500", "evidenceSource": "R3"}, {"ref": "2.8", "section": "2. Care needs and preferences", "question": "Number of people who are non-verbal", "responseType": "Number", "wordLimit": "-", "evidenceSource": "R3"}, {"ref": "2.9", "section": "2. Care needs and preferences", "question": "Number of people assessed as at risk of malnutrition or dehydration", "responseType": "Number", "wordLimit": "-", "evidenceSource": "E4"}, {"ref": "2.10", "section": "2. Restrictions and restraints", "question": "Number of people with restraints or restrictions in their care plans", "responseType": "Number", "wordLimit": "-", "evidenceSource": "E6"}, {"ref": "2.11", "section": "2. Restrictions and restraints", "question": "Number of incidents of restraint recorded in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "E6, S1"}, {"ref": "2.12", "section": "2. Restrictions and restraints", "question": "Are there restrictions or special arrangements for visiting?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "C3"}, {"ref": "2.12a", "section": "2. Restrictions and restraints", "question": "If yes: what these are", "responseType": "Text", "wordLimit": "500", "evidenceSource": "C3"}, {"ref": "2.13", "section": "2. Equality, diversity and human rights", "question": "How you make sure you meet the Accessible Information Standard", "responseType": "Text", "wordLimit": "500", "evidenceSource": "R3"}, {"ref": "2.14", "section": "2. Equality, diversity and human rights", "question": "Protected characteristics for which you did specific work in the past 12 months to ensure or improve care quality (tick all that apply: Age, Disability, Gender, Gender reassignment, Race, Religion or belief, Sexual orientation, None of the above)", "responseType": "Select all that apply*", "wordLimit": "-", "evidenceSource": "R6, C2"}, {"ref": "2.15", "section": "2. Equality, diversity and human rights", "question": "Specific work in the past 12 months so the service meets the needs of people with protected equality characteristics", "responseType": "Text", "wordLimit": "500", "evidenceSource": "R6, C2"}, {"ref": "2.16", "section": "2. Equality, diversity and human rights", "question": "What you have done in the past 12 months to ensure equality and inclusion for your workforce", "responseType": "Text", "wordLimit": "500", "evidenceSource": "W4"}, {"ref": "2.17", "section": "2. Equality, diversity and human rights", "question": "How you make sure staffing is sufficient in numbers and quality for everyone's needs", "responseType": "Text", "wordLimit": "500", "evidenceSource": "S6"}, {"ref": "2.18", "section": "2. Equality, diversity and human rights", "question": "Practical examples of how you and the workforce apply the principles of fairness and related human-rights principles", "responseType": "Text", "wordLimit": "500", "evidenceSource": "C1, C3"}, {"ref": "2.19", "section": "2. Funding", "question": "Number of people funded fully or partly by their local authority, or receiving NHS Continuing Healthcare", "responseType": "Number", "wordLimit": "-", "evidenceSource": "-"}, {"ref": "2.20", "section": "2. Funding", "question": "Number of other people using the service", "responseType": "Number", "wordLimit": "-", "evidenceSource": "-"}, {"ref": "3.1", "section": "3. Services you provide", "question": "Have you used video monitoring cameras at the location in the past 12 months?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "-"}, {"ref": "3.1a", "section": "3. Services you provide", "question": "If yes: how you have used them", "responseType": "Text", "wordLimit": "500", "evidenceSource": "-"}, {"ref": "4.1", "section": "4. Staff", "question": "Number of people directly employed who deliver regulated activities as part of their daily duties — include permanent, temporary, pool, agency, students, volunteers, zero-hours and others providing regulated activities; exclude vacancies and people doing non-regulated work such as cleaning", "responseType": "Number*", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.2", "section": "4. Staff", "question": "Number of staff who left in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6, C5"}, {"ref": "4.3", "section": "4. Staff", "question": "Number of current staff vacancies", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.4", "section": "4. Staff", "question": "Number of full-time equivalent posts", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.5", "section": "4. Staff", "question": "Hours of care provided by agency staff in the past 28 days", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.6", "section": "4. Training and qualifications", "question": "Number of current staff who have completed the Care Certificate", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.7", "section": "4. Training and qualifications", "question": "Number of current staff with a relevant Level 2 (or above) qualification", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6"}, {"ref": "4.8", "section": "4. Training and qualifications", "question": "Number of care staff with a named person providing regular one-to-one supervision (count staff who have a named supervisor even if sessions are overdue; record overdue sessions against S6)", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S6, C5"}, {"ref": "5.1", "section": "5. Commissioners and partnerships", "question": "Number of commissioners, each commissioning organisation's name and the number of people it has asked you to support (use 5.1a only if more than 10 organisations)", "responseType": "Select + text + number*", "wordLimit": "-", "evidenceSource": "-"}, {"ref": "5.1a", "section": "5. Commissioners and partnerships", "question": "Only if more than 10 commissioners: names and numbers for all other commissioning organisations", "responseType": "Text", "wordLimit": "500", "evidenceSource": "-"}, {"ref": "5.2", "section": "5. Commissioners and partnerships", "question": "How you work in partnership with other specialist services (for example speech and language therapy)", "responseType": "Text", "wordLimit": "500", "evidenceSource": "E3, W6"}, {"ref": "6.1", "section": "6. Quality assurance and risk management", "question": "How you minimise the risk of infection at the service", "responseType": "Text", "wordLimit": "500", "evidenceSource": "S7"}, {"ref": "6.2", "section": "6. Quality assurance and risk management", "question": "Number of notifiable safety incidents in the past 12 months that met the duty of candour harm thresholds", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S1"}, {"ref": "6.3", "section": "6. Medicines and controlled drugs", "question": "Do you administer medicines?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.3a", "section": "6. Medicines and controlled drugs", "question": "Controlled drugs administered in the past 12 months?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.3b", "section": "6. Medicines and controlled drugs", "question": "Medicines administered covertly in the past 12 months?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "S8, E6"}, {"ref": "6.3c", "section": "6. Medicines and controlled drugs", "question": "Number of people given medicine as a form of restraint or to control behaviour in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S8, E6"}, {"ref": "6.3d", "section": "6. Medicines and controlled drugs", "question": "Number of people on prescribed medicine with no medication review by a GP or other suitable professional in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.3e", "section": "6. Medicines and controlled drugs", "question": "Enteral tube feeding used to administer medicines in the past 12 months?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.3f", "section": "6. Medicines and controlled drugs", "question": "Number of medicine-related errors in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.3g", "section": "6. Medicines and controlled drugs", "question": "Of these, the number involving controlled drugs", "responseType": "Number", "wordLimit": "-", "evidenceSource": "S8"}, {"ref": "6.4", "section": "6. Complaints", "question": "Number of complaints managed under your complaints procedure in the past 12 months", "responseType": "Number", "wordLimit": "-", "evidenceSource": "R4"}, {"ref": "6.4a", "section": "6. Complaints", "question": "Main complaints in the past 12 months and what you changed as a result", "responseType": "Text", "wordLimit": "500", "evidenceSource": "R4"}, {"ref": "6.5", "section": "6. Records", "question": "Do you currently use a digital social care record system (DSCR) at your location?", "responseType": "Yes/No", "wordLimit": "-", "evidenceSource": "W5"}, {"ref": "7.1", "section": "7. Anything else", "question": "Anything else about the service not included in other answers", "responseType": "Text", "wordLimit": "500", "evidenceSource": "Recovery Plan Engine"}, {"ref": "N-2", "section": "Supplementary (Nexora) - Safe", "question": "How do you identify, report and act on safeguarding concerns? How many referrals in the last 12 months?", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "S3; A-10"}, {"ref": "N-3", "section": "Supplementary (Nexora) - Safe", "question": "What did your latest medicines audit find, and what changed?", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "S8; audit 1; A-01, A-02"}, {"ref": "N-4", "section": "Supplementary (Nexora) - Effective", "question": "How do you apply the Mental Capacity Act and DoLS? How many DoLS applications are pending or authorised? (Note: under the Mental Capacity Act the person responsible for the decision usually assesses capacity; a GP is not normally required. This point is flagged for confirmation by a qualified care professional.)", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "E6; A-03"}, {"ref": "N-5", "section": "Supplementary (Nexora) - Effective", "question": "How do you monitor outcomes such as falls, weight and skin integrity?", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "E5; A-06"}, {"ref": "N-6", "section": "Supplementary (Nexora) - Responsive", "question": "How do you support advance care planning and end-of-life care?", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "R7; A-07"}, {"ref": "N-7", "section": "Supplementary (Nexora) - Well-led", "question": "Describe your governance: who checks quality, how often, and how actions are followed up.", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "W5; A-08"}, {"ref": "N-8", "section": "Supplementary (Nexora) - Well-led", "question": "What are your main improvement priorities for the next 12 months?", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "Recovery Plan Engine"}, {"ref": "N-9", "section": "Supplementary (Nexora) - Safe", "question": "How are you assured that staff you employ and deploy have had their required vaccinations? (Nexora supplementary prompt — moved from the CQC sequence in v3: CQC's guidance still shows this question under Records, but its text cites the revoked 2021 COVID-19 vaccination regulations and it is not a numbered question in the current residential PIR.)", "responseType": "Supplementary", "wordLimit": "-", "evidenceSource": "S6, S7"}], "kloe": [{"n": 1, "kq": "Safe", "title": "Safety culture", "ids": "S1, W3", "status": "Nexora interpretation", "note": "Learning culture is the closest match; speaking up also feeds safety culture."}, {"n": 2, "kq": "Safe", "title": "Managing risks during care and treatment", "ids": "S4", "status": "Nexora interpretation", "note": ""}, {"n": 3, "kq": "Safe", "title": "Safe systems, pathways and transitions", "ids": "S2", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 4, "kq": "Safe", "title": "Safeguarding", "ids": "S3", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 5, "kq": "Safe", "title": "Safe environments and infection prevention and control", "ids": "S5, S7", "status": "Nexora interpretation", "note": "Two quality statements combined."}, {"n": 6, "kq": "Safe", "title": "Safe staffing", "ids": "S6", "status": "Nexora interpretation", "note": ""}, {"n": 7, "kq": "Safe", "title": "Safe medicines and treatments", "ids": "S8", "status": "Nexora interpretation", "note": ""}, {"n": 8, "kq": "Effective", "title": "Assessing needs", "ids": "E1", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 9, "kq": "Effective", "title": "Evidence-based care and equitable outcomes", "ids": "E2, E5, R6", "status": "Nexora interpretation", "note": "Combines evidence-based care with outcomes."}, {"n": 10, "kq": "Effective", "title": "Supporting people to live healthier lives", "ids": "E4", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 11, "kq": "Effective", "title": "Consent to care and treatment", "ids": "E6", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 12, "kq": "Caring", "title": "Kindness, compassion and dignity", "ids": "C1, C4", "status": "Nexora interpretation", "note": "Same title as the C1 statement."}, {"n": 13, "kq": "Caring", "title": "Person-centred care", "ids": "R1, C2", "status": "Nexora interpretation", "note": "Draft moves person-centred care from Responsive to Caring."}, {"n": 14, "kq": "Caring", "title": "Independence, choice and control", "ids": "C3", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 15, "kq": "Responsive", "title": "Care provision, integration and continuity", "ids": "R2, E3", "status": "Nexora interpretation", "note": "Near-identical to the R2 statement title."}, {"n": 16, "kq": "Responsive", "title": "Listening to and responding to feedback", "ids": "R4, R3", "status": "Nexora interpretation", "note": ""}, {"n": 17, "kq": "Responsive", "title": "Timely and equitable access", "ids": "R5", "status": "Nexora interpretation", "note": ""}, {"n": 18, "kq": "Responsive", "title": "Equity in experiences", "ids": "R6", "status": "Nexora interpretation", "note": ""}, {"n": 19, "kq": "Well-led", "title": "Strategic direction", "ids": "W1", "status": "Nexora interpretation", "note": ""}, {"n": 20, "kq": "Well-led", "title": "Workforce equity and culture", "ids": "W4, C5, W3", "status": "Nexora interpretation", "note": ""}, {"n": 21, "kq": "Well-led", "title": "Capable and compassionate leaders", "ids": "W2", "status": "Nexora interpretation", "note": ""}, {"n": 22, "kq": "Well-led", "title": "Governance and management", "ids": "W5", "status": "Nexora interpretation", "note": "W8 deliberately not mapped: CQC assesses this statement in NHS trusts (at trust level) and does not currently assess it in other service types, including care homes."}, {"n": 23, "kq": "Well-led", "title": "Partnerships and communities", "ids": "W6", "status": "Nexora interpretation", "note": "Same title as the quality statement."}, {"n": 24, "kq": "Well-led", "title": "Improvement, innovation and learning", "ids": "W7; R7 (provisional)", "status": "Provisional (Nexora interpretation)", "note": "R7 (planning for the future) has no clear draft KLOE: placing it here is PROVISIONAL. Also relevant to Person-centred care."}], "kloeSource": "Source: CQC, draft Adult social care assessment framework, v9, consultation draft published 24 March 2026 (consultation closed 12 June 2026; piloting June-October 2026). Draft PDF: https://www.cqc.org.uk/sites/default/files/2026-03/20260319%20DRAFT%20Adult%20Social%20Care%20assessment%20framework%20for%20feedback_table%20(2).pdf — Official page: https://www.cqc.org.uk/about-us/how-we-involve-you/consultations/give-your-views-draft-sector-specific-assessment-frameworks - checked 1 Dec 2026: no final framework or implementation date published. KLOE titles as published in the draft.", "sample": {"profile": {"name": "Meadow View Care Home (FICTIONAL)", "assessmentDate": "2026-12-07", "asAtDate": "2027-01-11"}, "assess": {"S1": {"baseline": 2, "evidenceNotes": "Baseline (Dec 2026): incidents logged, but 4 of 15 from Sep-Nov still open and lessons not shared with staff. Evidence: incident log, Quality folder.", "owner": "Registered Manager", "action": "Review the last 3 months of incidents, complete any open investigations and hold a lessons-learned session with staff", "evidenceCheck": "Incident log shows every incident investigated, closed and a lesson recorded", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "S2": {"baseline": 2, "evidenceNotes": "Baseline: no transfer checklist; 2 of the last 5 hospital transfers had no written handover. Evidence: transfer audit, Clinical shared drive.", "owner": "Deputy Manager", "action": "Introduce a hospital transfer and admission checklist and audit the last 5 transfers against it", "evidenceCheck": "5 recent transfers audited; checklist in use with signed handovers", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "S3": {"baseline": 1, "evidenceNotes": "Baseline: policy and log in place and 92% training in date, but 1 concern raised in Nov had not been referred to the local authority at the assessment date — a safeguarding concern left unreferred for weeks cannot score above 1. | Re-score 21-Dec-2026 = 3: referral made 08-Dec; CQC notified 08-Dec (Regulation 18); log reconciled with all referrals 14-Dec (safeguarding file). Spot-check 21-Dec-2026: 5 staff asked how to raise a concern; all 5 knew the route (safeguarding file).", "owner": "Registered Manager", "action": "Reconcile the safeguarding log with local authority referrals and refresh staff safeguarding knowledge. Notify CQC without delay (statutory notification: abuse or allegation of abuse, Regulation 18).", "evidenceCheck": "Log matches referrals; CQC notified without delay (Regulation 18); spot-check of 5 staff shows they know how to raise a concern", "flag": "Immediate - safeguarding", "rescore": 3, "rescoreDate": "2026-12-21", "evidenceVerified": "Yes", "evidenceReviewDate": null}, "S4": {"baseline": 1, "evidenceNotes": "Baseline: risk assessments generic; only 11 of 30 show resident or family involvement.", "owner": "Clinical/Care Lead", "action": "Re-review every resident risk assessment with the person or their representative, recording their views", "evidenceCheck": "100% of risk assessments reviewed in date with the person's views recorded", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "S5": {"baseline": 3, "evidenceNotes": "Baseline: fire, gas, electrical and legionella certificates in date; 2 minor maintenance jobs overdue. Evidence: certificate tracker, maintenance office.", "owner": "Maintenance Lead", "action": "Check all safety certificates and equipment servicing are in date and close any overdue maintenance", "evidenceCheck": "Certificate tracker fully in date; maintenance log has no overdue items", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "S6": {"baseline": 1, "evidenceNotes": "Baseline: no dependency tool in use; supervisions 40% in date; 2 recruitment files missing a second reference.", "owner": "Registered Manager", "action": "Run a dependency assessment, align rotas to it, and bring supervisions and recruitment checks up to date", "evidenceCheck": "Rotas match dependency tool for 4 weeks; supervision matrix fully in date", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": "2027-02-01"}, "S7": {"baseline": 2, "evidenceNotes": "Baseline: IPC audit 78%; weekend cleaning schedules unsigned on 5 of 8 weekends; IPC lead in post.", "owner": "IPC Lead", "action": "Complete a full IPC audit, update cleaning schedules and run IPC refresher sessions", "evidenceCheck": "IPC audit score at target; cleaning schedules signed daily", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "S8": {"baseline": 0, "evidenceNotes": "Baseline medication audit 52%: 9 MAR gaps in 2 weeks, 6 PRN medicines with no protocol, 3 competencies expired. | Re-score 21-Dec-2026 = 2: re-audit 15-Dec found 0 unexplained gaps, all 6 PRN protocols written, 3 competencies renewed 18-Dec; sustained monthly audit evidence still needed.", "owner": "Medication Lead", "action": "Audit all MAR charts, write missing PRN protocols and complete medication competency checks for all trained staff", "evidenceCheck": "Medication audit shows no unexplained gaps; every PRN has a protocol; competencies in date", "flag": "Immediate - medication", "rescore": 2, "rescoreDate": "2026-12-21", "evidenceVerified": "Yes", "evidenceReviewDate": null}, "E1": {"baseline": 2, "evidenceNotes": "Baseline: pre-admission assessments on file for all; 9 of 30 monthly care plan reviews overdue.", "owner": "Clinical/Care Lead", "action": "Bring all needs assessments and monthly care plan reviews up to date with the person involved", "evidenceCheck": "Care plan audit shows reviews in date and person's involvement recorded", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "E2": {"baseline": 2, "evidenceNotes": "Baseline: 5 of 18 key policies past review date; falls and skin tools in use but not consistently updated.", "owner": "Clinical/Care Lead", "action": "Check key policies and clinical tools against current guidance and update out-of-date ones", "evidenceCheck": "Policy register shows all key policies reviewed within 12 months", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "E3": {"baseline": 3, "evidenceNotes": "Baseline: weekly GP round and district nurse visits logged; handover format varies between shifts.", "owner": "Deputy Manager", "action": "Standardise shift handover and keep a professional visits log", "evidenceCheck": "Handover sheets complete for 2 weeks; visits log in use", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "E4": {"baseline": 2, "evidenceNotes": "Baseline: oral care and hydration recorded for most people, but no health goals in care plans.", "owner": "Clinical/Care Lead", "action": "Add health promotion goals (oral care, hydration, mobility) to each care plan", "evidenceCheck": "Sample of 5 care plans shows health goals and progress notes", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "E5": {"baseline": 1, "evidenceNotes": "Baseline: falls and weights recorded but not trended or reviewed.", "owner": "Registered Manager", "action": "Set up monthly outcome tracking (falls, weight, skin, incidents) and review trends at governance meetings", "evidenceCheck": "Two months of trend data reviewed with actions minuted", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": "2027-02-08"}, "E6": {"baseline": 0, "evidenceNotes": "Baseline: DoLS tracker not kept; 4 residents with bed rails/locked door restriction and no capacity assessment on file.", "owner": "Registered Manager", "action": "For each resident with a restriction (e.g. bed rails, locked door): complete a decision-specific mental capacity assessment; where the person lacks capacity, record the best-interests decision; where the person is deprived of their liberty, apply to the supervisory body (local authority) for a DoLS authorisation; keep a DoLS tracker (application date, authorisation, expiry, conditions, CQC notified (date)); notify CQC of each DoLS outcome or withdrawal (Regulation 18(4A)–(4B)) — notify on the outcome or withdrawal, not on making the application. The legal definition of deprivation of liberty changed on 2 June 2026 – check current DHSC guidance. Seek specialist or legal advice where unsure.", "evidenceCheck": "Every restriction has a decision-specific capacity assessment and best-interests record; DoLS tracker shows application or authorisation status, expiry dates and conditions for each relevant resident; DoLS tracker records the CQC notification date for each outcome or withdrawal", "flag": "Immediate - legal compliance", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "C1": {"baseline": 4, "evidenceNotes": "Baseline: relatives' feedback consistently very positive; observed warm, respectful care.", "owner": "Registered Manager", "action": "Carry out monthly dignity observations and feed results back to staff", "evidenceCheck": "Observation records show positive interactions; feedback themes actioned", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "C2": {"baseline": 3, "evidenceNotes": "Baseline: life histories complete for 26 of 30; cultural and religious preferences recorded.", "owner": "Activities Coordinator", "action": "Complete or refresh life history and preference profiles for every resident", "evidenceCheck": "100% of residents have a current life history and preferences page", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "C3": {"baseline": 3, "evidenceNotes": "Baseline: residents choose daily routines; independence goals not yet written into care plans.", "owner": "Clinical/Care Lead", "action": "Add daily choice and independence goals to care plans and record outcomes", "evidenceCheck": "Care notes evidence choices offered and independence supported", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "C4": {"baseline": 3, "evidenceNotes": "Baseline: call-bell data shows 94% answered within the home's 5-minute target; 2 distress plans out of date.", "owner": "Deputy Manager", "action": "Review call-bell response times and pain/distress plans; act on any delays", "evidenceCheck": "Call-bell response times within the home's target for 4 weeks", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "C5": {"baseline": 2, "evidenceNotes": "Baseline: no staff survey in the last 12 months; sickness 6.2%; wellbeing not routinely covered in supervision.", "owner": "Registered Manager", "action": "Run a short staff wellbeing survey and agree 3 actions with the team", "evidenceCheck": "Survey results shared; 3 actions in Action Log with progress", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R1": {"baseline": 2, "evidenceNotes": "Baseline: sample of 8 care plans - 5 updated within 48 hours of a change.", "owner": "Clinical/Care Lead", "action": "Ensure every care plan is updated within 48 hours of a change, with the person involved", "evidenceCheck": "Care plan audit: changes reflected within 48 hours in sampled plans", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R2": {"baseline": 3, "evidenceNotes": "Baseline: good links with GP and community teams; key-worker allocation informal.", "owner": "Deputy Manager", "action": "Map local service links and introduce key-worker allocation for continuity", "evidenceCheck": "Key-worker list in place; partner contact list current", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R3": {"baseline": 2, "evidenceNotes": "Baseline: service user guide last updated 2024; no easy-read or large-print versions.", "owner": "Administrator", "action": "Update the service user guide and provide accessible formats for people who need them", "evidenceCheck": "Guide dated within 12 months; accessible formats available on request", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R4": {"baseline": 2, "evidenceNotes": "Baseline: 5 complaints in 12 months, 2 closed outside policy timescale; no 'You said, we did' feedback.", "owner": "Registered Manager", "action": "Publish a 'You said, we did' board and close all open complaints within policy timescales", "evidenceCheck": "Complaints log fully closed in timescale; board updated monthly", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R5": {"baseline": 3, "evidenceNotes": "Baseline: GP, optician and podiatry access good; dental checks overdue for 4 people.", "owner": "Deputy Manager", "action": "Create a health appointments tracker and close overdue referrals", "evidenceCheck": "Tracker shows no overdue routine health checks", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R6": {"baseline": 2, "evidenceNotes": "Baseline: equality information recorded but not analysed against feedback or outcomes.", "owner": "Registered Manager", "action": "Review outcomes and feedback by protected characteristic and agree adjustments", "evidenceCheck": "Equality review completed with at least one tailored adjustment evidenced", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "R7": {"baseline": 1, "evidenceNotes": "Baseline: advance care plans for 9 of 30 residents.", "owner": "Clinical/Care Lead", "action": "Offer advance care planning conversations to every resident and record wishes", "evidenceCheck": "Every resident offered an advance care plan; wishes recorded or decline noted", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W1": {"baseline": 2, "evidenceNotes": "Baseline: values statement exists but not reviewed with staff or residents since 2023.", "owner": "Provider/Nominated Individual", "action": "Agree and publish the home's vision and values with staff and residents", "evidenceCheck": "Values displayed; staff can describe them in spot-checks", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W2": {"baseline": 2, "evidenceNotes": "Baseline: registered manager in post; new deputy appointed Sept 2026; no leadership development plan.", "owner": "Provider/Nominated Individual", "action": "Confirm leadership structure, registered manager status and a leadership development plan", "evidenceCheck": "Structure chart current; development plan in place for senior team", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W3": {"baseline": 3, "evidenceNotes": "Baseline: whistleblowing policy in date; spot-check: 8 of 10 staff knew how to raise a concern.", "owner": "Registered Manager", "action": "Refresh the whistleblowing route and remind all staff how to speak up", "evidenceCheck": "Staff spot-check shows awareness of how to raise a concern", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W4": {"baseline": 2, "evidenceNotes": "Baseline: EDI policy in place; workforce data collected but not reviewed.", "owner": "Registered Manager", "action": "Review workforce EDI data and recruitment practice; agree one improvement", "evidenceCheck": "EDI review minuted with an improvement action logged", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W5": {"baseline": 2, "evidenceNotes": "Baseline: governance meetings lapsed since summer and audits not reviewed by provider, but the governance structure (provider oversight, audit schedule) existed and could be restarted — partial, developing. | Re-score 04-Jan-2027 = 2: monthly governance meeting with provider restarted 29-Dec; minutes filed. Sustained monthly evidence needed.", "owner": "Provider/Nominated Individual", "action": "Restart a monthly governance meeting that reviews all audits, incidents and this action plan", "evidenceCheck": "Monthly governance minutes show audits reviewed and actions tracked", "flag": "No", "rescore": 2, "rescoreDate": "2027-01-04", "evidenceVerified": "Yes", "evidenceReviewDate": null}, "W6": {"baseline": 3, "evidenceNotes": "Baseline: active links with GP practice and local school choir; partner contact log out of date.", "owner": "Registered Manager", "action": "Record partnership working and set up at least one new community link", "evidenceCheck": "Partner log current; one community activity evidenced", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}, "W7": {"baseline": 2, "evidenceNotes": "Baseline: no single improvement plan and actions scattered across emails, but audit and incident findings existed to build the plan from — partial, developing. | Re-score 04-Jan-2027 = 2: single QIP v1 approved at governance 29-Dec.", "owner": "Registered Manager", "action": "Create a single quality improvement plan linked to audit and incident findings", "evidenceCheck": "QIP updated monthly with closed actions evidenced", "flag": "No", "rescore": 2, "rescoreDate": "2027-01-04", "evidenceVerified": "Yes", "evidenceReviewDate": null}, "W8": {"baseline": null, "evidenceNotes": "Not scored: CQC does not currently assess this statement for care homes (NHS trust level only). Optional good practice.", "owner": "Provider/Nominated Individual", "action": "Write a short sustainability plan (energy, waste, food waste) with one measurable target", "evidenceCheck": "Plan in place; baseline and first month's figures recorded", "flag": "No", "rescore": null, "rescoreDate": null, "evidenceVerified": "Not yet", "evidenceReviewDate": null}}, "evidence": [{"statementId": "S1", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "S2", "where": "Shared drive - Clinical", "owner": "Deputy Manager", "lastReviewed": "2026-10-01"}, {"statementId": "S3", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-12-21"}, {"statementId": "S4", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-08-20"}, {"statementId": "S5", "where": "Maintenance office", "owner": "Maintenance Lead", "lastReviewed": "2026-11-02"}, {"statementId": "S6", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-08-20"}, {"statementId": "S7", "where": "Shared drive - Quality", "owner": "IPC Lead", "lastReviewed": "2026-10-01"}, {"statementId": "S8", "where": "Medication room file", "owner": "Medication Lead", "lastReviewed": "2026-07-14"}, {"statementId": "E1", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-10-01"}, {"statementId": "E2", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-10-01"}, {"statementId": "E3", "where": "Shared drive - Clinical", "owner": "Deputy Manager", "lastReviewed": "2026-11-02"}, {"statementId": "E4", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-10-01"}, {"statementId": "E5", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-08-20"}, {"statementId": "E6", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-07-14"}, {"statementId": "C1", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-11-20"}, {"statementId": "C2", "where": "Care planning system", "owner": "Activities Coordinator", "lastReviewed": "2026-11-02"}, {"statementId": "C3", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-11-02"}, {"statementId": "C4", "where": "Shared drive - Clinical", "owner": "Deputy Manager", "lastReviewed": "2026-11-02"}, {"statementId": "C5", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "R1", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-10-01"}, {"statementId": "R2", "where": "Shared drive - Clinical", "owner": "Deputy Manager", "lastReviewed": "2026-11-02"}, {"statementId": "R3", "where": "Reception file", "owner": "Administrator", "lastReviewed": "2026-10-01"}, {"statementId": "R4", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "R5", "where": "Shared drive - Clinical", "owner": "Deputy Manager", "lastReviewed": "2026-11-02"}, {"statementId": "R6", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "R7", "where": "Care planning system", "owner": "Clinical/Care Lead", "lastReviewed": "2026-08-20"}, {"statementId": "W1", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "W2", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "W3", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-11-02"}, {"statementId": "W4", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-10-01"}, {"statementId": "W5", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-08-20"}, {"statementId": "W6", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-11-02"}, {"statementId": "W7", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-08-20"}, {"statementId": "W8", "where": "Manager's office - governance folder", "owner": "Registered Manager", "lastReviewed": "2026-08-20"}], "actions": [{"actionId": "A-01", "statementId": "S8", "action": "Audit all MAR charts, write 6 missing PRN protocols", "owner": "Medication Lead", "due": "2026-12-20", "status": "Complete", "evidence": "Re-audit 15-Dec: 0 unexplained gaps; PRN protocols filed", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-02", "statementId": "S8", "action": "Complete medication competency checks for 3 staff", "owner": "Medication Lead", "due": "2026-12-20", "status": "Complete", "evidence": "Competency forms signed 18-Dec", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-03", "statementId": "E6", "action": "Complete decision-specific capacity assessments (and best-interests records / DoLS applications where needed) for 4 residents with restrictions; notify CQC of each DoLS outcome or withdrawal (Regulation 18(4A)–(4B))", "owner": "Registered Manager", "due": "2026-12-20", "status": "In progress", "evidence": "2 of 4 done; decision-maker capacity assessments in progress (GP input not normally required — see N-4); DoLS tracker created", "evidenceVerified": "Partly", "rescoreRequired": "Yes"}, {"actionId": "A-04", "statementId": "S4", "action": "Re-review all 30 risk assessments with residents or representatives", "owner": "Clinical/Care Lead", "due": "2027-01-03", "status": "In progress", "evidence": "24 of 30 complete", "evidenceVerified": "Partly", "rescoreRequired": "Yes"}, {"actionId": "A-05", "statementId": "S6", "action": "Corrective process: introduce dependency tool and align rotas to it", "owner": "Registered Manager", "due": "2027-01-03", "status": "Complete", "evidence": "Dependency tool live 28-Dec; rotas aligned from 02-Jan. 4-week rota evidence due 01-Feb", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-06", "statementId": "E5", "action": "Corrective process: set up monthly falls/weight/skin trend tracker", "owner": "Registered Manager", "due": "2027-01-03", "status": "Complete", "evidence": "Tracker live; December trends reviewed 02-Jan. Second month (January) due at February governance", "evidenceVerified": "Partly", "rescoreRequired": "Yes"}, {"actionId": "A-07", "statementId": "R7", "action": "Offer advance care planning to all residents", "owner": "Clinical/Care Lead", "due": "2027-01-03", "status": "In progress", "evidence": "17 of 30 offered", "evidenceVerified": "Partly", "rescoreRequired": "Yes"}, {"actionId": "A-08", "statementId": "W5", "action": "Restart monthly governance meeting with provider", "owner": "Provider/Nominated Individual", "due": "2027-01-03", "status": "Complete", "evidence": "First meeting held 29-Dec; minutes filed", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-09", "statementId": "W7", "action": "Create single quality improvement plan", "owner": "Registered Manager", "due": "2027-01-03", "status": "Complete", "evidence": "QIP v1 approved at governance 29-Dec", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-10", "statementId": "S3", "action": "Refer the outstanding November safeguarding concern to the local authority; reconcile the log with all referrals; notify CQC without delay (Regulation 18)", "owner": "Registered Manager", "due": "2026-12-20", "status": "Complete", "evidence": "Referral made 08-Dec (reference in safeguarding file); CQC notified 08-Dec (Regulation 18); log reconciled 14-Dec", "evidenceVerified": "Yes", "rescoreRequired": "Yes"}, {"actionId": "A-11", "statementId": "S1", "action": "Close open incident investigations; hold lessons-learned session", "owner": "Registered Manager", "due": "2027-01-31", "status": "In progress", "evidence": "Session booked 20-Jan", "evidenceVerified": "Not yet", "rescoreRequired": "Yes"}, {"actionId": "A-12", "statementId": "C5", "action": "Run staff wellbeing survey and agree 3 actions", "owner": "Registered Manager", "due": "2027-01-31", "status": "Not started", "evidence": "", "evidenceVerified": "Not yet", "rescoreRequired": "Yes"}, {"actionId": "A-13", "statementId": "S6", "action": "Evidence maturity: supervision matrix 100% in date; second references for 2 recruitment files", "owner": "Registered Manager", "due": "2027-02-01", "status": "In progress", "evidence": "Supervision matrix 85%; 1 of 2 references obtained", "evidenceVerified": "Partly", "rescoreRequired": "Yes"}], "audits": [{"date": "2026-12-01", "auditor": "Medication Lead", "checks": [{"result": "No", "notes": "9 gaps in 14 days", "actionId": "A-01"}, {"result": "No", "notes": "6 PRNs without protocol", "actionId": "A-01"}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "N/A", "notes": "", "actionId": ""}, {"result": "No", "notes": "3 expired", "actionId": "A-02"}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-01", "auditor": "Clinical/Care Lead", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "8 overdue", "actionId": ""}, {"result": "No", "notes": "21 of 30 not recorded", "actionId": "A-04"}, {"result": "No", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": "A-07"}]}, {"date": "2026-12-02", "auditor": "Registered Manager", "checks": [{"result": "No", "notes": "No dependency tool", "actionId": "A-05"}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "2 files missing reference", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "40% in date", "actionId": "A-05"}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-02", "auditor": "IPC Lead", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "Weekend gaps", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "Mattress checks not logged", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-03", "auditor": "Registered Manager", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "No lessons-learned record", "actionId": ""}]}, {"date": "2026-12-03", "auditor": "Registered Manager", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "1 response late", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "No", "notes": "Board not in place", "actionId": ""}]}, {"date": "2026-12-04", "auditor": "Clinical/Care Lead", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "Weight loss not escalated for 1 resident", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-04", "auditor": "Maintenance Lead", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "3 requests open over 30 days", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-04", "auditor": "Administrator", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "Night notes incomplete twice", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}]}, {"date": "2026-12-05", "auditor": "Registered Manager", "checks": [{"result": "No", "notes": "Matrix 3 months out of date", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "MCA training 55%", "actionId": "A-03"}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}]}, {"date": "2026-12-05", "auditor": "Registered Manager", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "4 not investigated", "actionId": ""}, {"result": "No", "notes": "Falls not trended", "actionId": "A-06"}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}]}, {"date": "2026-12-05", "auditor": "Registered Manager", "checks": [{"result": "Yes", "notes": "", "actionId": ""}, {"result": "Yes", "notes": "", "actionId": ""}, {"result": "No", "notes": "No staff feedback route", "actionId": ""}, {"result": "No", "notes": "No survey this year", "actionId": "A-10"}, {"result": "No", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}, {"result": "N/A", "notes": "", "actionId": ""}, {"result": "No", "notes": "", "actionId": ""}]}], "pir": {"1.1": {"answer": "Relatives' feedback on kindness and dignity is consistently very positive. Since the December 2026 baseline, medication re-audit found no unexplained MAR gaps and a monthly governance meeting with the provider has restarted.", "status": "Drafted", "evidenceSource": "C1, S8, W5"}, "1.2": {"answer": "Recruiting night staff; decision-specific capacity assessments to be completed by the decision-maker (a GP is not normally required — to confirm with a qualified care professional); governance lapsed during 2026 and is being rebuilt.", "status": "Drafted", "evidenceSource": "S6, E6"}, "2.1": {"answer": "30", "status": "Checked", "evidenceSource": "Dashboard"}, "2.2": {"answer": "0", "status": "Checked", "evidenceSource": "R2"}, "2.3": {"answer": "0", "status": "Checked", "evidenceSource": "R2"}, "2.3a": {"answer": "Not applicable - none in the past 12 months.", "status": "Checked", "evidenceSource": "R2"}, "2.4": {"answer": "Dementia 18; detained under MHA 0; mental health needs 4; drug or alcohol misuse 0; eating disorders 0; sensory impairments 7; learning disability or autism 1; physical disabilities 9", "status": "Checked", "evidenceSource": "E1"}, "2.5": {"answer": "0-17: 0; 18-24: 0; 25-64: 1; 65-74: 4; 75-84: 11; 85-94: 12; 95+: 2", "status": "Checked", "evidenceSource": "E1"}, "2.6": {"answer": "3", "status": "Checked", "evidenceSource": "S4"}, "2.7": {"answer": "Yes", "status": "Checked", "evidenceSource": "R3"}, "2.7a": {"answer": "Communication needs are recorded in each care plan; large-print guide and picture menus available; easy-read guide in progress.", "status": "Drafted", "evidenceSource": "R3"}, "2.8": {"answer": "2", "status": "Checked", "evidenceSource": "R3"}, "2.9": {"answer": "6", "status": "Checked", "evidenceSource": "E4"}, "2.10": {"answer": "4", "status": "Checked", "evidenceSource": "E6"}, "2.11": {"answer": "0", "status": "Checked", "evidenceSource": "E6, S1"}, "2.12": {"answer": "No", "status": "Checked", "evidenceSource": "C3"}, "2.12a": {"answer": "Not applicable.", "status": "Checked", "evidenceSource": "C3"}, "2.13": {"answer": "Needs identified at admission and flagged in care plans; large print available; easy-read service user guide being produced.", "status": "Drafted", "evidenceSource": "R3"}, "2.14": {"answer": "Age; Disability", "status": "Drafted", "evidenceSource": "R6, C2"}, "2.15": {"answer": "Life-history and cultural/religious preference profiles refreshed; dementia-friendly menus and signage introduced.", "status": "Drafted", "evidenceSource": "R6, C2"}, "2.16": {"answer": "EDI policy in place; workforce data collected and due for review at governance.", "status": "Drafted", "evidenceSource": "W4"}, "2.17": {"answer": "Dependency tool introduced December 2026 and rotas aligned to it; 4-week evidence review due 01 Feb 2027; supervisions being brought up to date.", "status": "Drafted", "evidenceSource": "S6"}, "2.18": {"answer": "Residents choose daily routines; privacy and dignity observed monthly; choices recorded in care notes.", "status": "Drafted", "evidenceSource": "C1, C3"}, "2.19": {"answer": "21", "status": "Checked", "evidenceSource": "-"}, "2.20": {"answer": "9", "status": "Checked", "evidenceSource": "-"}, "3.1": {"answer": "No", "status": "Checked", "evidenceSource": "-"}, "3.1a": {"answer": "Not applicable.", "status": "Checked", "evidenceSource": "-"}, "4.1": {"answer": "38", "status": "Checked", "evidenceSource": "S6"}, "4.2": {"answer": "7", "status": "Checked", "evidenceSource": "S6, C5"}, "4.3": {"answer": "3", "status": "Checked", "evidenceSource": "S6"}, "4.4": {"answer": "31.5", "status": "Checked", "evidenceSource": "S6"}, "4.5": {"answer": "120", "status": "Checked", "evidenceSource": "S6"}, "4.6": {"answer": "22", "status": "Checked", "evidenceSource": "S6"}, "4.7": {"answer": "20", "status": "Checked", "evidenceSource": "S6"}, "4.8": {"answer": "28", "status": "Checked", "evidenceSource": "S6, C5"}, "5.1": {"answer": "2 commissioners (fictional): Local Authority A - 19 people; Integrated Care Board - 2 people (Note: the 2 ICB-commissioned people sit within the 21 LA/NHS CHC-funded users in 2.19; 2.19 = 21, 2.20 = 9, total 30.)", "status": "Checked", "evidenceSource": "-"}, "5.1a": {"answer": "Not applicable.", "status": "Checked", "evidenceSource": "-"}, "5.2": {"answer": "Weekly GP round; district nurse visits logged; speech and language therapy and dietitian referrals tracked in the appointments tracker.", "status": "Drafted", "evidenceSource": "E3, W6"}, "6.1": {"answer": "IPC lead in post; IPC audit baseline 78% with actions; weekend cleaning schedule gaps being closed; IPC refresher sessions planned.", "status": "Drafted", "evidenceSource": "S7"}, "6.2": {"answer": "1", "status": "Checked", "evidenceSource": "S1"}, "6.3": {"answer": "Yes", "status": "Checked", "evidenceSource": "S8"}, "6.3a": {"answer": "Yes", "status": "Checked", "evidenceSource": "S8"}, "6.3b": {"answer": "No", "status": "Checked", "evidenceSource": "S8, E6"}, "6.3c": {"answer": "0", "status": "Checked", "evidenceSource": "S8, E6"}, "6.3d": {"answer": "4", "status": "Checked", "evidenceSource": "S8"}, "6.3e": {"answer": "No", "status": "Checked", "evidenceSource": "S8"}, "6.3f": {"answer": "14", "status": "Checked", "evidenceSource": "S8"}, "6.3g": {"answer": "0", "status": "Checked", "evidenceSource": "S8"}, "6.4": {"answer": "5", "status": "Checked", "evidenceSource": "R4"}, "6.4a": {"answer": "Main themes: response times and laundry. Changes: laundry labelling system; 'You said, we did' board being introduced.", "status": "Drafted", "evidenceSource": "R4"}, "6.5": {"answer": "Yes", "status": "Checked", "evidenceSource": "W5"}, "7.1": {"answer": "A 90-day recovery plan from our December 2026 self-assessment is in progress, reviewed monthly at governance.", "status": "Drafted", "evidenceSource": "Recovery Plan Engine"}, "SUPPLEMENTARY PROMPTS - authored by Nexora, NOT CQC questions. Use them to gather material for 1.1, 1.2 and 7.1.": {"answer": "", "status": "Not started", "evidenceSource": ""}, "N-1": {"answer": "", "status": "Not started", "evidenceSource": ""}, "N-2": {"answer": "4 referrals in the last 12 months, including one made 08 Dec 2026; log reconciled with all referrals 14 Dec 2026.", "status": "Checked", "evidenceSource": "S3; A-10"}, "N-3": {"answer": "Baseline audit found MAR gaps and missing PRN protocols; re-audit 15 Dec 2026 found no unexplained gaps. Monthly audit continues.", "status": "Checked", "evidenceSource": "S8; audit 1; A-01, A-02"}, "N-4": {"answer": "DoLS tracker created; decision-specific capacity assessments completed for 2 of 4 people with restrictions (assessed by the decision-maker; a GP is not normally required — to confirm with a qualified care professional).", "status": "Drafted", "evidenceSource": "E6; A-03"}, "N-5": {"answer": "Monthly trend tracker live; December trends reviewed 02 Jan 2027; second month due at February governance.", "status": "Drafted", "evidenceSource": "E5; A-06"}, "N-6": {"answer": "Advance care planning being offered to every resident (17 of 30 offered as at 11 Jan 2027).", "status": "Drafted", "evidenceSource": "R7; A-07"}, "N-7": {"answer": "Monthly governance meeting with the provider restarted 29 Dec 2026; reviews audits, incidents and the recovery plan.", "status": "Checked", "evidenceSource": "W5; A-08"}, "N-8": {"answer": "Medicines, MCA/DoLS, safeguarding log, risk involvement, governance and staffing.", "status": "Drafted", "evidenceSource": "Recovery Plan Engine"}, "N-9": {"answer": "Vaccination status checked at recruitment and recorded in the HR system; reviewed at supervision.", "status": "Drafted", "evidenceSource": "S6, S7"}}}, "blankActions": [{"actionId": "EX-1", "statementId": "S8", "action": "EXAMPLE ROW - delete: Audit all MAR charts and write missing PRN protocols", "owner": "Medication Lead", "due": "", "status": "Not started", "evidence": "", "evidenceVerified": "Not yet", "rescoreRequired": "Yes"}]};
+const STATEMENTS = DATA.statements;
+const STMT = {}; STATEMENTS.forEach(s => { STMT[s.id] = s; });
+const KEY_QUESTIONS = ["Safe", "Effective", "Caring", "Responsive", "Well-led"];
+const SCORE_LABELS = ["Not in place", "Partial - limited", "Partial - developing", "Mostly in place", "Fully in place"];
+/* Recovery Plan Engine settings rows (score 0 row also used for immediate risks) */
+const PHASES = [
+  { score: 0, label: "Not in place", phase: "Weeks 1-2", startDay: 0, endDay: 13, rescoreDay: 14, prefix: "Immediate fix" },
+  { score: 1, label: "Partial - limited", phase: "Weeks 3-4", startDay: 14, endDay: 27, rescoreDay: 28, prefix: "Rebuild" },
+  { score: 2, label: "Partial - developing", phase: "Weeks 5-8", startDay: 28, endDay: 55, rescoreDay: 56, prefix: "Strengthen" },
+  { score: 3, label: "Mostly in place", phase: "Weeks 9-13", startDay: 56, endDay: 90, rescoreDay: 91, prefix: "Embed and evidence" },
+  { score: 4, label: "Fully in place", phase: "Maintain (Weeks 1-13)", startDay: 0, endDay: 90, rescoreDay: 91, prefix: "Maintain via monthly audit" }
+];
+const BANDS = [
+  { from: 0, label: "Urgent improvement needed" },
+  { from: 40, label: "Significant improvement needed" },
+  { from: 63, label: "Developing readiness" },
+  { from: 88, label: "Strong self-assessed readiness" }
+];
+const RAG_GREEN = 75, RAG_AMBER = 50;
+const FLAGS = ["No", "Immediate - safety", "Immediate - safeguarding", "Immediate - medication", "Immediate - staffing", "Immediate - legal compliance"];
+const VERIFIED = ["Not yet", "Partly", "Yes"];
+const ACTION_STATUSES = ["Not started", "In progress", "Complete"];
+const PIR_STATUSES = ["Not started", "Drafted", "Checked"];
+const AUDIT_RESULTS = ["", "Yes", "No", "N/A"];
+
+function isValidScore(v) { return typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 4; }
+function round1(x) { return Math.round(x * 10) / 10; }
+function isImmediate(a) { return !!a && typeof a.flag === "string" && a.flag.slice(0, 9) === "Immediate"; }
+function validBaseline(stmt, a) { return (stmt.applicable && a && isValidScore(a.baseline)) ? a.baseline : null; }
+function currentScore(stmt, a) {
+  if (!stmt.applicable || !a) return null;
+  if (isValidScore(a.rescore)) return a.rescore;
+  return validBaseline(stmt, a);
+}
+function scoreLabel(stmt, a) {
+  if (!stmt.applicable) return "Not assessed (excluded)";
+  const b = validBaseline(stmt, a);
+  if (b !== null) return SCORE_LABELS[b];
+  return (a && a.baseline !== null && a.baseline !== undefined && a.baseline !== "") ? "Invalid score" : "Not scored";
+}
+function scoreRag(stmt, a) {
+  if (!stmt.applicable) return "N/A";
+  const b = validBaseline(stmt, a);
+  if (b === null) return "Not scored";
+  return b >= 3 ? "Green" : (b === 2 ? "Amber" : "Red");
+}
+function inputCheck(stmt, a) {
+  a = a || {};
+  const hasBase = a.baseline !== null && a.baseline !== undefined && a.baseline !== "";
+  const hasRe = a.rescore !== null && a.rescore !== undefined && a.rescore !== "";
+  if (!stmt.applicable) return hasBase ? "Remove score - not applicable" : "N/A - excluded";
+  if (!hasBase && !hasRe) return "Not scored";
+  if (hasBase && validBaseline(stmt, a) === null) return "INVALID baseline - use whole 0-4";
+  if (hasRe && !isValidScore(a.rescore)) return "INVALID re-score - use whole 0-4";
+  if (!hasBase) return "Enter baseline first";
+  if (hasRe && !a.rescoreDate) return "Enter re-score date";
+  return "OK";
+}
+/* Self-Assessment col M sort key */
+function sortKey(stmt, a) {
+  if (!stmt.applicable) return 3000 + stmt.order;
+  const b = validBaseline(stmt, a);
+  if (b !== null) return (isImmediate(a) ? 0 : 500) + b * 100 + stmt.order;
+  return isImmediate(a) ? 460 + stmt.order : 2000 + stmt.order;
+}
+/* Self-Assessment col AC phase row (1-based into PHASES) */
+function phaseRow(stmt, a) {
+  if (!stmt.applicable) return null;
+  if (isImmediate(a)) return 1;
+  const b = validBaseline(stmt, a);
+  return b === null ? null : b + 1;
+}
+/* --- dates (ISO yyyy-mm-dd, UTC-safe) --- */
+function parseDate(iso) {
+  if (!iso || typeof iso !== "string") return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return (d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]) ? d : null;
+}
+function fmtISO(d) {
+  if (!d) return "";
+  const p = n => String(n).padStart(2, "0");
+  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+}
+function addDays(iso, n) { const d = parseDate(iso); if (!d) return ""; d.setUTCDate(d.getUTCDate() + n); return fmtISO(d); }
+function addMonths(iso, n) { /* Excel EDATE */
+  const d = parseDate(iso); if (!d) return "";
+  const day = d.getUTCDate();
+  d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, last));
+  return fmtISO(d);
+}
+function diffDays(aIso, bIso) { /* a - b in days */
+  const a = parseDate(aIso), b = parseDate(bIso);
+  if (!a || !b) return null;
+  return Math.round((a - b) / 86400000);
+}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(iso) {
+  const d = parseDate(iso); if (!d) return "—";
+  return String(d.getUTCDate()).padStart(2, "0") + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+}
+/* Self-Assessment cols W/Y/Z/AF */
+function statementDates(state, stmt) {
+  const a = state.assess[stmt.id] || {};
+  const start = state.profile.assessmentDate, asAt = state.profile.asAtDate;
+  const pr = phaseRow(stmt, a);
+  const correctiveDue = (pr === null || !start) ? "" : addDays(start, PHASES[pr - 1].endDay);
+  let rescoreDue = "";
+  if (correctiveDue) rescoreDue = a.evidenceReviewDate ? a.evidenceReviewDate : addDays(start, PHASES[pr - 1].rescoreDay);
+  const basis = !rescoreDue ? "" : (a.evidenceReviewDate ? "Individual evidence-review date" : "Default phase offset");
+  let status;
+  if (!stmt.applicable) status = "Not applicable";
+  else if (!rescoreDue) status = validBaseline(stmt, a) === null ? "Score first" : "Set assessment date";
+  else if (isValidScore(a.rescore) && a.rescoreDate) status = "Completed" + (a.evidenceVerified === "Yes" ? "" : " (evidence not verified)");
+  else if (!asAt) status = "Set as-at date";
+  else status = rescoreDue < asAt ? "Overdue" : "Upcoming";
+  return { phaseRow: pr, correctiveDue, rescoreDue, basis, rescoreStatus: status,
+           startDate: (pr === null || !start) ? "" : addDays(start, PHASES[pr - 1].startDay) };
+}
+function bandFor(index) {
+  if (typeof index !== "number") return "-";
+  let label = BANDS[0].label;
+  BANDS.forEach(b => { if (index >= b.from) label = b.label; });
+  return label;
+}
+function ragFor(pct) {
+  if (pct === "" || pct === null || pct === undefined) return "";
+  if (pct === "Incomplete") return "Incomplete";
+  return pct >= RAG_GREEN ? "Green" : (pct >= RAG_AMBER ? "Amber" : "Red");
+}
+function dashboard(state) {
+  const applicable = STATEMENTS.filter(s => s.applicable);
+  function side(getScore) {
+    const scored = applicable.filter(s => getScore(s) !== null);
+    const points = scored.reduce((t, s) => t + getScore(s), 0);
+    const outstanding = applicable.length - scored.length;
+    const index = applicable.length === 0 ? "" : (outstanding > 0 ? "Incomplete" : round1(points / (scored.length * 4) * 100));
+    const critical = scored.filter(s => getScore(s) === 0).length;
+    const band = typeof index === "number" ? bandFor(index) : "-";
+    let status, rag;
+    if (applicable.length === 0) { status = "No applicable statements"; }
+    else if (outstanding > 0) status = "Incomplete assessment (" + outstanding + " of " + applicable.length + " applicable statements not yet scored)";
+    else if (critical > 0) status = BANDS[0].label + " (critical-gap override: " + critical + " statement(s) scored 0)";
+    else status = band;
+    if (typeof index !== "number") rag = "Incomplete";
+    else if (critical > 0) rag = "Red (critical-gap override)";
+    else rag = ragFor(index);
+    const dist = [0, 1, 2, 3, 4].map(n => scored.filter(s => getScore(s) === n).length);
+    return { applicable: applicable.length, scored: scored.length, points, maxPoints: applicable.length * 4,
+             outstanding, critical, index, band, status, rag, dist };
+  }
+  const baseline = side(s => validBaseline(s, state.assess[s.id]));
+  const current = side(s => currentScore(s, state.assess[s.id]));
+  /* current status text in Excel omits the counts when incomplete */
+  if (current.outstanding > 0 && applicable.length > 0) current.status = "Incomplete assessment";
+  const immediate = applicable.filter(s => isImmediate(state.assess[s.id])).length;
+  const invalid = STATEMENTS.filter(s => { const c = inputCheck(s, state.assess[s.id]); return c.indexOf("INVALID") === 0 || c.indexOf("Remove") === 0; }).length;
+  const kq = KEY_QUESTIONS.map(q => {
+    const rows = applicable.filter(s => s.kq === q);
+    const bScored = rows.filter(s => validBaseline(s, state.assess[s.id]) !== null);
+    const cScored = rows.filter(s => currentScore(s, state.assess[s.id]) !== null);
+    const bPoints = bScored.reduce((t, s) => t + validBaseline(s, state.assess[s.id]), 0);
+    const cPoints = cScored.reduce((t, s) => t + currentScore(s, state.assess[s.id]), 0);
+    const max = rows.length * 4;
+    const bPct = rows.length === 0 ? "" : (bScored.length < rows.length ? "Incomplete" : round1(bPoints / max * 100));
+    const cPct = rows.length === 0 ? "" : (cScored.length < rows.length ? "Incomplete" : round1(cPoints / max * 100));
+    return { kq: q, applicable: rows.length, scored: bScored.length, points: bPoints, maxPoints: max,
+             baselinePct: bPct, baselineRag: ragFor(bPct), currentPct: cPct, currentRag: ragFor(cPct), currentPoints: cPoints };
+  });
+  const totalPct = baseline.applicable === 0 ? "" : (baseline.scored < baseline.applicable ? "Incomplete" : round1(baseline.points / baseline.maxPoints * 100));
+  const totalCurrentPct = baseline.applicable === 0 ? "" : (current.scored < baseline.applicable ? "Incomplete" : round1(current.points / baseline.maxPoints * 100));
+  /* re-score lifecycle */
+  let completed = 0, overdue = 0, upcoming = 0; const upDates = [], odDates = [];
+  STATEMENTS.forEach(s => {
+    const d = statementDates(state, s);
+    if (d.rescoreStatus.indexOf("Completed") === 0) completed++;
+    else if (d.rescoreStatus === "Overdue") { overdue++; odDates.push(d.rescoreDue); }
+    else if (d.rescoreStatus === "Upcoming") { upcoming++; upDates.push(d.rescoreDue); }
+  });
+  const asAt = state.profile.asAtDate;
+  const lifecycle = { completed, overdue, upcoming,
+    nextUpcoming: !asAt ? "Set as-at date" : (upcoming === 0 ? "None upcoming" : upDates.sort()[0]),
+    earliestOverdue: !asAt ? "Set as-at date" : (overdue === 0 ? "None overdue" : odDates.sort()[0]) };
+  /* banner (Dashboard row 21) */
+  let banner = "";
+  if (baseline.applicable > 0) {
+    if (baseline.outstanding > 0) banner += "INCOMPLETE ASSESSMENT: " + baseline.outstanding + " applicable statement(s) not yet scored - no readiness status is shown until all are scored.   ";
+    if (baseline.critical > 0) banner += "CRITICAL GAPS: " + baseline.critical + " statement(s) scored 0 at baseline - status capped at the lowest band.   ";
+    else if (baseline.outstanding > 0) banner += "No score-0 found among the " + baseline.scored + " scored so far - unscored statements are NOT cleared.   ";
+    else banner += "No critical gaps (score 0).   ";
+    if (immediate > 0) banner += "IMMEDIATE RISK: " + immediate + " manager-flagged statement(s) scheduled in Weeks 1-2.   ";
+    if (invalid > 0) banner += "INVALID ENTRIES: " + invalid + " - fix on Self-Assessment.";
+    if (current.critical < baseline.critical) banner += "   Current critical gaps after re-scores: " + current.critical + ".";
+  }
+  return { baseline, current, immediate, invalid, notApplicable: STATEMENTS.length - applicable.length,
+           kq, totalPct, totalRag: ragFor(totalPct), totalCurrentPct, totalCurrentRag: ragFor(totalCurrentPct),
+           lifecycle, banner };
+}
+/* Recovery Plan Engine: every statement, priority order */
+function planRows(state) {
+  const sorted = STATEMENTS.slice().sort((x, y) => sortKey(x, state.assess[x.id]) - sortKey(y, state.assess[y.id]));
+  return sorted.map((stmt, i) => {
+    const a = state.assess[stmt.id] || {};
+    const b = validBaseline(stmt, a);
+    const d = statementDates(state, stmt);
+    let flag;
+    if (!stmt.applicable) flag = "Not applicable - excluded";
+    else if (isImmediate(a)) flag = "IMMEDIATE RISK (" + a.flag.slice(12) + ")" + (b === null ? ", not yet scored" : (b === 0 ? " + CRITICAL GAP" : ""));
+    else if (b === null) flag = "Not scored";
+    else flag = ["CRITICAL GAP", "High priority", "Priority", "Improve", "Maintain"][b];
+    const phase = !stmt.applicable ? "Excluded" : (d.phaseRow === null ? "Score first" : PHASES[d.phaseRow - 1].phase);
+    let action;
+    if (!stmt.applicable) action = "No readiness action: CQC does not currently assess this statement for care homes";
+    else if (d.phaseRow === null) action = "Score this statement first";
+    else action = PHASES[d.phaseRow - 1].prefix + ": " + (a.action || stmt.action);
+    const firstActionDue = (stmt.applicable && isImmediate(a) && state.profile.assessmentDate)
+      ? addDays(state.profile.assessmentDate, 1) : "";
+    return { priority: i + 1, id: stmt.id, kq: stmt.kq, title: stmt.title, baseline: b, flag, phase,
+             start: d.startDate, correctiveDue: d.correctiveDue, action, firstActionDue,
+             owner: a.owner || stmt.owner, evidenceCheck: a.evidenceCheck || stmt.evidenceCheck,
+             rescoreDue: d.rescoreDue, urgency: a.flag || "No", current: currentScore(stmt, a),
+             rescoreDate: a.rescoreDate || "", evidenceVerified: stmt.applicable ? (a.evidenceVerified || "") : "",
+             rescoreStatus: d.rescoreStatus, basis: d.basis };
+  });
+}
+function phaseSummary(state) {
+  const rows = planRows(state);
+  return PHASES.map(p => ({ phase: p.phase, actions: rows.filter(r => r.phase === p.phase).length,
+    from: state.profile.assessmentDate ? addDays(state.profile.assessmentDate, p.startDay) : "",
+    to: state.profile.assessmentDate ? addDays(state.profile.assessmentDate, p.endDay) : "" }));
+}
+/* Evidence Register */
+function evidenceCalc(state, item) {
+  const stmt = STMT[item.statementId];
+  const reviewDue = item.lastReviewed ? addDays(item.lastReviewed, 90) : "";
+  let status;
+  if (stmt && !stmt.applicable) status = "Not applicable";
+  else if (!item.lastReviewed) status = "Not reviewed";
+  else if (!state.profile.asAtDate) status = "Set as-at date";
+  else status = reviewDue < state.profile.asAtDate ? "Overdue" : "In date";
+  return { reviewDue, status,
+           baseline: stmt ? validBaseline(stmt, state.assess[stmt.id]) : null,
+           current: stmt ? currentScore(stmt, state.assess[stmt.id]) : null };
+}
+/* 12 Audits */
+function auditCalc(state, audit, index) {
+  const results = audit.checks.map(c => c.result || "");
+  const answered = results.filter(r => r === "Yes" || r === "No" || r === "N/A").length;
+  const yes = results.filter(r => r === "Yes").length, no = results.filter(r => r === "No").length;
+  const raw = (yes + no) === 0 ? "" : yes / (yes + no);
+  const compliance = answered === 0 ? "" : (answered < 8 ? "Incomplete" : (raw === "" ? "All N/A" : raw));
+  let rag;
+  if (answered === 0) rag = "Not done";
+  else if (answered < 8) rag = "Incomplete audit";
+  else if (typeof compliance !== "number") rag = "All N/A - check scope";
+  else rag = compliance >= 0.9 ? "Green" : (compliance >= 0.75 ? "Amber" : "Red");
+  return { answered, completion: answered / 8, raw, compliance, rag,
+           monthDue: state.profile.assessmentDate ? addMonths(state.profile.assessmentDate, index) : "" };
+}
+/* Action Log */
+function actionCalc(state, act) {
+  const stmt = STMT[act.statementId];
+  const a = stmt ? (state.assess[stmt.id] || {}) : {};
+  const baseline = stmt ? validBaseline(stmt, a) : null;
+  const current = stmt ? currentScore(stmt, a) : null;
+  const rescoreStatus = stmt ? statementDates(state, stmt).rescoreStatus : "Check ID";
+  const asAt = state.profile.asAtDate;
+  let daysOverdue = "";
+  if (act.action && act.due && act.status !== "Complete" && asAt) daysOverdue = Math.max(0, diffDays(asAt, act.due));
+  let rag = "";
+  if (act.action) {
+    if (act.status === "Complete") rag = (act.evidenceVerified === "Yes" && (act.rescoreRequired === "No" || rescoreStatus.indexOf("Completed") === 0)) ? "Green" : "Amber";
+    else rag = (daysOverdue === "" || daysOverdue === 0) ? "Amber" : "Red";
+  }
+  /* Gap closes only at 4, or 3 with no immediate-risk flag (v3 fix B3b;
+     blank workbook row EX-1 formula; sample rows A-01..A-13). */
+  let gap = "";
+  if (act.action) {
+    if (act.status !== "Complete") gap = "Action open - gap not closed";
+    else if (act.evidenceVerified !== "Yes") gap = "Action complete - evidence not yet verified - gap not closed";
+    else if (act.rescoreRequired === "No") gap = "Action complete and verified (no re-score needed)";
+    else if (rescoreStatus.indexOf("Completed") === 0) {
+      const closed = current !== null && (current >= 4 || (current >= 3 && !isImmediate(a)));
+      gap = "Re-scored " + current + " (baseline " + baseline + ")" + (closed ? " - gap closed" : " - gap reduced, not closed");
+    } else gap = "Action complete - awaiting re-score - gap not closed";
+  }
+  return { daysOverdue, rag, gap, baseline, current, rescoreStatus: stmt ? rescoreStatus : "Check ID" };
+}
+/* PIR Draft */
+function wordCount(text) {
+  const t = String(text || "").trim().replace(/\s+/g, " ");
+  return t === "" ? 0 : t.split(" ").length;
+}
+function pirCalc(question, entry) {
+  const words = wordCount(entry ? entry.answer : "");
+  const limit = parseInt(question.wordLimit, 10);
+  const check = isNaN(limit) ? "-" : (words > limit ? "OVER LIMIT" : "OK");
+  return { words, check };
+}
+function pirProgress(state) {
+  const cqc = DATA.pir.filter(q => q.ref.indexOf("N-") !== 0);
+  let checked = 0, drafted = 0, over = 0;
+  cqc.forEach(q => {
+    const e = state.pir[q.ref] || {};
+    if (e.status === "Checked") checked++;
+    if (e.status === "Drafted") drafted++;
+    if (pirCalc(q, e).check === "OVER LIMIT") over++;
+  });
+  return { checked, drafted, over, total: cqc.length,
+           text: checked + " checked, " + drafted + " drafted of " + cqc.length + " CQC questions; " + over + " over word limit" };
+}
+/* --- state construction --- */
+function defaultAssess(stmt) {
+  return { baseline: null, evidenceNotes: "", owner: stmt.owner, action: stmt.action,
+           evidenceCheck: stmt.evidenceCheck, flag: "No", rescore: null, rescoreDate: "",
+           evidenceVerified: "Not yet", evidenceReviewDate: "" };
+}
+function blankState() {
+  const assess = {}; STATEMENTS.forEach(s => { assess[s.id] = defaultAssess(s); });
+  const pir = {}; DATA.pir.forEach(q => { pir[q.ref] = { answer: "", status: "Not started", evidenceSource: q.evidenceSource }; });
+  return { version: 1, sample: false, nextUid: 100,
+    profile: { name: "", assessmentDate: "", asAtDate: "" },
+    assess,
+    evidence: STATEMENTS.map(s => ({ uid: "ev-" + s.id, statementId: s.id, title: s.evidencePrompt, where: "", owner: "", lastReviewed: "" })),
+    actions: DATA.blankActions.map((a, i) => Object.assign({ uid: "act-" + (i + 1) }, a)),
+    audits: DATA.audits.map(() => ({ date: "", auditor: "", checks: Array.from({ length: 8 }, () => ({ result: "", notes: "", actionId: "" })) })),
+    pir };
+}
+function sampleState() {
+  const st = blankState(); const S = DATA.sample;
+  st.sample = true;
+  st.profile = { name: S.profile.name, assessmentDate: S.profile.assessmentDate || "", asAtDate: S.profile.asAtDate || "" };
+  STATEMENTS.forEach(s => {
+    const sa = S.assess[s.id] || {};
+    st.assess[s.id] = { baseline: (sa.baseline === undefined ? null : sa.baseline),
+      evidenceNotes: sa.evidenceNotes || "", owner: sa.owner || s.owner, action: sa.action || s.action,
+      evidenceCheck: sa.evidenceCheck || s.evidenceCheck, flag: sa.flag || "No",
+      rescore: (sa.rescore === undefined ? null : sa.rescore), rescoreDate: sa.rescoreDate || "",
+      evidenceVerified: sa.evidenceVerified || "Not yet", evidenceReviewDate: sa.evidenceReviewDate || "" };
+  });
+  st.evidence = S.evidence.map(e => ({ uid: "ev-" + e.statementId, statementId: e.statementId,
+    title: STMT[e.statementId].evidencePrompt, where: e.where || "", owner: e.owner || "", lastReviewed: e.lastReviewed || "" }));
+  st.actions = S.actions.map((a, i) => Object.assign({ uid: "act-" + (i + 1) }, a, { due: a.due || "" }));
+  st.audits = S.audits.map(a => ({ date: a.date || "", auditor: a.auditor || "",
+    checks: a.checks.map(c => ({ result: c.result || "", notes: c.notes || "", actionId: c.actionId || "" })) }));
+  DATA.pir.forEach(q => {
+    const sp = S.pir[q.ref];
+    if (sp) st.pir[q.ref] = { answer: sp.answer || "", status: sp.status || "Not started", evidenceSource: sp.evidenceSource || q.evidenceSource };
+  });
+  return st;
+}
+/* --- import validation: returns {ok, errors, state} ; never mutates input --- */
+function validateState(input) {
+  const errors = [];
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  const str = (v, max) => typeof v === "string" && v.length <= (max || 20000);
+  const dateOk = v => v === "" || v === null || v === undefined || parseDate(v) !== null;
+  if (!isObj(input)) return { ok: false, errors: ["Backup is not a JSON object."], state: null };
+  const src = isObj(input.state) ? input.state : input;
+  if (src.version !== undefined && src.version !== 1) errors.push("Unsupported backup version: " + src.version);
+  if (!isObj(src.profile) || !isObj(src.assess)) errors.push("Backup is missing profile or assessment data.");
+  if (errors.length) return { ok: false, errors, state: null };
+  const st = blankState();
+  st.sample = src.sample === true;
+  if (str(src.profile.name, 300)) st.profile.name = src.profile.name; else errors.push("Home name is not valid text.");
+  ["assessmentDate", "asAtDate"].forEach(k => {
+    if (dateOk(src.profile[k])) st.profile[k] = src.profile[k] || ""; else errors.push("Profile date " + k + " is not a valid date.");
+  });
+  STATEMENTS.forEach(s => {
+    const a = src.assess[s.id];
+    if (a === undefined) return;
+    if (!isObj(a)) { errors.push("Assessment " + s.id + " is not an object."); return; }
+    const t = st.assess[s.id];
+    ["baseline", "rescore"].forEach(k => {
+      if (a[k] === null || a[k] === undefined || a[k] === "") t[k] = null;
+      else if (isValidScore(a[k])) t[k] = a[k];
+      else errors.push("Score " + s.id + "." + k + " must be a whole number 0-4 or blank.");
+    });
+    ["evidenceNotes", "owner", "action", "evidenceCheck"].forEach(k => {
+      if (a[k] === undefined) return;
+      if (str(a[k])) t[k] = a[k]; else errors.push("Text " + s.id + "." + k + " is not valid.");
+    });
+    if (a.flag !== undefined) { if (FLAGS.indexOf(a.flag) >= 0) t.flag = a.flag; else errors.push("Flag " + s.id + " is not a recognised option."); }
+    if (a.evidenceVerified !== undefined) { if (VERIFIED.indexOf(a.evidenceVerified) >= 0) t.evidenceVerified = a.evidenceVerified; else errors.push("Evidence-verified " + s.id + " is not a recognised option."); }
+    ["rescoreDate", "evidenceReviewDate"].forEach(k => {
+      if (dateOk(a[k])) t[k] = a[k] || ""; else errors.push("Date " + s.id + "." + k + " is not valid.");
+    });
+  });
+  if (src.evidence !== undefined) {
+    if (!Array.isArray(src.evidence) || src.evidence.length > 500) errors.push("Evidence register is not a valid list.");
+    else {
+      st.evidence = [];
+      src.evidence.forEach((e, i) => {
+        if (!isObj(e) || !STMT[e.statementId] || !str(e.title || "") || !str(e.where || "", 2000) || !str(e.owner || "", 500) || !dateOk(e.lastReviewed)) {
+          errors.push("Evidence item " + (i + 1) + " is not valid."); return;
+        }
+        st.evidence.push({ uid: str(e.uid, 100) && e.uid ? e.uid : "ev-imp-" + i, statementId: e.statementId,
+          title: e.title || "", where: e.where || "", owner: e.owner || "", lastReviewed: e.lastReviewed || "" });
+      });
+    }
+  }
+  if (src.actions !== undefined) {
+    if (!Array.isArray(src.actions) || src.actions.length > 500) errors.push("Action log is not a valid list.");
+    else {
+      st.actions = [];
+      src.actions.forEach((a, i) => {
+        if (!isObj(a) || !str(a.action || "") || !str(a.actionId || "", 100) || !str(a.owner || "", 500) ||
+            !str(a.evidence || "") || !dateOk(a.due) ||
+            (a.statementId && !STMT[a.statementId]) ||
+            ACTION_STATUSES.indexOf(a.status || "Not started") < 0 ||
+            VERIFIED.indexOf(a.evidenceVerified || "Not yet") < 0 ||
+            ["Yes", "No"].indexOf(a.rescoreRequired || "Yes") < 0) {
+          errors.push("Action " + (i + 1) + " is not valid."); return;
+        }
+        st.actions.push({ uid: str(a.uid, 100) && a.uid ? a.uid : "act-imp-" + i, actionId: a.actionId || "",
+          statementId: a.statementId || "", action: a.action || "", owner: a.owner || "", due: a.due || "",
+          status: a.status || "Not started", evidence: a.evidence || "",
+          evidenceVerified: a.evidenceVerified || "Not yet", rescoreRequired: a.rescoreRequired || "Yes" });
+      });
+    }
+  }
+  if (src.audits !== undefined) {
+    if (!Array.isArray(src.audits) || src.audits.length !== 12) errors.push("Audits must contain exactly 12 audits.");
+    else src.audits.forEach((au, i) => {
+      if (!isObj(au) || !Array.isArray(au.checks) || au.checks.length !== 8 || !dateOk(au.date) || !str(au.auditor || "", 500)) {
+        errors.push("Audit " + (i + 1) + " is not valid."); return;
+      }
+      const checks = [];
+      au.checks.forEach((c, j) => {
+        if (!isObj(c) || AUDIT_RESULTS.indexOf(c.result || "") < 0 || !str(c.notes || "", 5000) || !str(c.actionId || "", 100)) {
+          errors.push("Audit " + (i + 1) + " check " + (j + 1) + " is not valid."); return;
+        }
+        checks.push({ result: c.result || "", notes: c.notes || "", actionId: c.actionId || "" });
+      });
+      if (checks.length === 8) st.audits[i] = { date: au.date || "", auditor: au.auditor || "", checks };
+    });
+  }
+  if (src.pir !== undefined) {
+    if (!isObj(src.pir)) errors.push("PIR data is not valid.");
+    else DATA.pir.forEach(q => {
+      const e = src.pir[q.ref]; if (e === undefined) return;
+      if (!isObj(e) || !str(e.answer || "", 50000) || !str(e.evidenceSource || "", 2000) ||
+          PIR_STATUSES.indexOf(e.status || "Not started") < 0) { errors.push("PIR " + q.ref + " is not valid."); return; }
+      st.pir[q.ref] = { answer: e.answer || "", status: e.status || "Not started", evidenceSource: e.evidenceSource || "" };
+    });
+  }
+  if (typeof src.nextUid === "number" && src.nextUid > 0 && src.nextUid < 1000000) st.nextUid = Math.floor(src.nextUid);
+  if (errors.length) return { ok: false, errors, state: null };
+  return { ok: true, errors: [], state: st };
+}
+const CQC_LOGIC = { DATA, STATEMENTS, STMT, KEY_QUESTIONS, SCORE_LABELS, PHASES, BANDS, FLAGS, VERIFIED,
+  ACTION_STATUSES, PIR_STATUSES, isValidScore, round1, isImmediate, validBaseline, currentScore, scoreLabel,
+  scoreRag, inputCheck, sortKey, phaseRow, parseDate, addDays, addMonths, diffDays, fmtDate, statementDates,
+  bandFor, ragFor, dashboard, planRows, phaseSummary, evidenceCalc, auditCalc, actionCalc, wordCount,
+  pirCalc, pirProgress, blankState, sampleState, validateState };
+if (typeof module !== "undefined" && module.exports) module.exports = CQC_LOGIC;
+/*LOGIC-END*/
+
+</script>
+<script>
+(function () {
+"use strict";
+var L = CQC_LOGIC, DATA = L.DATA;
+var KEY = "nexora-cqc-v1";
+var VIEWS = [
+  ["dashboard", "Home & Dashboard"], ["assessment", "Self-Assessment"], ["plan", "90-Day Plan"],
+  ["evidence", "Evidence Register"], ["audits", "12 Audits"], ["actions", "Action Log"],
+  ["pir", "PIR Draft"], ["kloe", "KLOE Reference"], ["help", "Help & Honest Limits"]
+];
+var state = null, view = "dashboard", assessFilter = "All", planFilter = "All";
+
+function esc(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function $(sel) { return document.querySelector(sel); }
+function toast(msg) {
+  var t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 3400);
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast("Sorry — this browser could not save. Please export a backup now."); }
+}
+function load() {
+  var existing = null;
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var v = L.validateState(JSON.parse(raw));
+      if (v.ok) existing = v.state;
+    }
+  } catch (e) { /* treat as no saved data */ }
+  if (location.hash === "#load-sample") {
+    /* demo link: never overwrite a real (non-sample) assessment */
+    var meaningful = existing && !existing.sample &&
+      (existing.profile.name || L.STATEMENTS.some(function (s) { return existing.assess[s.id].baseline !== null; }));
+    if (!meaningful) { state = L.sampleState(); save(); return; }
+  }
+  state = existing || L.blankState();
+}
+function pill(text) {
+  var cls = "grey";
+  if (/^Green/.test(text) || text === "In date" || text === "OK" || /gap closed/.test(text)) cls = "green";
+  else if (/^Amber/.test(text) || text === "Incomplete" || text === "Incomplete audit" || /not closed/.test(text) || text === "Partly") cls = "amber";
+  else if (/^Red/.test(text) || text === "Overdue" || text === "OVER LIMIT" || /CRITICAL|IMMEDIATE/.test(text)) cls = "red";
+  else if (text === "Yes" || text === "Complete" || text === "Checked") cls = "green";
+  else if (text === "No") cls = "red";
+  return '<span class="pill ' + cls + '">' + esc(text) + "</span>";
+}
+function pct(v) { return typeof v === "number" ? v.toFixed(1) + "%" : esc(v || "—"); }
+function idx(v) { return typeof v === "number" ? v.toFixed(1) : esc(v || "—"); }
+function opts(list, val) {
+  return list.map(function (o) {
+    return '<option value="' + esc(o) + '"' + (o === val ? " selected" : "") + ">" + esc(o === "" ? "— choose —" : o) + "</option>";
+  }).join("");
+}
+function scoreOpts(val) {
+  var h = '<option value=""' + (val === null ? " selected" : "") + ">— not scored —</option>";
+  for (var i = 0; i <= 4; i++) h += '<option value="' + i + '"' + (val === i ? " selected" : "") + ">" + i + " · " + esc(L.SCORE_LABELS[i]) + "</option>";
+  return h;
+}
+
+/* ---------------- Dashboard ---------------- */
+function renderDashboard() {
+  var d = L.dashboard(state), p = state.profile;
+  var scored = d.baseline.scored, total = d.baseline.applicable;
+  var cheer = scored === 0 ? "Welcome. Start with one statement at a time — there is no rush, and honest scores help you most."
+    : scored < total ? "Good progress — " + scored + " of " + total + " statements scored. Keep going at your own pace."
+    : "All " + total + " statements scored. Well done — your 90-day plan is ready to work through.";
+  var kqRows = d.kq.map(function (r) {
+    var w = typeof r.baselinePct === "number" ? r.baselinePct : 0;
+    var cls = w >= 75 ? "" : (w >= 50 ? "mid" : "low");
+    return "<tr><td><strong>" + esc(r.kq) + "</strong></td><td>" + r.applicable + "</td><td>" + r.scored + "</td>" +
+      "<td>" + r.points + " / " + r.maxPoints + "</td><td>" + pct(r.baselinePct) + "</td><td>" + pill(r.baselineRag || "—") + "</td>" +
+      '<td><div class="bar" aria-hidden="true"><div class="' + cls + '" style="width:' + w + '%"></div></div></td>' +
+      "<td>" + pct(r.currentPct) + "</td><td>" + pill(r.currentRag || "—") + "</td></tr>";
+  }).join("");
+  var distRows = L.SCORE_LABELS.map(function (label, i) {
+    return "<tr><td><strong>" + i + "</strong></td><td>" + esc(label) + "</td><td>" + d.baseline.dist[i] + "</td><td>" + d.current.dist[i] + "</td></tr>";
+  }).join("") +
+    "<tr><td>Not scored</td><td>Applicable, blank or invalid</td><td>" + d.baseline.outstanding + "</td><td>" + d.current.outstanding + "</td></tr>" +
+    "<tr><td>Not applicable</td><td>Excluded (W8)</td><td>" + d.notApplicable + "</td><td>" + d.notApplicable + "</td></tr>";
+  var phaseRows = L.phaseSummary(state).map(function (r) {
+    return "<tr><td>" + esc(r.phase) + "</td><td>" + r.actions + "</td><td>" + esc(L.fmtDate(r.from)) + "</td><td>" + esc(L.fmtDate(r.to)) + "</td></tr>";
+  }).join("");
+  $("#view-dashboard").innerHTML =
+    "<h1>Your readiness dashboard</h1><p>" + esc(cheer) + "</p>" +
+    '<div class="card warm"><h2 style="margin-top:0">About your home</h2><div class="grid c3">' +
+      '<div><label for="p-name">Care home name</label><input id="p-name" type="text" data-bind="profile" data-field="name" value="' + esc(p.name) + '" placeholder="e.g. Meadow View Care Home"></div>' +
+      '<div><label for="p-assess">Assessment date (plan start, day 0)</label><input id="p-assess" type="date" data-bind="profile" data-field="assessmentDate" value="' + esc(p.assessmentDate) + '"></div>' +
+      '<div><label for="p-asat">Status as-at date (for logs and re-scores)</label><input id="p-asat" type="date" data-bind="profile" data-field="asAtDate" value="' + esc(p.asAtDate) + '"></div>' +
+    "</div><p><small>Everything you type is saved automatically on this device only. Nothing is sent anywhere.</small></p></div>" +
+    '<div class="danger"><strong>Please do not wait on immediate risks.</strong> Do not defer action on immediate safety, ' +
+    "safeguarding, medication, staffing or legal-compliance risks. Flag them in Self-Assessment: flagged statements are " +
+    "scheduled in Weeks 1–2 whatever their score. That window is for recording and completing corrective processes, " +
+    "not permission to wait. Safeguarding and immediate safety risks must be acted on immediately. " +
+    "First action / referral due on day 1.</div>" +
+    (d.banner ? '<div class="warn" role="status">' + esc(d.banner) + "</div>" : "") +
+    '<div class="grid c2">' +
+      '<div class="card"><h3 style="margin-top:0">Baseline readiness index</h3>' +
+        '<div class="big-index clay">' + idx(d.baseline.index) + "</div>" +
+        "<p><small>Nexora internal readiness index — not a CQC rating (0–100). " +
+        d.baseline.points + " of " + d.baseline.maxPoints + " points.</small></p>" +
+        "<p><strong>Displayed status:</strong> " + esc(d.baseline.status) + "</p>" +
+        "<p><strong>Band from index alone:</strong> " + esc(d.baseline.band) + " &nbsp; " + pill(d.baseline.rag) + "</p></div>" +
+      '<div class="card"><h3 style="margin-top:0">Current index (latest re-scores)</h3>' +
+        '<div class="big-index">' + idx(d.current.index) + "</div>" +
+        "<p><small>" + d.current.points + " of " + d.current.maxPoints + " points after re-scores. Baseline is never overwritten.</small></p>" +
+        "<p><strong>Displayed status:</strong> " + esc(d.current.status) + "</p>" +
+        "<p><strong>Band from index alone:</strong> " + esc(d.current.band) + " &nbsp; " + pill(d.current.rag) + "</p></div>" +
+    "</div>" +
+    '<div class="card"><h2 style="margin-top:0">At a glance</h2><div class="kv">' +
+      kv("Applicable statements (W8 excluded)", d.baseline.applicable) +
+      kv("Statements scored (valid 0–4)", d.baseline.scored + " baseline · " + d.current.scored + " current") +
+      kv("Outstanding — not yet scored", d.baseline.outstanding) +
+      kv("Not applicable / excluded", d.notApplicable) +
+      kv("Critical gaps (scored 0)", d.baseline.critical + " baseline · " + d.current.critical + " current") +
+      kv("Immediate-risk flags", d.immediate) +
+      kv("Invalid score entries", d.invalid) +
+      kv("Overall RAG (baseline / current)", d.baseline.rag + " / " + d.current.rag) +
+    "</div></div>" +
+    '<div class="card"><h2 style="margin-top:0">Re-score diary</h2><div class="kv">' +
+      kv("Re-scores completed", d.lifecycle.completed) +
+      kv("Re-scores overdue", d.lifecycle.overdue) +
+      kv("Re-scores upcoming", d.lifecycle.upcoming) +
+      kv("Next upcoming re-score", fmtMaybe(d.lifecycle.nextUpcoming)) +
+      kv("Earliest overdue re-score", fmtMaybe(d.lifecycle.earliestOverdue)) +
+    "</div><p><small>As at " + esc(L.fmtDate(p.asAtDate)) + ". A completed action alone does not close a gap — evidence must be verified and the statement re-scored.</small></p></div>" +
+    '<div class="card"><h2 style="margin-top:0">The five key questions</h2><div class="table-scroll"><table>' +
+      "<tr><th>Key question</th><th>Applicable</th><th>Scored</th><th>Points (baseline)</th><th>Baseline %</th><th>Baseline RAG</th><th></th><th>Current %</th><th>Current RAG</th></tr>" +
+      kqRows +
+      "<tr><td><strong>Total — index RAG (before overrides)</strong></td><td>" + d.baseline.applicable + "</td><td>" + d.baseline.scored + "</td><td>" +
+        d.baseline.points + " / " + d.baseline.maxPoints + "</td><td>" + pct(d.totalPct) + "</td><td>" + pill(d.totalRag || "—") + "</td><td></td><td>" +
+        pct(d.totalCurrentPct) + "</td><td>" + pill(d.totalCurrentRag || "—") + "</td></tr></table></div>" +
+      "<p><small>Key-question RAG uses the thresholds only (Green ≥ 75%, Amber ≥ 50%, below = Red). The overall status above also applies the critical-gap and incomplete-assessment overrides.</small></p></div>" +
+    '<div class="grid c2"><div class="card"><h2 style="margin-top:0">Score spread</h2><div class="table-scroll"><table>' +
+      "<tr><th>Score</th><th>Label</th><th>Baseline</th><th>Current</th></tr>" + distRows + "</table></div></div>" +
+    '<div class="card"><h2 style="margin-top:0">Your 90 days, phase by phase</h2><div class="table-scroll"><table>' +
+      "<tr><th>Phase</th><th>Actions</th><th>From</th><th>To</th></tr>" + phaseRows + "</table></div>" +
+      '<button class="btn" data-act="goto" data-view="plan">Open my 90-day plan</button></div></div>' +
+    '<div class="card teal no-print"><h2 style="margin-top:0">Keep your work safe</h2>' +
+      "<p>Your entries live only in this browser on this device. Please export a backup file regularly and keep it somewhere safe.</p>" +
+      '<button class="btn" data-act="export">Export backup (JSON)</button>' +
+      '<button class="btn ghost" data-act="import">Import backup</button>' +
+      '<button class="btn ghost" data-act="print" data-view="dashboard">Print dashboard</button></div>' +
+    '<div class="card no-print"><h2 style="margin-top:0">Start again, or look at the example</h2>' +
+      "<p>The worked example is a fictional home (Meadow View) so you can see a finished assessment. " +
+      "Starting blank clears everything currently saved here — export a backup first if you need it.</p>" +
+      '<button class="btn clay" data-act="load-sample">Load SAMPLE worked example</button>' +
+      '<button class="btn danger-btn" data-act="start-blank">Start blank</button></div>';
+  function kv(k, v) { return "<div><b>" + esc(k) + "</b>" + esc(v) + "</div>"; }
+  function fmtMaybe(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) ? L.fmtDate(v) : v; }
+}
+
+/* ---------------- Self-Assessment ---------------- */
+function renderAssessment() {
+  var chips = ["All"].concat(L.KEY_QUESTIONS).map(function (q) {
+    return '<button class="chip' + (assessFilter === q ? " active" : "") + '" data-act="assess-filter" data-q="' + esc(q) + '">' + esc(q) + "</button>";
+  }).join("");
+  var cards = L.STATEMENTS.map(function (s) {
+    var a = state.assess[s.id], d = L.statementDates(state, s);
+    var search = (s.id + " " + s.title + " " + s.kq).toLowerCase();
+    var head = '<div class="stmt-head"><span class="stmt-id">' + esc(s.id) + "</span><h3 style=\"margin:0\">" + esc(s.title) + "</h3>" +
+      pill(s.kq) + (s.applicable ? pill(L.scoreRag(s, a)) : pill("Not assessed (excluded)")) +
+      (L.isImmediate(a) && s.applicable ? pill("IMMEDIATE RISK") : "") + "</div>" +
+      "<p>" + esc(s.prompt) + "</p>" +
+      "<p><small><strong>Evidence to look for:</strong> " + esc(s.evidencePrompt) + "</small></p>";
+    if (!s.applicable) {
+      return '<div class="card" data-kq="' + esc(s.kq) + '" data-search="' + esc(search) + '">' + head +
+        '<div class="notice">W8 is not currently assessed by CQC for care homes, so it is excluded from scoring and from the 90-day plan. No action needed here.</div></div>';
+    }
+    var scoreBtns = L.SCORE_LABELS.map(function (label, i) {
+      var sel = a.baseline === i;
+      return '<button class="score-btn' + (sel ? " sel" + (i === 0 ? " zero" : "") : "") + '" data-act="score" data-id="' + s.id +
+        '" data-score="' + i + '" aria-pressed="' + sel + '"><b>' + i + "</b><span>" + esc(label) + "</span></button>";
+    }).join("");
+    var cur = L.currentScore(s, a);
+    var change = (a.baseline !== null && a.rescore !== null && cur !== null) ? (cur - a.baseline) : null;
+    return '<div class="card" data-kq="' + esc(s.kq) + '" data-search="' + esc(search) + '">' + head +
+      "<label>Baseline score — how is this today, honestly, from evidence?</label>" +
+      '<div class="score-row">' + scoreBtns + "</div>" +
+      (a.baseline !== null ? '<button class="btn small ghost" data-act="score" data-id="' + s.id + '" data-score="">Clear score</button>' : "") +
+      "<p><small>Score label: <strong>" + esc(L.scoreLabel(s, a)) + "</strong> · Input check: <strong>" + esc(L.inputCheck(s, a)) + "</strong>" +
+      (state.profile.assessmentDate && a.baseline !== null ? " · Baseline date: " + esc(L.fmtDate(state.profile.assessmentDate)) : "") + "</small></p>" +
+      '<div class="grid c2"><div><label>Immediate risk (manager-assigned)</label>' +
+        '<select data-bind="assess" data-id="' + s.id + '" data-field="flag">' + opts(L.FLAGS, a.flag) + "</select>" +
+        "<small>Flagging schedules this in Weeks 1–2 whatever the score. Act immediately — never wait for the plan.</small></div>" +
+      '<div><label>Owner role</label><input type="text" data-bind="assess" data-id="' + s.id + '" data-field="owner" value="' + esc(a.owner) + '"></div></div>' +
+      "<label>Your evidence notes <small>(no resident or staff names, dates of birth or room numbers — reference the secure location instead)</small></label>" +
+      '<textarea data-bind="assess" data-id="' + s.id + '" data-field="evidenceNotes" placeholder="What did you actually see? Where is it filed?">' + esc(a.evidenceNotes) + "</textarea>" +
+      '<div class="print-only">' + esc(a.evidenceNotes) + "</div>" +
+      "<details><summary>Recovery action &amp; evidence check (you can edit these)</summary>" +
+        "<label>Recovery action</label>" + '<textarea data-bind="assess" data-id="' + s.id + '" data-field="action">' + esc(a.action) + "</textarea>" +
+        '<div class="print-only">' + esc(a.action) + "</div>" +
+        "<label>Evidence check — what would prove this is fixed?</label>" +
+        '<textarea data-bind="assess" data-id="' + s.id + '" data-field="evidenceCheck">' + esc(a.evidenceCheck) + "</textarea>" +
+        '<div class="print-only">' + esc(a.evidenceCheck) + "</div></details>" +
+      "<h3>Re-score later (baseline stays untouched)</h3>" +
+      '<div class="grid c3"><div><label>Latest re-score 0–4</label><select data-bind="assess" data-id="' + s.id + '" data-field="rescore">' + scoreOpts(a.rescore) + "</select></div>" +
+      '<div><label>Last re-score date</label><input type="date" data-bind="assess" data-id="' + s.id + '" data-field="rescoreDate" value="' + esc(a.rescoreDate) + '"></div>' +
+      '<div><label>Evidence verified?</label><select data-bind="assess" data-id="' + s.id + '" data-field="evidenceVerified">' + opts(L.VERIFIED, a.evidenceVerified) + "</select></div></div>" +
+      '<div class="grid c2"><div><label>Evidence-review date (individual, optional)</label>' +
+        '<input type="date" data-bind="assess" data-id="' + s.id + '" data-field="evidenceReviewDate" value="' + esc(a.evidenceReviewDate) + '">' +
+        "<small>Leave blank to use the plan's default re-score date.</small></div>" +
+      '<div><label>Where this stands</label><p><small>Current score: <strong>' + (cur === null ? "—" : cur) + "</strong>" +
+        (change !== null ? " · Change since baseline: <strong>" + (change > 0 ? "+" : "") + change + "</strong>" : "") +
+        "<br>Corrective process due: <strong>" + esc(L.fmtDate(d.correctiveDue)) + "</strong>" +
+        "<br>Re-score due: <strong>" + esc(L.fmtDate(d.rescoreDue)) + "</strong>" + (d.basis ? " (" + esc(d.basis.toLowerCase()) + ")" : "") +
+        "<br>Re-score status: " + pill(d.rescoreStatus) + "</small></p></div></div></div>";
+  }).join("");
+  $("#view-assessment").innerHTML =
+    "<h1>Self-assessment</h1>" +
+    "<p>Thirty-three quality statements apply to care homes (W8 is excluded). Score each one 0–4 from evidence, not intention. " +
+    "Enter the <strong>baseline</strong> once and never overwrite it — record later progress as re-scores so improvement stays visible. " +
+    "Statement titles are CQC's; the prompts are Nexora plain-English paraphrases.</p>" +
+    '<div class="warn"><strong>Confidential data:</strong> do not enter residents\' or staff names, dates of birth, room numbers or other ' +
+    "identifiable details anywhere in this tool. Reference the secure location instead (e.g. “Care plan audit Dec 2026 — care planning system”).</div>" +
+    '<div class="no-print"><div class="chips">' + chips + "</div>" +
+    '<label for="assess-search">Search statements</label><input id="assess-search" type="search" placeholder="Try “medicines”, “S8”, “governance”…" style="max-width:480px"></div>' +
+    '<div id="assess-cards">' + cards + "</div>" +
+    '<button class="btn ghost no-print" data-act="print" data-view="assessment">Print self-assessment</button>';
+  applyAssessFilter();
+  var search = $("#assess-search");
+  if (search) search.addEventListener("input", applyAssessFilter);
+}
+function applyAssessFilter() {
+  var q = ($("#assess-search") ? $("#assess-search").value : "").toLowerCase().trim();
+  document.querySelectorAll("#assess-cards .card").forEach(function (card) {
+    var show = (assessFilter === "All" || card.getAttribute("data-kq") === assessFilter) &&
+               (!q || card.getAttribute("data-search").indexOf(q) >= 0);
+    card.style.display = show ? "" : "none";
+  });
+}
+
+/* ---------------- 90-Day Plan ---------------- */
+function renderPlan() {
+  var rows = L.planRows(state);
+  var phases = ["All"].concat(L.PHASES.map(function (p) { return p.phase; })).concat(["Score first", "Excluded"]);
+  var chips = phases.map(function (ph) {
+    return '<button class="chip' + (planFilter === ph ? " active" : "") + '" data-act="plan-filter" data-q="' + esc(ph) + '">' + esc(ph) + "</button>";
+  }).join("");
+  var summary = L.phaseSummary(state).map(function (r) {
+    return "<tr><td>" + esc(r.phase) + "</td><td>" + r.actions + "</td><td>" + esc(L.fmtDate(r.from)) + "</td><td>" + esc(L.fmtDate(r.to)) + "</td></tr>";
+  }).join("");
+  var body = rows.filter(function (r) { return planFilter === "All" || r.phase === planFilter; }).map(function (r) {
+    return "<tr><td><strong>" + r.priority + "</strong></td>" +
+      "<td><strong>" + esc(r.id) + "</strong><br>" + esc(r.title) + "<br><small>" + esc(r.kq) + "</small></td>" +
+      "<td>" + (r.baseline === null ? "—" : r.baseline) + "<br>" + pill(r.flag) + "</td>" +
+      "<td>" + esc(r.phase) + "<br><small>Start " + esc(L.fmtDate(r.start)) + "</small></td>" +
+      "<td>" + (r.firstActionDue ? "<strong>First action / referral due " + esc(L.fmtDate(r.firstActionDue)) + " (day 1).</strong><br>" : "") +
+        esc(r.action) + "<br><small><strong>Evidence check:</strong> " + esc(r.evidenceCheck) + "</small></td>" +
+      "<td>" + esc(r.owner) + "</td>" +
+      "<td>Corrective process due<br><strong>" + esc(L.fmtDate(r.correctiveDue)) + "</strong><br>Re-score due<br><strong>" + esc(L.fmtDate(r.rescoreDue)) + "</strong>" +
+        (r.basis ? "<br><small>" + esc(r.basis) + "</small>" : "") + "</td>" +
+      "<td>Current: <strong>" + (r.current === null ? "—" : r.current) + "</strong><br>" + pill(r.rescoreStatus) +
+        (r.rescoreDate ? "<br><small>Re-scored " + esc(L.fmtDate(r.rescoreDate)) + "</small>" : "") +
+        (r.evidenceVerified ? "<br><small>Evidence verified: " + esc(r.evidenceVerified) + "</small>" : "") + "</td></tr>";
+  }).join("");
+  $("#view-plan").innerHTML =
+    "<h1>Your 90-day recovery plan</h1>" +
+    "<p>Nothing to type here — the plan rebuilds itself from your baseline scores. Order: manager-flagged immediate risks first, " +
+    "then lowest score; ties keep framework order (Safe first). W8 is excluded. Work it gently, one phase at a time, and re-score on each due date.</p>" +
+    (state.profile.assessmentDate ? "" : '<div class="warn">Please set your <strong>assessment date</strong> on the Dashboard so the plan can show real dates.</div>') +
+    '<div class="card"><h2 style="margin-top:0">Phase summary</h2><div class="table-scroll"><table>' +
+    "<tr><th>Phase</th><th>Actions</th><th>From</th><th>To</th></tr>" + summary + "</table></div>" +
+    "<p><small>Day offsets count from the assessment date (day 0). The score-0 phase (Weeks 1–2) is also used for manager-flagged immediate risks. " +
+    "First action / referral for an immediate-risk line is due on day 1, the day after the assessment date.</small></p></div>" +
+    '<div class="chips no-print">' + chips + "</div>" +
+    '<div class="card"><div class="table-scroll"><table><tr><th>#</th><th>Statement</th><th>Baseline</th><th>Phase</th><th>Action</th><th>Owner</th><th>Due dates</th><th>Progress</th></tr>' +
+    body + "</table></div></div>" +
+    '<button class="btn ghost no-print" data-act="print" data-view="plan">Print 90-day plan</button>';
+}
+
+/* ---------------- Evidence Register ---------------- */
+function renderEvidence() {
+  var stmtOpts = L.STATEMENTS.map(function (s) {
+    return '<option value="' + s.id + '">' + s.id + " · " + esc(s.title) + "</option>";
+  }).join("");
+  var rows = state.evidence.map(function (e) {
+    var c = L.evidenceCalc(state, e), s = L.STMT[e.statementId];
+    return "<tr><td><strong>" + esc(e.statementId) + "</strong><br><small>" + esc(s ? s.title : "") + "</small></td>" +
+      '<td><textarea data-bind="evidence" data-id="' + esc(e.uid) + '" data-field="title" aria-label="Evidence that supports the self-assessment">' + esc(e.title) + "</textarea>" +
+      '<div class="print-only">' + esc(e.title) + "</div></td>" +
+      '<td><input type="text" data-bind="evidence" data-id="' + esc(e.uid) + '" data-field="where" value="' + esc(e.where) + '" placeholder="Where it lives" aria-label="Where it lives">' +
+      '<input type="text" data-bind="evidence" data-id="' + esc(e.uid) + '" data-field="owner" value="' + esc(e.owner) + '" placeholder="Evidence owner" aria-label="Evidence owner" style="margin-top:.4rem"></td>' +
+      '<td><input type="date" data-bind="evidence" data-id="' + esc(e.uid) + '" data-field="lastReviewed" value="' + esc(e.lastReviewed) + '" aria-label="Last reviewed">' +
+      "<br><small>Review due " + esc(L.fmtDate(c.reviewDue)) + "</small><br>" + pill(c.status) + "</td>" +
+      "<td>" + (c.baseline === null ? "—" : c.baseline) + " → " + (c.current === null ? "—" : c.current) + "</td>" +
+      '<td class="no-print"><button class="btn small danger-btn" data-act="evidence-delete" data-id="' + esc(e.uid) + '">Delete</button></td></tr>';
+  }).join("");
+  $("#view-evidence").innerHTML =
+    "<h1>Evidence register</h1>" +
+    "<p>Record <strong>where</strong> evidence is held, not the evidence itself. Review due is last reviewed + 90 days. " +
+    "One row per statement is ready for you — add extra rows whenever you need them.</p>" +
+    '<div class="warn"><strong>Confidential data:</strong> no resident or staff names or identifiable details — reference the secure location instead.</div>' +
+    '<div class="card no-print"><h2 style="margin-top:0">Add an evidence item</h2><div class="grid c2">' +
+      '<div><label>Statement</label><select id="ev-new-stmt">' + stmtOpts + "</select></div>" +
+      '<div><label>Evidence that supports the self-assessment</label><input type="text" id="ev-new-title" placeholder="e.g. Monthly medicines audit"></div>' +
+      '<div><label>Where it lives</label><input type="text" id="ev-new-where" placeholder="e.g. Medication room file"></div>' +
+      '<div><label>Evidence owner</label><input type="text" id="ev-new-owner" placeholder="e.g. Medication Lead"></div>' +
+      '<div><label>Last reviewed</label><input type="date" id="ev-new-date"></div></div>' +
+      '<button class="btn" data-act="evidence-add">Add evidence item</button></div>' +
+    '<div class="card"><div class="table-scroll"><table><tr><th>Statement</th><th>Evidence</th><th>Where it lives / owner</th><th>Last reviewed</th><th>Score base → current</th><th class="no-print"></th></tr>' +
+    rows + "</table></div></div>" +
+    '<button class="btn ghost no-print" data-act="print" data-view="evidence">Print evidence register</button>';
+}
+
+/* ---------------- 12 Audits ---------------- */
+function renderAudits() {
+  var summary = DATA.audits.map(function (meta, i) {
+    var c = L.auditCalc(state, state.audits[i], i);
+    return "<tr><td>" + meta.n + "</td><td><strong>" + esc(meta.name) + "</strong></td><td>" + esc(meta.linked) + "</td>" +
+      "<td>" + esc(L.fmtDate(c.monthDue)) + "</td>" +
+      "<td>" + (typeof c.compliance === "number" ? Math.round(c.compliance * 100) + "%" : esc(c.compliance || "—")) + "</td>" +
+      "<td>" + pill(c.rag) + "</td><td>" + esc(L.fmtDate(state.audits[i].date)) + "</td>" +
+      "<td>" + c.answered + " of 8</td><td>" + Math.round(c.completion * 100) + "%</td>" +
+      "<td>" + (typeof c.raw === "number" ? Math.round(c.raw * 100) + "%" : "—") + "</td></tr>";
+  }).join("");
+  var blocks = DATA.audits.map(function (meta, i) {
+    var au = state.audits[i], c = L.auditCalc(state, au, i);
+    var checks = meta.checks.map(function (text, j) {
+      var chk = au.checks[j];
+      return "<tr><td>" + (j + 1) + "</td><td>" + esc(text) + "</td>" +
+        '<td><select data-bind="auditcheck" data-id="' + i + '" data-j="' + j + '" data-field="result" aria-label="Result">' +
+          opts(["", "Yes", "No", "N/A"], chk.result) + "</select></td>" +
+        '<td><input type="text" data-bind="auditcheck" data-id="' + i + '" data-j="' + j + '" data-field="notes" value="' + esc(chk.notes) + '" placeholder="Notes / evidence" aria-label="Notes">' +
+        '<input type="text" data-bind="auditcheck" data-id="' + i + '" data-j="' + j + '" data-field="actionId" value="' + esc(chk.actionId) + '" placeholder="Action raised (ID)" aria-label="Action raised" style="margin-top:.4rem"></td></tr>';
+    }).join("");
+    return '<details class="card"><summary>Audit ' + meta.n + ": " + esc(meta.name.replace(/ \(Month \d+\)/, "")) +
+      " — " + pill(c.rag) + " " + (typeof c.compliance === "number" ? Math.round(c.compliance * 100) + "% compliance" : esc(c.compliance || "not started")) + "</summary>" +
+      '<div class="grid c3"><div><label>Date</label><input type="date" data-bind="audit" data-id="' + i + '" data-field="date" value="' + esc(au.date) + '"></div>' +
+      '<div><label>Auditor</label><input type="text" data-bind="audit" data-id="' + i + '" data-field="auditor" value="' + esc(au.auditor) + '"></div>' +
+      "<div><label>Compliance</label><p><strong>" + (typeof c.compliance === "number" ? Math.round(c.compliance * 100) + "%" : esc(c.compliance || "—")) +
+      "</strong> " + pill(c.rag) + "<br><small>Answered " + c.answered + " of 8 · completion " + Math.round(c.completion * 100) + "%" +
+      (typeof c.raw === "number" ? " · raw compliance " + Math.round(c.raw * 100) + "%" : "") + "</small></p></div></div>" +
+      '<div class="table-scroll"><table><tr><th>#</th><th>Check</th><th>Result</th><th>Notes / evidence · action raised</th></tr>' + checks + "</table></div></details>";
+  }).join("");
+  $("#view-audits").innerHTML =
+    "<h1>12 monthly audit checklists</h1>" +
+    "<p>Mark every check Yes / No / N/A. Completion % = answered ÷ 8. Compliance % = Yes ÷ (Yes + No), shown only once all 8 checks are answered " +
+    "(“Incomplete audit” until then). An audit answered entirely N/A has no compliance score. Green ≥ 90%, Amber ≥ 75%, Red below.</p>" +
+    '<div class="card"><div class="table-scroll"><table><tr><th>#</th><th>Audit (scheduled month)</th><th>Linked statement</th><th>Month due</th><th>Compliance %</th><th>RAG</th><th>Audit date</th><th>Answered</th><th>Completion %</th><th>Raw compliance</th></tr>' +
+    summary + "</table></div><p><small>Monthly rotation: Audit n is due in Month n, counting from your assessment date. " +
+    "Repeat higher-risk audits (e.g. medication) monthly if you scored them low.</small></p></div>" +
+    blocks +
+    '<button class="btn ghost no-print" data-act="print" data-view="audits">Print audits</button>';
+}
+
+/* ---------------- Action Log ---------------- */
+function renderActions() {
+  var stmtOpts = '<option value="">— statement —</option>' + L.STATEMENTS.map(function (s) {
+    return '<option value="' + s.id + '">' + s.id + " · " + esc(s.title) + "</option>";
+  }).join("");
+  var rows = state.actions.map(function (a) {
+    var c = L.actionCalc(state, a);
+    var stmtSel = '<select data-bind="action" data-id="' + esc(a.uid) + '" data-field="statementId" aria-label="Statement">' +
+      '<option value="">—</option>' + L.STATEMENTS.map(function (s) {
+        return '<option value="' + s.id + '"' + (a.statementId === s.id ? " selected" : "") + ">" + s.id + "</option>";
+      }).join("") + "</select>";
+    return "<tr>" +
+      '<td><input type="text" data-bind="action" data-id="' + esc(a.uid) + '" data-field="actionId" value="' + esc(a.actionId) + '" aria-label="Action ID" style="min-width:80px">' + stmtSel + "</td>" +
+      '<td><textarea data-bind="action" data-id="' + esc(a.uid) + '" data-field="action" aria-label="Action">' + esc(a.action) + "</textarea>" +
+      '<div class="print-only">' + esc(a.action) + "</div>" +
+      '<input type="text" data-bind="action" data-id="' + esc(a.uid) + '" data-field="owner" value="' + esc(a.owner) + '" placeholder="Owner" aria-label="Owner"></td>' +
+      '<td><input type="date" data-bind="action" data-id="' + esc(a.uid) + '" data-field="due" value="' + esc(a.due) + '" aria-label="Due date">' +
+      "<br><small>" + (c.daysOverdue === "" ? "" : c.daysOverdue + " day(s) overdue") + "</small><br>" + (c.rag ? pill(c.rag) : "") + "</td>" +
+      '<td><select data-bind="action" data-id="' + esc(a.uid) + '" data-field="status" aria-label="Status">' + opts(L.ACTION_STATUSES, a.status) + "</select>" +
+      '<textarea data-bind="action" data-id="' + esc(a.uid) + '" data-field="evidence" placeholder="Evidence of completion" aria-label="Evidence of completion" style="margin-top:.4rem">' + esc(a.evidence) + "</textarea>" +
+      '<div class="print-only">' + esc(a.evidence) + "</div></td>" +
+      '<td><label style="margin-top:0">Evidence verified?</label><select data-bind="action" data-id="' + esc(a.uid) + '" data-field="evidenceVerified">' + opts(L.VERIFIED, a.evidenceVerified) + "</select>" +
+      '<label>Re-score required?</label><select data-bind="action" data-id="' + esc(a.uid) + '" data-field="rescoreRequired">' + opts(["Yes", "No"], a.rescoreRequired) + "</select></td>" +
+      "<td><small>Baseline " + (c.baseline === null ? "—" : c.baseline) + " · Current " + (c.current === null ? "—" : c.current) +
+      "<br>Re-score: " + esc(c.rescoreStatus) + "</small><br>" + pill(c.gap || "—") + "</td>" +
+      '<td class="no-print"><button class="btn small danger-btn" data-act="action-delete" data-id="' + esc(a.uid) + '">Delete</button></td></tr>';
+  }).join("");
+  $("#view-actions").innerHTML =
+    "<h1>Action log</h1>" +
+    "<p>A completed action does <strong>not</strong> close the gap: the gap is only reduced or closed when the evidence is verified and the statement " +
+    "is re-scored to the target score (4, or 3 where no immediate-risk flag applies). One small finished action at a time — you are building something real.</p>" +
+    '<div class="card no-print"><h2 style="margin-top:0">Add an action</h2><div class="grid c2">' +
+      '<div><label>Action ID</label><input type="text" id="act-new-id" placeholder="e.g. A-14"></div>' +
+      '<div><label>Statement</label><select id="act-new-stmt">' + stmtOpts + "</select></div>" +
+      '<div><label>Action</label><input type="text" id="act-new-action" placeholder="What needs doing?"></div>' +
+      '<div><label>Owner</label><input type="text" id="act-new-owner" placeholder="e.g. Registered Manager"></div>' +
+      '<div><label>Due date</label><input type="date" id="act-new-due"></div>' +
+      '<div><label>Status</label><select id="act-new-status">' + opts(L.ACTION_STATUSES, "Not started") + "</select></div></div>" +
+      '<button class="btn" data-act="action-add">Add action</button></div>' +
+    '<div class="card"><div class="table-scroll"><table><tr><th>ID / statement</th><th>Action / owner</th><th>Due</th><th>Status / evidence of completion</th><th>Verified / re-score</th><th>Gap status</th><th class="no-print"></th></tr>' +
+    (rows || '<tr><td colspan="7">No actions yet. Add your first one above.</td></tr>') + "</table></div></div>" +
+    '<button class="btn ghost no-print" data-act="print" data-view="actions">Print action log</button>';
+}
+
+/* ---------------- PIR Draft ---------------- */
+function renderPir() {
+  var prog = L.pirProgress(state);
+  var html = "<h1>Provider Information Return (PIR) — draft workspace</h1>" +
+    "<p>Prompts follow the identifiers, response types and word limits in CQC's “PIR question guidance: ASC residential” " +
+    "(checked 1 Dec 2026). Question wording is Nexora's short paraphrase — this is <strong>not</strong> a reproduction of CQC's form. " +
+    "Always answer on CQC's live form using its exact wording. * = Nexora's response-type marker — confirm the response type on the live form.</p>" +
+    '<div class="warn"><strong>Confidential data:</strong> do not include names, dates of birth, room numbers or any other identifiable details. ' +
+    "Refer to the secure location instead. Do not include personal details of residents or staff in any answer.</div>" +
+    '<div class="card teal"><strong>Progress:</strong> ' + esc(prog.text) + "</div>";
+  var lastSection = null, supplementaryStarted = false;
+  DATA.pir.forEach(function (q) {
+    var e = state.pir[q.ref], c = L.pirCalc(q, e);
+    if (q.ref.indexOf("N-") === 0 && !supplementaryStarted) {
+      supplementaryStarted = true;
+      html += "<h2>Supplementary prompts — authored by Nexora, NOT CQC questions</h2>" +
+        "<p>Use them to gather material for 1.1, 1.2 and 7.1.</p>";
+      lastSection = null;
+    }
+    if (q.section !== lastSection) { html += "<h2>" + esc(q.section) + "</h2>"; lastSection = q.section; }
+    html += '<div class="card"><div class="stmt-head"><span class="stmt-id">' + esc(q.ref) + "</span>" +
+      "<span>" + esc(q.question) + "</span></div>" +
+      "<p><small>Response type: " + esc(q.responseType) + " · Word limit: " + esc(q.wordLimit) + "</small></p>" +
+      '<label>Your draft answer</label><textarea data-bind="pir" data-id="' + esc(q.ref) + '" data-field="answer">' + esc(e.answer) + "</textarea>" +
+      '<div class="print-only">' + esc(e.answer) + "</div>" +
+      '<p><small>Words: <span data-words="' + esc(q.ref) + '">' + c.words + "</span> · " +
+      '<span data-limit="' + esc(q.ref) + '">' + pill(c.check) + "</span></small></p>" +
+      '<div class="grid c2"><div><label>Evidence source / statement IDs</label>' +
+      '<input type="text" data-bind="pir" data-id="' + esc(q.ref) + '" data-field="evidenceSource" value="' + esc(e.evidenceSource) + '"></div>' +
+      '<div><label>Status</label><select data-bind="pir" data-id="' + esc(q.ref) + '" data-field="status">' + opts(L.PIR_STATUSES, e.status) + "</select></div></div></div>";
+  });
+  html += '<button class="btn ghost no-print" data-act="print" data-view="pir">Print PIR draft</button>';
+  $("#view-pir").innerHTML = html;
+}
+
+/* ---------------- KLOE Reference ---------------- */
+function renderKloe() {
+  var rows = DATA.kloe.map(function (r) {
+    return "<tr><td>" + r.n + "</td><td>" + esc(r.kq) + "</td><td><strong>" + esc(r.title) + "</strong></td>" +
+      "<td>" + esc(r.ids) + "</td><td>" + esc(r.status) + "</td><td>" + esc(r.note) + "</td></tr>";
+  }).join("");
+  $("#view-kloe").innerHTML =
+    "<h1>KLOE reference — draft framework mapping</h1>" +
+    "<p><strong>Reference only.</strong> CQC draft adult social care framework (24 key lines of enquiry) mapped to the 33 applicable statements. " +
+    "This is <strong>not</strong> a second assessment and is <strong>not scored</strong>. The March 2026 draft is not the confirmed final framework. " +
+    "Mappings are Nexora's interpretations, not official CQC mappings. Check cqc.org.uk for the final framework.</p>" +
+    '<div class="card"><div class="table-scroll"><table><tr><th>#</th><th>Key question</th><th>Draft KLOE (short title)</th><th>Closest statement IDs (Nexora interpretation)</th><th>Mapping status</th><th>Note</th></tr>' +
+    rows + "</table></div><p><small>" + esc(DATA.kloeSource) + "</small></p></div>" +
+    '<button class="btn ghost no-print" data-act="print" data-view="kloe">Print KLOE reference</button>';
+}
+
+/* ---------------- Help & limits ---------------- */
+function renderHelp() {
+  var bandRows = L.BANDS.map(function (b, i) {
+    var to = i + 1 < L.BANDS.length ? (L.BANDS[i + 1].from - 0.1).toFixed(1) : "100";
+    return "<tr><td>" + b.from + " – " + to + "</td><td>" + esc(b.label) + "</td></tr>";
+  }).join("");
+  var scaleRows = L.SCORE_LABELS.map(function (label, i) {
+    return "<tr><td><strong>" + i + "</strong></td><td>" + esc(label) + "</td><td>" + pill(i >= 3 ? "Green" : i === 2 ? "Amber" : "Red") + "</td></tr>";
+  }).join("");
+  $("#view-help").innerHTML =
+    "<h1>Help &amp; honest limits</h1>" +
+    '<div class="card warm"><h2 style="margin-top:0">Start in 15 minutes</h2><ol>' +
+    "<li>Look at the SAMPLE worked example first (Dashboard button) — five minutes shows you the finished picture.</li>" +
+    "<li>Start blank, add your home name and assessment date on the Dashboard.</li>" +
+    "<li>On Self-Assessment, read one statement end to end: prompt, evidence check, recovery action. That is the pattern for all 33.</li>" +
+    "<li>Score honestly from evidence, not intention. Flag any immediate safety, safeguarding, medication, staffing or legal-compliance risk.</li>" +
+    "<li>Check the Dashboard, then open your 90-day plan — it is already prioritised. Assign owners before you close the file.</li></ol>" +
+    "<p>Fifteen minutes gets you oriented and started. The full first scoring pass typically takes about 2–3 hours — do it with evidence to hand, not from memory. " +
+    "You do not have to do it all in one sitting; everything saves automatically on this device.</p></div>" +
+    '<div class="grid c2"><div class="card"><h2 style="margin-top:0">Scoring scale (Nexora\'s own)</h2>' +
+    '<div class="table-scroll"><table><tr><th>Score</th><th>Label</th><th>RAG</th></tr>' + scaleRows + "</table></div>" +
+    "<p><small>Nexora's 0–4 scale is an independent self-assessment scale. It is not CQC's 1–4 quality-statement scoring system.</small></p></div>" +
+    '<div class="card"><h2 style="margin-top:0">Readiness bands (Nexora\'s own)</h2>' +
+    '<div class="table-scroll"><table><tr><th>Index</th><th>Status label</th></tr>' + bandRows + "</table></div>" +
+    "<p><small>Overrides: until every applicable statement has a valid score the status reads “Incomplete assessment”; any statement scored 0 caps the " +
+    "displayed status at the lowest band whatever the index. The band cut-offs follow CQC's published percentage thresholds, but the percentages are " +
+    "not comparable and do not predict a rating.</small></p></div></div>" +
+    '<div class="card"><h2 style="margin-top:0">How the 90-day plan works</h2>' +
+    "<p>The plan turns every gap into a sequenced action: priority order, phase across the 90 days, corrective-process due date, owner, evidence check " +
+    "and re-score date. Score 0 and immediate risks sit in Weeks 1–2 (first action due day 1); score 1 in Weeks 3–4; score 2 in Weeks 5–8; score 3 in " +
+    "Weeks 9–13; score 4 is maintained via monthly audit. Work it with the Action Log, Evidence Register and the 12 monthly audits. " +
+    "Use the PIR draft when your Provider Information Return is requested, drafting from evidence rather than from memory. " +
+    "Never overwrite your baseline — re-score instead.</p></div>" +
+    '<div class="card"><h2 style="margin-top:0">Your data, plainly</h2>' +
+    "<p>Everything you enter stays in this browser on this device (local storage). There is no account, no PIN and no encryption in this tool: " +
+    "anyone who can open this browser profile on this device can see what you entered. Keep the device itself secure, never enter resident or staff " +
+    "personal details, and export a backup file regularly — clearing browser data will remove your entries. " +
+    "Importing a backup replaces everything currently saved here, after asking you first.</p>" +
+    '<button class="btn no-print" data-act="export">Export backup (JSON)</button>' +
+    '<button class="btn ghost no-print" data-act="import">Import backup</button></div>' +
+    '<div class="card"><h2 style="margin-top:0">Honest limits — please read</h2><ul>' +
+    "<li>This is an independent self-assessment and improvement-planning toolkit. It is <strong>not endorsed by or affiliated with CQC</strong>, " +
+    "it does not guarantee any rating, it is not a CQC inspection or a mock inspection by an inspector, and it is not legal advice.</li>" +
+    "<li>CQC has announced it will replace the 34 quality statements and remove scoring; no final framework or start date had been published as at 1 Dec 2026. This tool follows the current framework — always check the current CQC guidance yourself.</li>" +
+    "<li>It is <strong>not a substitute for professional, clinical, legal or regulatory advice</strong>, a professional audit or inspection. You remain responsible for checking current CQC guidance, local safeguarding procedures and relevant professional standards, and for obtaining advice where needed.</li>" +
+    "<li>It does not replace statutory notifications or other legal duties. A high score here does not mean CQC will agree — inspectors look at their own evidence, including what people using the service and staff tell them.</li>" +
+    "<li>The worked example is fictional and is not a model of any real home. The scoring scale (0–4) is Nexora's own; percentages are not comparable with CQC's and do not predict a rating.</li>" +
+    "<li>Built for <strong>England</strong> under CQC's Single Assessment Framework. It does not cover Scotland, Wales, Northern Ireland or the United States.</li>" +
+    "<li>Act immediately on safeguarding and immediate-safety risks — the Weeks 1–2 window is never permission to wait.</li></ul></div>";
+}
+
+/* ---------------- shell / events ---------------- */
+var RENDER = { dashboard: renderDashboard, assessment: renderAssessment, plan: renderPlan,
+  evidence: renderEvidence, audits: renderAudits, actions: renderActions, pir: renderPir,
+  kloe: renderKloe, help: renderHelp };
+function renderNav() {
+  $("#navlinks").innerHTML = VIEWS.map(function (v) {
+    return '<button class="nav' + (view === v[0] ? " active" : "") + '" data-act="goto" data-view="' + v[0] + '">' +
+      '<span class="dot"></span>' + esc(v[1]) + "</button>";
+  }).join("");
+  $("#sample-banner").innerHTML = state.sample
+    ? '<div class="sample-banner">SAMPLE — fictional worked example (Meadow View Care Home). All names, scores and dates are illustrative. ' +
+      "Anything you change here changes the sample copy saved on this device.</div>"
+    : "";
+}
+function show(v) {
+  view = v;
+  VIEWS.forEach(function (x) { $("#view-" + x[0]).classList.toggle("active", x[0] === v); });
+  renderNav(); RENDER[v]();
+  window.scrollTo(0, 0);
+}
+function rerenderKeepScroll() {
+  var y = window.scrollY;
+  renderNav(); RENDER[view]();
+  window.scrollTo(0, y);
+}
+function nextUid(prefix) { state.nextUid = (state.nextUid || 100) + 1; return prefix + "-" + state.nextUid; }
+
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
+  if (act === "goto") show(el.getAttribute("data-view"));
+  else if (act === "assess-filter") { assessFilter = el.getAttribute("data-q"); rerenderKeepScroll(); }
+  else if (act === "plan-filter") { planFilter = el.getAttribute("data-q"); rerenderKeepScroll(); }
+  else if (act === "score") {
+    var sc = el.getAttribute("data-score");
+    state.assess[id].baseline = sc === "" ? null : parseInt(sc, 10);
+    save(); rerenderKeepScroll();
+    toast(sc === "" ? id + " score cleared." : id + " scored " + sc + " — saved.");
+  }
+  else if (act === "print") {
+    document.body.setAttribute("data-print", el.getAttribute("data-view"));
+    if (el.getAttribute("data-view") !== view) show(el.getAttribute("data-view"));
+    setTimeout(function () { window.print(); }, 60);
+  }
+  else if (act === "export") exportBackup();
+  else if (act === "import") $("#import-file").click();
+  else if (act === "load-sample") {
+    if (confirm("Load the SAMPLE worked example? This replaces everything currently saved on this device. Export a backup first if you need your current entries.")) {
+      state = L.sampleState(); save(); show("dashboard"); toast("SAMPLE loaded — Meadow View (fictional).");
+    }
+  }
+  else if (act === "start-blank") {
+    if (confirm("Start blank? This clears everything currently saved on this device. Export a backup first if you need your current entries.")) {
+      state = L.blankState(); save(); show("dashboard"); toast("A fresh blank assessment is ready. Good luck — one statement at a time.");
+    }
+  }
+  else if (act === "evidence-add") {
+    var title = $("#ev-new-title").value.trim();
+    if (!title) { toast("Please describe the evidence item first."); return; }
+    state.evidence.push({ uid: nextUid("ev"), statementId: $("#ev-new-stmt").value, title: title,
+      where: $("#ev-new-where").value.trim(), owner: $("#ev-new-owner").value.trim(), lastReviewed: $("#ev-new-date").value });
+    save(); rerenderKeepScroll(); toast("Evidence item added.");
+  }
+  else if (act === "evidence-delete") {
+    if (confirm("Delete this evidence item?")) {
+      state.evidence = state.evidence.filter(function (e) { return e.uid !== id; });
+      save(); rerenderKeepScroll(); toast("Evidence item deleted.");
+    }
+  }
+  else if (act === "action-add") {
+    var action = $("#act-new-action").value.trim();
+    if (!action) { toast("Please write the action first."); return; }
+    state.actions.push({ uid: nextUid("act"), actionId: $("#act-new-id").value.trim(),
+      statementId: $("#act-new-stmt").value, action: action, owner: $("#act-new-owner").value.trim(),
+      due: $("#act-new-due").value, status: $("#act-new-status").value, evidence: "",
+      evidenceVerified: "Not yet", rescoreRequired: "Yes" });
+    save(); rerenderKeepScroll(); toast("Action added. One step at a time.");
+  }
+  else if (act === "action-delete") {
+    if (confirm("Delete this action?")) {
+      state.actions = state.actions.filter(function (a) { return a.uid !== id; });
+      save(); rerenderKeepScroll(); toast("Action deleted.");
+    }
+  }
+});
+
+function applyBind(el) {
+  var kind = el.getAttribute("data-bind"), id = el.getAttribute("data-id"),
+      field = el.getAttribute("data-field"), val = el.value;
+  if (kind === "profile") state.profile[field] = val;
+  else if (kind === "assess") {
+    if (field === "rescore") state.assess[id][field] = val === "" ? null : parseInt(val, 10);
+    else state.assess[id][field] = val;
+  }
+  else if (kind === "evidence") {
+    var e = state.evidence.find(function (x) { return x.uid === id; }); if (e) e[field] = val;
+  }
+  else if (kind === "action") {
+    var a = state.actions.find(function (x) { return x.uid === id; }); if (a) a[field] = val;
+  }
+  else if (kind === "audit") state.audits[+id][field] = val;
+  else if (kind === "auditcheck") state.audits[+id].checks[+el.getAttribute("data-j")][field] = val;
+  else if (kind === "pir") state.pir[id][field] = val;
+  save();
+}
+document.addEventListener("input", function (ev) {
+  var el = ev.target.closest("[data-bind]");
+  if (!el) return;
+  applyBind(el);
+  if (el.getAttribute("data-bind") === "pir" && el.getAttribute("data-field") === "answer") {
+    var ref = el.getAttribute("data-id");
+    var q = DATA.pir.find(function (x) { return x.ref === ref; });
+    var c = L.pirCalc(q, state.pir[ref]);
+    var w = document.querySelector('[data-words="' + ref + '"]');
+    var lim = document.querySelector('[data-limit="' + ref + '"]');
+    if (w) w.textContent = c.words;
+    if (lim) lim.innerHTML = pill(c.check);
+  }
+});
+document.addEventListener("change", function (ev) {
+  var el = ev.target.closest("[data-bind]");
+  if (!el) return;
+  applyBind(el);
+  /* refresh calculated displays once the field is finished with */
+  if (el.tagName === "SELECT" || el.type === "date") rerenderKeepScroll();
+});
+
+function exportBackup() {
+  var payload = { app: "nexora-cqc-care-home", version: 1, exportedAt: new Date().toISOString(), state: state };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var name = (state.profile.name || "care-home").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "care-home";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "CQC-backup-" + name + "-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  toast("Backup exported. Keep it somewhere safe.");
+}
+$("#import-file").addEventListener("change", function (ev) {
+  var file = ev.target.files[0];
+  ev.target.value = "";
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var parsed;
+    try { parsed = JSON.parse(String(reader.result)); }
+    catch (e) { alert("That file is not a valid backup (it is not JSON). Nothing was changed."); return; }
+    var v = L.validateState(parsed);
+    if (!v.ok) {
+      alert("That backup could not be imported, so nothing was changed:\n\n- " + v.errors.slice(0, 8).join("\n- "));
+      return;
+    }
+    var label = v.state.sample ? "the SAMPLE worked example" : (v.state.profile.name || "an unnamed home");
+    if (!confirm("Import backup for " + label + "? This replaces everything currently saved on this device.")) {
+      toast("Import cancelled — nothing was changed.");
+      return;
+    }
+    state = v.state; save(); show("dashboard");
+    toast("Backup imported. Welcome back.");
+  };
+  reader.onerror = function () { alert("That file could not be read. Nothing was changed."); };
+  reader.readAsText(file);
+});
+
+load();
+var startView = "dashboard";
+VIEWS.forEach(function (v) { if (location.hash === "#view-" + v[0]) startView = v[0]; });
+show(startView);
+})();
+
+</script>
+
+<!-- Nexora Excel bridge: export entered data + reports to Excel (.xls), import back. Offline, no libraries. -->
+<style>@media print{#nexora-excel-bar{display:none!important}}
+#nexora-excel-bar{position:fixed;bottom:14px;inset-inline-end:14px;z-index:9999;display:flex;gap:8px;background:#fffdf7;border:1px solid #d8c9a8;border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(60,45,10,.18);font-family:system-ui,sans-serif}
+#nexora-excel-bar button{background:#14655a;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+#nexora-excel-bar button.ghost{background:#fff;color:#14655a;border:1px solid #14655a}#nexora-deadline-banner{background:#fff3d6;color:#6b4e00;border-bottom:2px solid #e0b84f;padding:10px 16px;font-family:system-ui,sans-serif;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+#nexora-summary-panel{position:fixed;inset:0;background:rgba(30,25,10,.45);z-index:10000;display:none;align-items:center;justify-content:center}
+#nexora-summary-panel .box{background:#fffdf7;border-radius:16px;padding:18px;width:min(560px,92vw);font-family:system-ui,sans-serif}
+#nexora-summary-panel textarea{width:100%;height:220px;box-sizing:border-box;border:1px solid #d8c9a8;border-radius:10px;padding:10px;font-size:14px}
+#nexora-summary-panel .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#nexora-summary-panel button,#nexora-summary-panel a{background:#14655a;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+@media print{#nexora-deadline-banner,#nexora-summary-panel{display:none!important}}</style>
+<div id="nexora-summary-panel"><div class="box"><h3 style="margin:0 0 10px">Send summary</h3><textarea id="nxSummaryText" readonly></textarea><div class="row"><button type="button" id="nxCopy">Copy</button><a id="nxWhats" target="_blank" rel="noopener">WhatsApp</a><a id="nxMail">Email</a><button type="button" id="nxClose" style="background:#888">Close</button></div></div></div>
+<div id="nexora-excel-bar"><button type="button" id="nxExport">Export to Excel</button><button type="button" class="ghost" id="nxImport">Import Excel</button><button type="button" class="ghost" id="nxSummary">Send summary</button><input type="file" id="nxFile" accept=".xls,.xml" hidden></div>
+<script>
+(function(){
+"use strict";
+var CFG={app:"nexora-cqc",title:"CQC Care Home Recovery System — Excel export",file:"CQC-Care-Home",
+   deadlineHeading:"Upcoming deadlines (next 30 days):",noDeadlines:"None in the next 30 days.",overdue:"overdue by",today:"today",inDays:"in",footer:"Sent from Nexora — data stays on your device until you share it.",banner:"{n} deadline(s) within 30 days, {over} overdue",confirm:"Import this Excel file? It replaces the entries saved on this device.",done:"Imported. Your entries are back in the app.",
+   get:function(){try{var v=JSON.parse(localStorage.getItem("nexora-cqc-v1"));return v&&Object.keys(v).length?v:CQC_LOGIC.sampleState();}catch(e){return CQC_LOGIC.sampleState();}},set:function(v){localStorage.setItem("nexora-cqc-v1",JSON.stringify(v));},
+   lines:function(st){var a=Object.values(st.assess||{});return ["Home: "+((st.profile||{}).name||"-"),"Statements scored: "+a.filter(function(x){return x.baseline!=null;}).length+" / "+a.length,"Critical (score 0): "+a.filter(function(x){return x.baseline===0;}).length,"Actions: "+(st.actions||[]).length];},report:function(st){var rows=[["Statement","Key question","Title","Baseline","Re-score","Owner","Flag"]];
+     CQC_LOGIC.STATEMENTS.forEach(function(s){var a=(st.assess||{})[s.id]||{};rows.push([s.id,s.kq,s.title,a.baseline,a.rescore,a.owner,a.flag]);});
+     return rows;}};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unesc(s){return String(s).replace(/&quot;/g,'"').replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&amp;/g,"&");}
+function cell(v){if(v==null||v==="")return "<Cell/>";if(typeof v==="number"&&isFinite(v))return '<Cell><Data ss:Type="Number">'+v+"</Data></Cell>";if(typeof v==="boolean")v=v?"Yes":"No";if(typeof v==="object")v=JSON.stringify(v);return '<Cell><Data ss:Type="String">'+esc(v)+"</Data></Cell>";}
+function sheetName(n,used){n=String(n).replace(/[\\\/\?\*\[\]:]/g," ").slice(0,31)||"Sheet";var b=n,i=2;while(used[n]){n=b.slice(0,28)+" "+i;i++;}used[n]=1;return n;}
+function rowsToSheet(name,rows,used){
+ var out='<Worksheet ss:Name="'+esc(sheetName(name,used))+'"><Table>';
+ rows.forEach(function(r){out+="<Row>"+r.map(cell).join("")+"</Row>";});
+ return out+"</Table></Worksheet>";}
+function flatten(v,prefix,out){ /* nested objects -> dotted keys, arrays of scalars joined */
+ if(v&&typeof v==="object"&&!Array.isArray(v)){Object.keys(v).forEach(function(k){flatten(v[k],prefix?prefix+"."+k:k,out);});}
+ else if(Array.isArray(v)&&v.some(function(x){return x&&typeof x==="object";})){out[prefix]=JSON.stringify(v);}
+ else out[prefix]=Array.isArray(v)?v.join(", "):v;
+ return out;}
+function tableRows(items,keyName){
+ var flat=items.map(function(it){return flatten(it,"",{});}),cols=[];
+ flat.forEach(function(f){Object.keys(f).forEach(function(k){if(cols.indexOf(k)<0)cols.push(k);});});
+ var rows=[[keyName||"Record"].concat(cols)];
+ items.forEach(function(it,i){rows.push([it&&it.__key!=null?it.__key:i+1].concat(cols.map(function(c){return flat[i][c];})));});
+ return rows;}
+function buildWorkbook(state,reportRows){
+ var used={},sheets=[],summary=[[CFG.title],["Exported",new Date().toISOString()],["How to use","Edit reports freely. To bring data back into the app, import this same file with the Import button — do not delete the _nexora sheet."]];
+ Object.keys(state||{}).forEach(function(k){var v=state[k];
+  if(Array.isArray(v)&&v.length&&v.some(function(x){return x&&typeof x==="object";}))sheets.push(rowsToSheet(k,tableRows(v),used));
+  else if(v&&typeof v==="object"&&!Array.isArray(v)){
+   var entries=Object.keys(v).map(function(key){var val=v[key];return (val&&typeof val==="object")?Object.assign({__key:key},Array.isArray(val)?{value:val}:val):{__key:key,value:val};});
+   if(entries.length)sheets.push(rowsToSheet(k,tableRows(entries,"Key"),used));}
+  else summary.push([k,Array.isArray(v)?v.join(", "):v]);});
+ var all=[rowsToSheet("Summary",summary,used)];
+ if(reportRows&&reportRows.length)all.push(rowsToSheet("Reports",reportRows,used));
+ all=all.concat(sheets);
+ var json=JSON.stringify({app:CFG.app,version:1,exportedAt:new Date().toISOString(),state:state});
+ var chunks=[];for(var i=0;i<json.length;i+=30000)chunks.push([json.slice(i,i+30000)]);
+ all.push(rowsToSheet("_nexora",[["Nexora data — do not edit or delete this sheet; it lets the app import this file back."]].concat(chunks),used));
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+all.join("")+"</Workbook>";}
+function parseWorkbook(text){
+ var m=String(text).match(/<Worksheet[^>]*ss:Name="_nexora"[^>]*>([\s\S]*?)<\/Worksheet>/);
+ if(!m)throw new Error("No Nexora data sheet — this file was not exported from this app.");
+ var cells=[],re=/<Data[^>]*>([\s\S]*?)<\/Data>/g,c;
+ while((c=re.exec(m[1]))!==null)cells.push(unesc(c[1]));
+ var payload=JSON.parse(cells.slice(1).join(""));
+ if(!payload||payload.app!==CFG.app||!payload.state||typeof payload.state!=="object")throw new Error("This Excel file belongs to a different Nexora product.");
+ return payload.state;}
+
+function collectDeadlines(state){
+ var out=[],today=new Date();today.setHours(0,0,0,0);
+ function scan(v,label){
+  if(!v||typeof v!=="object")return;
+  if(Array.isArray(v)){v.forEach(function(x){scan(x,label);});return;}
+  var name=v.title||v.name||v.id||v.statementId||v.checkId||label||"";
+  Object.keys(v).forEach(function(k){
+   if(/due|deadline|enddate|expir|renew/i.test(k)&&typeof v[k]==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v[k])){
+    var d=new Date(v[k].slice(0,10)+"T00:00:00");if(!isNaN(d))out.push({label:String(name||k),date:v[k].slice(0,10),days:Math.round((d-today)/864e5)});}
+   else if(v[k]&&typeof v[k]==="object")scan(v[k],name);});}
+ scan(state,"");
+ try{(CFG.deadlines?CFG.deadlines(state):[]).forEach(function(d){var dt=new Date(d.date+"T00:00:00");if(!isNaN(dt))out.push({label:d.label,date:d.date,days:Math.round((dt-today)/864e5)});});}catch(e){}
+ var seen={},uniq=[];out.forEach(function(d){var k=d.label+"|"+d.date;if(!seen[k]){seen[k]=1;uniq.push(d);}});
+ return uniq.sort(function(a,b){return a.days-b.days;});}
+function summaryText(state){
+ var lines=[CFG.title,""];
+ try{(CFG.lines?CFG.lines(state):[]).forEach(function(l){lines.push(l);});}catch(e){}
+ var dl=collectDeadlines(state).filter(function(d){return d.days<=30;});
+ lines.push("");lines.push(CFG.deadlineHeading);
+ if(!dl.length)lines.push(CFG.noDeadlines);
+ dl.slice(0,10).forEach(function(d){lines.push("- "+d.date+" — "+d.label+(d.days<0?" ("+CFG.overdue+" "+(-d.days)+")":d.days===0?" ("+CFG.today+")":" ("+CFG.inDays+" "+d.days+")"));});
+ lines.push("");lines.push(CFG.footer);
+ return lines.join("\n");}
+function showBanner(){
+ try{var dl=collectDeadlines(CFG.get()).filter(function(d){return d.days<=30;});
+  if(!dl.length)return;
+  var over=dl.filter(function(d){return d.days<0;}).length,next=dl.filter(function(d){return d.days>=0;})[0];
+  var b=document.createElement("div");b.id="nexora-deadline-banner";
+  b.innerHTML="<span>⏰ "+esc(CFG.banner.replace("{n}",dl.length).replace("{over}",over)+(next?" — "+next.date+": "+next.label:""))+"</span>";
+  var x=document.createElement("button");x.textContent="×";x.style.cssText="background:none;border:0;font-size:18px;cursor:pointer";
+  x.onclick=function(){b.remove();};b.appendChild(x);
+  document.body.insertBefore(b,document.body.firstChild);}catch(e){}}
+function exportExcel(){
+ var state=CFG.get(),report=null;
+ try{report=CFG.report?CFG.report(state):null;}catch(e){report=null;}
+ var blob=new Blob(["\ufeff"+buildWorkbook(state,report)],{type:"application/vnd.ms-excel"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=CFG.file+"-"+new Date().toISOString().slice(0,10)+".xls";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+function importText(text){var state=parseWorkbook(text);CFG.set(state);return state;}
+if(typeof document!=="undefined"){
+ 
+document.getElementById("nxExport").addEventListener("click",exportExcel);
+ showBanner();
+ var panel=document.getElementById("nexora-summary-panel");
+ document.getElementById("nxSummary").addEventListener("click",function(){
+  var t=summaryText(CFG.get());document.getElementById("nxSummaryText").value=t;
+  document.getElementById("nxWhats").href="ht"+"tps://wa.me/?text="+encodeURIComponent(t);
+  document.getElementById("nxMail").href="mailto:?subject="+encodeURIComponent(CFG.title)+"&body="+encodeURIComponent(t);
+  panel.style.display="flex";});
+ document.getElementById("nxClose").addEventListener("click",function(){panel.style.display="none";});
+ document.getElementById("nxCopy").addEventListener("click",function(){
+  var ta=document.getElementById("nxSummaryText");ta.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(ta.value);else document.execCommand("copy");});
+ var inp=document.getElementById("nxFile");
+ document.getElementById("nxImport").addEventListener("click",function(){inp.click();});
+ inp.addEventListener("change",function(){var f=inp.files[0];if(!f)return;
+  if(!confirm(CFG.confirm))return;
+  f.text().then(function(t){try{importText(t);alert(CFG.done);location.reload();}catch(e){alert(e.message);}});});}
+var api={buildWorkbook:buildWorkbook,parseWorkbook:parseWorkbook,exportExcel:exportExcel,importText:importText,summaryText:summaryText,collectDeadlines:collectDeadlines,app:CFG.app};
+if(typeof window!=="undefined")window.NexoraExcel=api;
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#205851">
+<title>Care home recovery · Nexora Studio</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+body{margin:auto;padding:0 5vw 3rem;max-width:980px;background:#faf7ef;color:#293c36;font:1.125rem/1.55 system-ui,sans-serif}
+header,footer,.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #dedacf}
+img{border-radius:12px}
+h1,h2{font:normal clamp(2.3rem,5vw,3.9rem)/1.1 Georgia,serif;color:#194f49;margin:0}
+h2{font-size:2rem;margin-top:8px}
+.hero{position:relative;padding:56px 0 32px}
+.hero p{max-width:510px}
+svg{position:absolute;right:0;bottom:24px;width:34%}
+section{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+article{padding:clamp(20px,3vw,34px);border-radius:22px;background:#fffefa;border:1px solid #ddd9cd;box-shadow:0 4px 0 #ede9dd;display:flex;flex-direction:column}
+b{color:#914527;letter-spacing:.1em;font-size:.9rem;text-transform:uppercase}
+article p{flex:1;margin:14px 0 26px}
+a,button,summary{font:600 1rem/1.5 system-ui;cursor:pointer;color:#205851;padding:12px}
+a,button{border-radius:12px;text-align:center}
+a:first-of-type,button{background:#205851;color:white;text-decoration:none;border:0}
+a:first-of-type:hover,button:hover{background:#143d36}
+a+a{margin-top:6px;text-underline-offset:4px}
+:focus-visible{outline:4px solid #af4825;outline-offset:3px}
+footer{margin:28px 0 0;font-size:1rem}
+details{max-width:540px}
+@media(max-width:850px){svg{display:none}.hero{padding:30px 0 12px}}
+@media(max-width:680px){section{grid-template-columns:1fr}}
+</style>
+<header><strong class="brand"><img src="icon.svg" width="44" height="44" alt="">Nexora Studio</strong><button hidden id="install">Install app</button></header>
+<div style="background:#205851;color:#fff;padding:10px 16px;font:600 15px system-ui;text-align:center">Demo — explore with the sample data. Your entries stay in this browser. <a style="color:#ffe9b8" href="https://payhip.com/nexorastudiossa">Get the full version</a></div><main>
+<div class="hero">
+<h1>Care home recovery</h1>
+<p>Choose your home’s assessment to review care, spot gaps and plan the next 90 days.</p>
+<svg aria-hidden="true" viewBox="0 0 340 180">
+<circle cx="252" cy="58" r="43" fill="#f6d597"/>
+<path fill="#dce3c8" d="M0 154Q80 54 210 123T340 156Z"/>
+<g fill="#668e76"><ellipse cx="55" cy="100" rx="26" ry="46"/><ellipse cx="274" cy="105" rx="23" ry="40"/></g>
+<path stroke="#405d4e" stroke-width="5" d="M55 144V89m219 63v-50"/>
+<path fill="#f1d3ac" d="M90 80H244V150H90Z"/>
+<path fill="#a95436" d="M77 88L116 44H218L256 88Z"/>
+<path fill="#ffeed3" d="M91 88L132 44L173 88V150H91Z"/>
+<path fill="none" stroke="#b65f40" stroke-width="8" stroke-linecap="round" d="M83 89L132 40L181 89"/>
+<path fill="#295951" d="M119 150V117a13 13 0 0126 0V150M184 101h17v24h-17zM214 101h17v24h-17z"/>
+<circle cx="132" cy="80" r="8" fill="#ce8058"/>
+<path fill="#91ab83" d="M0 154Q74 124 173 147Q280 112 340 156Q140 183 0 154"/>
+</svg>
+</div>
+<section aria-label="Assessments">
+<article>
+<b>England</b>
+<h2>CQC assessment</h2>
+<p>Review readiness for residential care homes in England.</p>
+<a href="cqc/CQC_Care_Home_Recovery_System.html">Open CQC assessment →</a>
+<a href="cqc/CQC_Care_Home_Recovery_System-Excel.html">Open CQC with Excel import and export</a>
+</article>
+<article>
+<b>United States</b>
+<h2>CMS assessment</h2>
+<p>Review care in CMS-certified nursing homes in the United States.</p>
+<a href="cms/CMS_Care_Home_Recovery_System.html">Open CMS assessment →</a>
+<a href="cms/CMS_Care_Home_Recovery_System-Excel.html">Open CMS with Excel import and export</a>
+</article>
+</section>
+</main>
+<footer>
+<span role="status" id="status">Data stays in this browser. Make regular backups.</span>
+<details><summary>How to install</summary>
+Serve this folder over HTTPS or localhost. On iPhone, open in Safari, tap Share and choose Add to Home Screen. On Android or desktop, choose Install app in your browser menu if available. Back up before changing browsers or opening an installed copy.
+</details>
+</footer>
+<script>
+const install = document.querySelector('#install');
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  install.hidden = false;
+  install.onclick = async () => {
+    install.hidden = true;
+    await event.prompt();
+  };
+});
+window.addEventListener('appinstalled', () => install.hidden = true);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const statusLine = document.querySelector('#status');
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => statusLine.textContent = 'Ready offline · Make regular backups on this device.')
+    .catch(() => statusLine.textContent = 'Offline setup failed. Reconnect and reload.');
+}
+</script>
+</html>
