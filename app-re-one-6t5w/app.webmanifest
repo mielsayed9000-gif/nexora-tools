@@ -1,0 +1,19 @@
+{
+ "name": "Real Estate Solution Phase One",
+ "short_name": "RE Phase One",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf7ef",
+ "theme_color": "#205851",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
