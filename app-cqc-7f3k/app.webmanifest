@@ -1,0 +1,19 @@
+{
+ "name": "CQC Care Home Recovery System",
+ "short_name": "CQC Care",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf7ef",
+ "theme_color": "#205851",
+ "lang": "en",
+ "dir": "ltr",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
