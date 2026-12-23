@@ -1,0 +1,1801 @@
+<!doctype html><html lang="ar" data-phase="1" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#26203f"><title>دفتر الإقامات | التشغيل والحسابات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#18332f;font:16px/1.7 Tahoma,Arial,sans-serif}header{background:#153e39;color:white;padding:22px max(5vw,18px);display:flex;justify-content:space-between;align-items:center}header strong{font-size:22px}header small{color:#c5dcd2}main{max-width:1140px;margin:auto;padding:30px 18px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:32px}h2{font-size:21px}h3{font-size:17px}section,details{background:white;border:1px solid #d7dfd7;border-radius:12px;padding:18px;margin:14px 0}.stats,.grid,.actions{display:flex;gap:12px;flex-wrap:wrap}.stats div{background:#e5eee7;padding:12px 16px;border-radius:10px;flex:1;min-width:130px}.stats b{display:block;font-size:23px}.grid label{flex:1;min-width:145px}input,select,button{font:inherit;border:1px solid #a9bab0;border-radius:7px;padding:7px 10px}input,select{width:100%;background:white;color:inherit}button,summary{cursor:pointer}button{background:#21574d;color:white}button.secondary{background:#f1f4ef;color:#23483f}form button{margin-top:12px}.row{padding:13px 0;border-top:1px solid #e2e7df}.muted,small{color:#52645c}#notice{position:sticky;top:5px;background:#fff6d5;color:#402e08;border-radius:8px;padding:0 12px;z-index:1}#notice:not(:empty){padding:9px 12px}dialog{border:1px solid #abc4b6;border-radius:12px;width:min(430px,95%)}dialog::backdrop{background:#152a2599}@media print{body *{visibility:hidden}#receipt,#receipt *{visibility:visible}#receipt{position:absolute;inset:0;border:0;width:100%}#receipt button{display:none}}
+
+:root{--ink:#222039;--accent:#6c4cde;--edge:#e6e3ef}html{scroll-behavior:smooth;scroll-padding-top:20px}body{background:#f7f6fb;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}main{max-width:1450px;margin:auto;padding:22px clamp(16px,4vw,72px) 50px}header{background:white;color:var(--ink);border-bottom:1px solid var(--edge);padding:12px 4vw;gap:18px}header strong{display:flex;align-items:center;gap:10px}header i{display:grid;place-items:center;background:#6244ce;color:white;border-radius:12px;width:38px;height:38px;font-style:normal;font-size:25px}nav{display:flex;gap:22px}a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}header small{color:#615b71}section,details,dialog{border-color:var(--edge);border-radius:20px}section{padding:clamp(18px,2.5vw,32px);box-shadow:0 6px 25px #28204305}button{background:var(--accent);border:0;border-radius:10px;padding:9px 15px;font-weight:600}button:hover{filter:brightness(.94)}button.secondary{background:#f0edf9;color:#49328c}input,select{border-color:#d8d3e5;border-radius:10px}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #9c85f0;outline-offset:2px}h2{letter-spacing:-.6px}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 24% 45%,#6656a2 0,#39305f 37%,#26203f 70%);color:white;min-height:295px;border-radius:24px;display:flex;align-items:center;padding:32px 5%;margin:0 0 16px}.intro{position:relative;z-index:2;width:49%}.intro h1{font-size:clamp(34px,4vw,65px);line-height:1.25;letter-spacing:-1.7px}.intro p{color:#e0d8f2}.intro button{background:#e1d5ff;color:#30214f}.intro .date{font-size:13px;color:#cfbedf}.scene{position:absolute;left:0;top:0;width:50%;height:100%;direction:ltr;perspective:1100px;overflow:hidden}.land{position:absolute;top:59%;left:50%;width:260px;height:162px;background:linear-gradient(140deg,#b7b2be,#777585);border:5px solid #bdb6ca;border-radius:12px;transform:translate(-50%,-50%) rotateX(54deg) rotateZ(-33deg);box-shadow:-2px 4px #777080,-4px 8px #676175,-6px 12px #514b62,-10px 24px 22px #19132988;transform-style:preserve-3d}.block,.side,.roof,.tree{position:absolute;transform-style:preserve-3d}.block{width:142px;height:73px;top:28px;left:30px}.side{background-color:#b69d91;background-image:repeating-linear-gradient(0deg,transparent 0 16px,#e5caba 16px 21px),repeating-linear-gradient(90deg,#6b626a 0 5px,#ffdda0 5px 12px,#897875 12px 15px,#675f6c 15px 21px);backface-visibility:visible}.front{top:100%;left:0;width:100%;height:72px;transform-origin:top;transform:rotateX(90deg)}.right{right:0;top:0;width:72px;height:100%;transform-origin:right;transform:rotateY(90deg);filter:brightness(.82)}.roof{inset:0;background:linear-gradient(135deg,#fff2df,#dac6c5);border:4px solid #eadbd3;transform:translateZ(72px);box-shadow:inset 0 0 0 2px #b6a4aa}.roof:before{content:'';position:absolute;inset:9px 34px;background:repeating-linear-gradient(90deg,#948b99 0 3px,#c9bac0 4px 7px);border:4px solid #d8ccd0}.pool{position:absolute;bottom:9px;left:39px;width:102px;height:27px;border:4px solid #efe2d5;border-radius:10px;background:repeating-linear-gradient(135deg,#55bfc5 0 6px,#6fcbd0 7px 9px)}.tree{width:19px;height:30px;border-radius:70%;background:radial-gradient(at 25% 22%,#c6db96,#638c70 65%,#465b59);transform:rotateZ(33deg) rotateX(-54deg);transform-origin:bottom}.sceneCaption{position:absolute;bottom:10px;left:16px;color:#d9cee8;font-size:11px}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.stats div{min-width:0;font-size:14px;background:white;border:1px solid var(--edge);border-radius:14px;color:#696278}.stats b{color:var(--ink);font-size:clamp(17px,1.8vw,26px)}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.map{display:flex;gap:16px;overflow:auto;padding:12px 4px}.room{min-width:145px;text-align:right;color:#262039;background:linear-gradient(145deg,#f8f6ff,#ece7fa);border:1px solid #dbd5eb;box-shadow:0 4px #d7cfe8;transform:perspective(700px) rotateX(7deg)}.room small{display:block;color:#53446c}.calendar{overflow:auto;margin-top:12px}table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}th,td{text-align:center;min-width:72px}th{color:#625b71;font-weight:500}td button{width:100%;min-height:42px;background:#eef6f1;color:#24523b;font-size:13px}.occupied{background:#e6ddfa;color:#523981}.calendar th:first-child{text-align:right;min-width:110px}.grid{gap:16px}.grid label{font-weight:600}.grid input,.grid select{margin-top:5px}#notice:not(:empty){z-index:5;border:1px solid #e4cc93}.empty{font-size:15px;color:#645d72}.row{border-color:var(--edge)}#search{width:min(280px,100%)}@media(max-width:800px){.stats{grid-template-columns:repeat(3,1fr)}nav{gap:10px;font-size:13px}.land{scale:.8;transform-origin:0 0}}@media(max-width:580px){nav{display:none}.hero{min-height:340px;align-items:flex-start;padding:22px}.intro{width:100%}.scene{width:65%;height:176px;top:auto;bottom:0}.land{scale:.68}.sceneCaption{display:none}.intro h1{font-size:37px}.stats{grid-template-columns:repeat(2,1fr)}header strong{font-size:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr));gap:12px;overflow:visible;background:radial-gradient(#cfcbdc 1px,transparent 1px) 0 0/15px 15px,#f5f4f8;border:1px solid #e4e0ed;border-radius:16px;padding:16px;margin:12px 0 20px}
+.suite{--tone:#27826a;--floor:#c4e8da;--wall:#90c5af;display:grid;justify-items:center;align-content:center;gap:0;background:#ffffffd9;color:#27223a;border:1px solid #e4e0eb;border-radius:14px;min-height:160px;padding:5px 10px 12px;overflow:hidden}
+.suite[data-state=in]{--tone:#6650ae;--floor:#e4daf9;--wall:#b9a5d9}.suite[data-state=booked]{--tone:#316da0;--floor:#d6eaf8;--wall:#9fbfd6}.suite[data-state=dirty]{--tone:#986020;--floor:#f8e2b7;--wall:#d9ba83}
+.suite strong{max-width:100%;overflow-wrap:anywhere}.suite small{color:var(--tone);font-weight:700}.suite small:before{content:'';display:inline-block;width:8px;height:8px;background:var(--tone);border-radius:50%;margin-left:6px}
+.model{width:140px;height:98px;position:relative;perspective:580px;direction:ltr}.slab{position:absolute;left:24px;top:29px;width:92px;height:62px;background:repeating-linear-gradient(0deg,transparent 0 9px,#ffffff55 10px),var(--floor);border:2px solid var(--wall);transform-style:preserve-3d;transform:rotateX(55deg) rotateZ(-33deg);box-shadow:0 4px var(--wall),0 9px 8px #25213832;transition:transform .24s}.suite:is(:hover,:focus-visible) .slab{transform:translateY(-4px) rotateX(50deg) rotateZ(-25deg)}
+.slab:before,.slab:after{content:'';position:absolute;background:var(--wall)}.slab:before{left:0;right:0;top:0;height:24px;transform-origin:top;transform:rotateX(90deg);background:linear-gradient(90deg,var(--wall) 25%,#ecf6f4 25% 52%,var(--wall) 52%)}.slab:after{left:0;top:0;bottom:0;width:24px;transform-origin:left;transform:rotateY(-90deg)}
+.bed3{position:absolute;left:9px;top:8px;width:37px;height:40px;border-radius:3px;background:linear-gradient(#fff 0 25%,#efebeb 25% 32%,var(--tone) 32%);box-shadow:0 3px 0 #79737d;transform:translateZ(4px)}.rug3{position:absolute;left:53px;top:16px;width:23px;height:34px;border:2px solid #fff9;border-radius:8px;background:var(--wall)}.rug3:after{content:'';position:absolute;top:1px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff9e9;box-shadow:0 2px 2px #56525e55}
+#roomInfo p{margin:8px 0}#roomInfo .actions{margin-top:18px}.suite.demo{border-style:dashed}.mapTitle{margin:15px 0 0} @media(prefers-reduced-motion:reduce){.slab{transition:none}}
+[hidden]{display:none!important}#timeline{overflow-wrap:anywhere}#reports details{margin-block:12px}#reports td,#reports th{padding:8px;text-align:start;min-width:105px}
+#reports td:last-child{overflow-wrap:anywhere;min-width:170px}#reports button{white-space:normal;overflow-wrap:anywhere}
+
+header,nav{flex-wrap:wrap}header strong{white-space:nowrap}
+body{overflow-wrap:anywhere}input,select,button{min-width:0;max-width:100%}
+label:has(input[type=checkbox]){display:block;margin:8px 0;font-weight:500}
+input[type=checkbox]{width:1.2em;height:1.2em;vertical-align:middle;accent-color:var(--accent)}
+summary{font-weight:600;color:#49328c}summary+*{margin-top:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:700;padding:12px 0}
+#demoBar,.tip{background:#f0edf9;color:#49328c;padding:12px 16px;border-radius:12px;margin:12px 0}
+#demoBar a{text-decoration:underline;margin-inline-start:16px}
+[role=alert],.warning{color:#8c401b}
+#accounts .grid{margin-bottom:16px}.total{font-size:1.35em;font-weight:700;color:#49328c}
+#statement .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#statement .row b{font-variant-numeric:tabular-nums}
+#statement h3{color:#49328c}#statement{margin-top:20px}
+#statement .stats{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));margin-block:16px}
+#timeline p{padding-inline-start:12px;border-inline-start:3px solid #c7b5ff}
+#reports table tr:nth-child(odd) td{background:#f8f7fc}
+button:disabled{background:#f2f2f2;color:#756f83;cursor:default}
+@media(max-width:580px){
+ header{gap:8px}nav{display:flex;order:3;width:100%;justify-content:space-between}
+ .grid label{min-width:min(100%,150px)}details{padding:12px}section{padding:16px}
+ .stats div{padding:10px}.actions{gap:8px}.grid{gap:10px}
+}
+@media print{
+ body:has(#receipt[open]) main,header{display:none}
+ body:not(:has(#receipt[open])) main>*:not(#accounts),#accounts>*:not(#statement){display:none}
+ body:not(:has(#receipt[open])) #statement,#statement *{visibility:visible}
+ body,main,#accounts{padding:0;margin:0;background:white;border:0;box-shadow:none}
+ #statement .row{break-inside:avoid}#receipt{max-height:none}
+}
+#plot{background:transparent;width:50%;border-radius:22px}
+#plot .land{top:50%;background:repeating-linear-gradient(90deg,#ffffff26 0 1px,transparent 1px 24px),repeating-linear-gradient(#ffffff26 0 1px,transparent 1px 24px),#9acbb4;border-color:#ceeada;outline:2px dashed #ffffff88;outline-offset:-14px;box-shadow:0 9px #648c78,0 18px #866958,0 28px 30px #23173899}
+#plot b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#30214f;padding:6px 20px;border-radius:24px;font-size:18px}
+#plot .plotLabel{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);color:white;font-size:18px;text-shadow:0 1px 4px #221944}
+.fence{position:absolute;bottom:0;left:0;width:100%;height:26px;transform-origin:bottom left;transform:rotateX(-90deg);background:repeating-linear-gradient(90deg,#fff2cd 0 5px,transparent 5px 17px),linear-gradient(transparent 18%,#d4a26b 18% 36%,transparent 36% 64%,#d4a26b 64% 82%,transparent 82%);filter:drop-shadow(1px 1px #74442b)}
+.fence:nth-child(2){bottom:100%}
+.fence:nth-child(n+3){width:152px;transform:rotateZ(-90deg) rotateX(-90deg)}
+.fence:last-child{left:100%}
+.siteSign{position:relative;align-self:flex-end;flex:none;margin:0 4px 84px;background:#fff8df;color:#603f25;border:2px solid #ad794e;font-size:14px;padding:8px;box-shadow:-3px 4px #ad794e}
+.siteSign:after{content:"";position:absolute;top:105%;left:47%;width:8px;height:36px;background:#ad794e;box-shadow:-3px 0 #835332}
+#plot:hover .land,#plot:focus-visible .land{background-color:#77bb99;outline-style:solid}
+#plot:focus-visible{outline-offset:-6px}
+.hero:has(#plot:not([hidden])) .intro{pointer-events:none}
+.intro #primary{pointer-events:auto}
+@media(max-width:700px){
+ .hero:has(#plot:not([hidden])){display:block;padding-bottom:184px}
+ #plot{width:100%;height:180px;top:auto;bottom:0}
+}
+#builder{width:min(95%,640px);padding:clamp(16px,4vw,30px);color:var(--ink);overflow-wrap:anywhere}
+#builder::backdrop{background:#22193999}
+#steps{width:100%;accent-color:var(--accent);margin:12px 0}
+#builder label,#builder .actions{margin-bottom:12px}
+#names input{width:100%}
+#planError{color:#a02346}
+#projects,.tower{overflow-wrap:anywhere}
+.tower{display:flex;flex-direction:column;justify-content:end;color:var(--ink);border:1px solid transparent;align-items:center}
+.tower:hover,.tower[aria-expanded=true]{border-color:var(--accent);box-shadow:0 5px 14px #41357720}
+.tower strong{font-size:20px}
+.tower small{color:#19533f;font-size:12px}
+.facade{display:block;width:90%;margin:16px auto;border-top:7px solid #48366e;border-bottom:5px solid #458676;background:#ddd5f3;box-shadow:-8px 4px #afa1d3;border-radius:5px}
+.level{display:flex;align-items:center;padding:4px;gap:6px;border-bottom:2px solid white;font-size:13px;text-align:center}
+.level>span{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;flex:1}
+.level b{background:linear-gradient(135deg,#574492,#362859);color:white;border-radius:4px 4px 0 0;border-bottom:3px solid #897abe}
+.tower .level{padding:2px}
+.tower .level b{font-size:12px}
+.tower .level>span{grid-template-columns:repeat(min(var(--cols),4),minmax(0,1fr))}
+#elevation{text-align:center;background:#f6f4fc;padding:10px;border-radius:14px}
+@media(max-width:560px){#elevation .level>span{grid-template-columns:repeat(var(--mobile),minmax(0,1fr))}}
+.towers{display:flex;align-items:stretch;overflow-x:auto;gap:6px;padding:12px;margin:10px 0 24px;border-radius:18px;background:radial-gradient(#928bbc42 1px,transparent 1px) 0 0/14px 14px,linear-gradient(#f4f2fa calc(100% - 150px),#d4ebdd calc(100% - 150px),#c7e5d4 calc(100% - 108px),#faf9ff calc(100% - 108px));scroll-snap-type:x proximity}
+.tower{flex:0 0 clamp(190px,25vw,260px);scroll-snap-align:start;--paint:#574492;background:transparent;min-height:225px;font-size:14px;padding:12px 6px}
+.tower[data-accent=lagoon]{--paint:#14695f}
+.tower[data-accent=clay]{--paint:#98452f}
+.tower[data-accent=ocean]{--paint:#255391}
+.tower .facade{position:relative;background:color-mix(in srgb,var(--paint) 27%,white);border-color:var(--paint);box-shadow:-9px 5px color-mix(in srgb,var(--paint) 67%,white),-12px 10px 9px #36285933}
+.tower .facade:before{content:"";position:absolute;bottom:100%;left:-5px;width:100%;height:12px;transform:skewX(-40deg);background:var(--paint)}
+.tower .level b{background:var(--paint);border-bottom-color:#ffebb9}
+.tower strong{background:#fff;padding:2px 10px;border-radius:12px;color:var(--paint);max-width:100%}
+#buildingDetail details{margin-top:12px}
+#buildingDetail .actions{margin-top:12px}
+#buildingDetail summary:focus-visible{outline:3px solid var(--accent)}
+#arrangement{align-items:end}
+#arrangement select{width:100%}
+#roomInfo{width:min(95%,620px)}
+#roomInfo,#buildingDetail{overflow-wrap:anywhere}
+#roomInfo table,#buildingDetail table{min-width:0;font-size:14px}
+#review{padding:10px 0;font-weight:600}
+#plot .land{scale:1;transform-origin:center;transform:translate(-50%,-50%) scale(var(--size,1)) rotateX(54deg) rotateZ(-33deg)}
+.siteSign small{display:block;font-weight:400}
+.limit{color:#754720;background:#fff6df;padding:8px;border-radius:10px}
+@media(max-width:800px){#plot .land{--size:.82}}
+@media(max-width:700px){#plot .land{--size:.68}#plot b,#plot .land{top:45%}}
+.language{display:inline-flex;align-items:center;gap:7px;margin:0;color:#49328c;font-weight:600}
+.language select{width:auto;padding:5px 10px;background:white;color:inherit;font-size:15px}
+.languageBar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;background:#f7f6fb;padding:8px 0;gap:8px}
+.languageBar h1{font-size:clamp(22px,3vw,35px);margin:0;line-height:1.2}
+main{padding-top:4px}
+#notice{top:68px;z-index:7}
+#projects,#buildingDetail,#availability,.tower{scroll-margin-top:84px}
+#builder .language,#roomInfo .language{margin:0;position:sticky;top:0;background:white;z-index:2}
+#builder .bar:first-child{position:sticky;top:0;background:white;z-index:3;padding-bottom:4px}
+#builder .bar:first-child button{padding:6px 10px}
+#builder input,#builder select{scroll-margin-top:70px}
+.hero .intro{pointer-events:auto}
+.hero .intro p{font-size:18px}
+.hero .intro #primary{font-size:14px;background:#ffffff18;color:white;border:1px solid #ffffff60}
+[dir=ltr] #plot{left:auto;right:0}
+.hero:has(#plot[hidden]){min-height:0;padding:16px 22px;margin:0;border-radius:20px 20px 0 0}
+.hero:has(#plot[hidden]) .intro{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hero:has(#plot[hidden]) .intro p{margin:0;font-size:16px;flex:1 1 230px}
+.hero:has(#plot[hidden]) #today{display:none}
+#projects{margin-top:0;border-radius:0 0 20px 20px}
+.towers{min-height:300px}
+.tower small{line-height:1.5}
+.tower{flex-basis:clamp(215px,26vw,280px)}
+.tower strong{font-size:18px}
+.siteSign{white-space:nowrap}
+[dir=ltr] .hero .intro{letter-spacing:normal}
+[dir=ltr] nav{flex-wrap:wrap;gap:10px}
+[dir=ltr] #builder .grid label{min-width:min(160px,100%)}
+@media(max-width:700px){
+ .hero:has(#plot:not([hidden])){display:flex;flex-direction:column-reverse;align-items:center;text-align:center;padding:12px 15px 18px}
+ #plot{position:relative;height:205px}
+ #plot .land{--size:.78}
+ .hero .intro p{font-size:16px}
+ .hero .intro #today{display:none}
+ #builder .bar:first-child{gap:5px}
+ #builder .language select{padding:5px}
+}
+.projectHeading{margin-top:14px}
+.projectHeading h3{margin:0}
+.projectHeading button{font-size:14px}
+#plot:focus-visible{outline:3px solid white}
+</style><header><strong><i aria-hidden="true">◈</i>دفتر الإقامات</strong><nav><a href="#availability">الإشغال</a><a href="#inventory">الوحدات</a><a href="#ledger">الحجوزات</a><a href="#accounts">كشف المالك</a></nav><small><span id="plan"></span></small></header><main>
+<div id="demoBar" hidden>بيانات تجريبية منفصلة · أبريل ٢٠٢٦ <a href="?">العودة إلى دفتري</a></div>
+<div class="languageBar"><h1>مخطط العقارات</h1><label class="language"><select aria-label="اللغة"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select></label></div>
+<div class="hero"><div class="intro"><p class="date" id="today"></p><p id="summary"></p><button id="primary"></button></div><button id="plot" class="scene" aria-label="البداية" aria-describedby="summary" title="ابدأ بناء مشروعك" hidden><span class="land"><i class="fence"></i><i class="fence"></i><i class="fence"></i><i class="fence"></i></span><b>ابدأ</b><span class="plotLabel">البداية</span></button></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="projects" tabindex="-1" aria-labelledby="projectsTitle">
+<div class="bar"><h2 id="projectsTitle">المشاريع</h2><button id="newProject">＋ مشروع جديد</button></div>
+<div id="projectList" aria-live="polite">جارٍ تحميل المباني…</div><div id="buildingDetail" tabindex="-1" hidden></div>
+</section>
+<div id="stats" class="stats"></div>
+<dialog id="builder" aria-labelledby="stepTitle">
+<form id="planForm" novalidate>
+<div class="bar"><small id="stepCount"></small><button type="button" class="secondary" id="cancelPlan">إلغاء</button></div>
+<progress id="steps" max="4" aria-label="تقدم إنشاء المبنى"></progress>
+<h2 id="stepTitle" tabindex="-1"></h2>
+<div id="names">
+<label>اسم المشروع<input dir="auto" name="project" maxlength="40" required></label>
+<div class="actions" id="ideas"></div>
+<label>اسم المبنى<input dir="auto" name="building" maxlength="40" placeholder="مثلاً، برج النسيم" required></label>
+<div class="actions" id="buildingIdeas"></div>
+</div>
+<div id="structure" class="grid">
+<label>عدد الطوابق<select name="floors"></select></label>
+<label>وحدات في كل طابق<select name="perFloor"></select></label>
+<label>ترقيم الوحدات<select name="numbering"><option value="floor">حسب الطابق (101، 102…)</option><option value="sequence">متسلسل (1، 2، 3…)</option></select></label>
+</div>
+<div id="operation"><p>تُطبّق هذه البيانات على جميع وحدات المبنى. تأكد من شمول المستند لها.</p>
+<div class="grid" id="sharedFields"></div><div id="sharedTerms"></div></div>
+<div id="review"></div>
+<div id="elevation"></div>
+<p role="alert" id="planError"></p>
+<div class="bar"><button type="button" class="secondary" id="backPlan">السابق</button><button id="nextPlan">التالي</button></div>
+</form></dialog>
+<section id="availability" tabindex="-1"><div class="bar"><h2>خريطة الإشغال</h2><div class="actions"><button class="secondary" id="prevWeek" aria-label="الأسبوع السابق">السابق</button><button class="secondary" id="thisWeek">اليوم</button><button class="secondary" id="nextWeek" aria-label="الأسبوع التالي">التالي</button></div></div><div class="bar"><h3 class="mapTitle" id="roomScope">الوحدات اليوم</h3><button id="allRooms" class="secondary" hidden>كل الوحدات</button></div><div id="map" class="map"></div><p id="period" class="muted"></p><div class="calendar" id="calendar"></div></section><section id="inventory" lang="ar" dir="rtl"><h2>الوحدات</h2><div id="units"></div>
+<details id="addUnit"><summary>إضافة وحدة</summary>
+<form id="unitForm"><div class="grid">
+<label>اسم الوحدة<input name="title" maxlength="100" required></label>
+<label>اسم المالك أو رمزه<input name="owner" maxlength="100" required></label>
+<label>بداية التشغيل<input name="start" type="date" required></label>
+<label>النمط<select name="mode"><option value="daily">يومي</option><option value="monthly">شهري</option></select></label>
+</div><div id="initialTerms"></div>
+<button>حفظ الوحدة</button></form></details></section>
+<section id="reserve" lang="ar" dir="rtl"><h2>إقامة أو صيانة</h2><form id="bookingForm"><div class="grid"><label>الوحدة<select name="unit" required></select></label><label>اسم الضيف أو وصف الصيانة<input name="guest" maxlength="120" required></label><label>الجوال (اختياري)<input name="phone" type="tel" maxlength="32"></label><label>الوصول<input name="start" type="date" required></label><label>المغادرة<input name="end" type="date" required></label><label>التسعير<select name="rate"><option value="night">بالليلة</option><option value="week">بالأسبوع + الليالي الإضافية</option><option value="month">شهري / طويل الأجل</option><option value="maintenance">حظر صيانة</option></select></label><label id="rent" hidden>إيجار الشهر (ر.س)<input name="monthly" type="number" min=".01" max="10000000" step=".01" disabled></label><label id="customer">رمز العميل الثابت<input name="customer" maxlength="100" required></label>
+</div><div id="bookingTerms"></div>
+<p>يوم المغادرة غير مشمول. أدخل رمز العميل نفسه في إقاماته المتتابعة.</p><p id="quote" class="muted"></p><button>تأكيد الحجز</button></form></section>
+<section id="ledger" lang="ar" dir="rtl"><div class="bar"><h2>الحجوزات والتحصيل</h2><input type="search" id="search" aria-label="بحث الحجوزات" placeholder="بحث بالضيف أو الجوال أو الوحدة"></div><div id="bookings"></div></section>
+
+<section id="accounts" lang="ar" dir="rtl"><div class="bar"><h2>كشف المالك</h2>
+<button class="secondary" id="printStatement">طباعة الكشف</button></div>
+<div class="grid"><label>الوحدة<select id="fileUnit"></select></label>
+<label>شهر الكشف<input type="month" id="month"></label></div>
+<p id="noUnits">أضف وحدة لإصدار كشفها.</p>
+<div id="statement"></div>
+<div id="operations" hidden>
+<details open><summary>ترحيل أجرة الأيام المستحقة</summary>
+<form id="accrue"><p>يستحق كامل القسط أول الدورة. تُرحّل الأجرة والعمولة بحسب أيام الخدمة حتى التاريخ المحدد. راجع الحجوزات قبل الترحيل.</p>
+<div class="grid"><label>حتى يوم (شامل)<input type="date" name="date" required></label></div>
+<button>ترحيل خدمات الوحدة</button></form></details>
+<details><summary>مصروف على المالك أو صرف مستحقاته</summary><form id="cost"><div class="grid">
+<label>العملية<select name="type"><option value="expense">مصروف مدفوع عن المالك</option><option value="payout">صرف للمالك</option></select></label>
+<label>البيان<input name="memo" maxlength="140" required></label>
+<label>تاريخ السند<input name="date" type="date" required></label>
+<label>مرجع فريد<input name="ref" maxlength="80" required></label>
+<label>المبلغ بالريال<input name="amount" type="number" min=".01" step=".01" required></label>
+<label>الدفع من<select name="fund"><option value="cash">الصندوق</option><option value="bank">البنك</option></select></label></div>
+<button>تسجيل الصرف</button></form></details>
+<div id="reports">
+<details><summary>ميزان المراجعة حتى نهاية الشهر · الوحدة</summary><div id="trial"></div></details>
+<details><summary>قيود الشهر والتصحيح بالعكس</summary><p>تُعكس تسوية المقدم تلقائياً عند عكس أصل السند.</p><div id="entries"></div></details>
+<details><summary>سجل العمليات</summary><div id="audit"></div></details>
+<details><summary>إقفال الأشهر لجميع الوحدات</summary><p id="closed"></p>
+<button id="closeMonth" class="secondary">إقفال الدفتر حتى نهاية الشهر المختار</button></details>
+</div></div></section>
+<section id="unitFile" lang="ar" dir="rtl" hidden><h2>سجل أنماط الوحدة</h2><p id="fileTitle"></p><div id="timeline"></div>
+<form id="legacy" hidden><p>استكمل بيانات الوحدة القديمة للحجوزات الجديدة. تبقى شروط الحجوزات السابقة كما هي.</p>
+<label>المالك<input name="owner" maxlength="100" required></label><div id="legacyTerms"></div><button>استكمال البيانات</button></form>
+<details id="renewal" hidden><summary>تجديد التصريح اليومي</summary>
+<form id="renew"><div class="grid"><label>رقم التصريح<input name="permit" maxlength="100" required></label>
+<label>انتهاء الصلاحية<input type="date" name="expiry" required></label></div>
+<button>تحديث تصريح الحجوزات الجديدة</button></form></details>
+<div id="full" hidden>
+<details id="wizard"><summary>تحويل نمط التشغيل</summary>
+<form id="switchForm">
+<fieldset id="dates"><legend>١ · مراجعة الجدول والأرصدة</legend>
+<p id="free" class="tip"></p><p id="conflicts"></p><div id="balances"></div>
+<div class="grid"><label>نهاية النمط الحالي (غير مشمولة)<input name="end" type="date" required></label>
+<label>بداية النمط الجديد<input name="start" type="date" required></label></div>
+<p>الأيام بين التاريخين فترة تجهيز. التحويل لا يرحّل أي قيد.</p>
+<button>مراجعة شروط التحويل</button></fieldset>
+<fieldset id="checks" hidden disabled><legend id="target"></legend>
+<div id="newTerms"></div>
+<div id="carryArea"><label><input name="carry" type="checkbox"> أوافق على بقاء الأرصدة مرتبطة بحجوزات العميل نفسه</label>
+<label>أدخل رمز العميل المطابق<input name="customer" maxlength="100"></label></div>
+<label><input name="vacant" type="checkbox" required> تأكدت من خلو الوحدة فعلياً</label>
+<label><input name="handover" type="checkbox" required> تم تسليم الوحدة وإتمام إجراءات المغادرة</label>
+<label><input name="agreement" type="checkbox" required> راجعت اتفاق المالك والمعاملة الضريبية ومستند النمط الجديد</label>
+<button>تأكيد التحويل</button> <button type="button" id="back" class="secondary">رجوع</button></fieldset>
+<p role="alert" id="switchError"></p>
+</form></details><button id="undo" class="secondary">تراجع عن آخر تحويل قبل بدء النشاط</button>
+<details><summary>مقارنة تقديرية لآخر ٩٠ يوماً</summary>
+<p>تقدير قابل للتعديل استناداً إلى القيود المُرحّلة. لا يضمن ربحاً أو إشغالاً. نقارن ٩٠ ليلة بثلاثة أشهر مفترضة.</p>
+<form id="assumptions"><div class="grid">
+<label>حتى تاريخ<input name="to" type="date" required></label>
+<label>سعر الليلة<input name="night" type="number" min="0" step=".01" required></label>
+<label>ليالٍ مباعة من ٩٠<input name="sold" type="number" min="0" max="90" required></label>
+<label>إيجار الشهر<input name="monthly" type="number" min="0" step=".01" required></label>
+<label>مصروفات اليومي للفترة<input name="dailyCosts" type="number" min="0" step=".01" required></label>
+<label>مصروفات الشهري للفترة<input name="monthlyCosts" type="number" min="0" step=".01" required></label>
+<label>عمولة الإدارة %<input name="percent" type="number" min="0" max="100" step=".01" required></label>
+</div><button>حساب التقدير</button></form><div id="comparison" aria-live="polite"></div></details>
+</div></section>
+<section lang="ar" dir="rtl"><h2>النسخ الاحتياطي</h2><p>تُحفظ البيانات في هذا المتصفح على جهازك. نزّل نسخة أسبوعيًا وقبل نقل الملف أو مسح بيانات المتصفح. يحتوي الملف على بيانات الضيوف.</p><div class="actions"><button id="backup">تنزيل نسخة احتياطية</button><button class="secondary" id="restore">استرجاع نسخة</button><input id="upload" type="file" accept=".json" hidden></div><button class="secondary" id="demo">تجربة شهر التحويل ببيانات منفصلة</button></section></main>
+<dialog id="roomInfo" aria-labelledby="roomName"><h2 id="roomName" dir="auto"></h2><div id="roomContent"></div><div class="actions"><button id="roomReserve">حجز الوحدة</button><button id="roomStay" class="secondary">فتح سجل الإقامة</button><button id="roomClose" class="secondary">إغلاق</button></div></dialog><dialog id="payment" lang="ar" dir="rtl"><form id="payForm"><h2 id="payTitle"></h2><p id="balance"></p><label>المبلغ (ر.س)<input name="amount" type="number" min=".01" step=".01" required></label><label>طريقة الدفع<select name="method"><option>نقدي</option><option>مدى / شبكة</option><option>تحويل بنكي</option></select></label><label>تاريخ السند<input name="date" type="date" required></label>
+<label>مرجع سند فريد<input name="ref" maxlength="80" required></label>
+<p id="payError" role="alert"></p><button>حفظ السند</button> <button type="button" class="secondary" onclick="payment.close()">رجوع</button></form></dialog>
+<dialog id="receipt" lang="ar" dir="rtl"><h2>سند محلي</h2><p>هذا السند ليس فاتورة ضريبية.</p><div id="receiptText"></div><button onclick="window.print()">طباعة</button> <button class="secondary" onclick="receipt.close()">إغلاق</button></dialog>
+<script>
+'use strict';
+
+// Pure business rules shared by both HTML entry points and the Node tests.
+const Stays = (() => {
+  const format = 'nexora.shortstays.v1';
+  const modes = {daily: 'يومي', monthly: 'شهري'};
+  const vatTypes = {standard: 'خاضع', exempt: 'معفى', zero: 'صفري', outside: 'خارج النطاق'};
+  const funds = {cash: 'نقدي', card: 'مدى / شبكة', bank: 'تحويل بنكي'};
+  const accounts = {...funds, ar: 'ذمم العملاء', advance: 'دفعات مقدمة', deferred: 'إيجار مؤجل',
+    deposit: 'تأمينات محتجزة', owner: 'مستحق للمالك', commission: 'إيراد عمولة الإدارة'};
+  const allowed = (phase, mode) => typeof mode === 'string' && Object.hasOwn(modes, mode) &&
+    (phase === 3 || phase === (mode === 'daily' ? 1 : 2));
+  function assert(ok, message = 'بيانات غير صالحة أو نسخة غير متوافقة.') {
+    if (!ok) throw Error(message);
+  }
+  function text(value, length = 100) {
+    assert(typeof value === 'string' && value.trim() && value.length <= length, 'تحقق من الحقول النصية المطلوبة.');
+    return value.trim();
+  }
+  function amount(n, max = Number.MAX_SAFE_INTEGER) {
+    assert(Number.isSafeInteger(n) && n > 0 && n <= max, 'تحقق من المبلغ بالهللة.');
+    return n;
+  }
+  function cents(s){
+   if(s==='')return 0;
+   assert(/^(?:\d+|\d*\.\d{1,2})$/.test(s),'أدخل المبلغ بمنزلتين عشريتين كحد أقصى.');
+   const [whole,fraction='']=s.split('.');
+   const amount=Number(whole+fraction.padEnd(2,'0'));
+   assert(Number.isSafeInteger(amount),'المبلغ خارج النطاق.');
+   return amount
+  }
+  function add(a,b){
+   assert(Number.isSafeInteger(a+b),'تجاوز الإجمالي نطاق الدقة.');
+   return a+b
+  }
+  function anniversary(start,i){
+   const d=new Date(start);
+   d.setUTCMonth(d.getUTCMonth()+i+1,0);
+   d.setUTCDate(Math.min(d.getUTCDate(),Number(start.slice(-2))));
+   return d.toISOString().split('T')[0]
+  }
+  function schedule(start,end,monthly){
+   assert(validDate(start)&&validDate(end)&&start<end,'تحقق من تواريخ العقد.');
+   assert(Number.isSafeInteger(monthly)&&monthly>0&&monthly<=1e9,'أدخل إيجار الشهر حتى ١٠ ملايين ريال.');
+   const rows=[];
+   for(let date=start;date<end;){
+    assert(rows.length<1200,'الحد الأقصى للعقد ١٠٠ سنة.');
+    const next=anniversary(start,rows.length+1);
+    assert(validDate(next),'تاريخ نهاية الفترة خارج النطاق.');
+    const until=next>end?end:next, days=nights(date,until), length=nights(date,next);
+    const amount=Math.floor((monthly*days+Math.floor(length/2))/length);
+    assert(amount>0,'قيمة الفترة أقل من نصف هللة.');
+    rows.push({date,until,amount,days,length});
+    date=until
+   }
+   return rows
+  }
+  function feeFor(amount,bps){
+   return Number((BigInt(amount)*BigInt(bps)+5000n)/10000n)
+  }
+  function localDay(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+  function nights(a,b){return (Date.parse(b)-Date.parse(a))/86400000}
+  function price(u,a,b,rate,monthly){
+   if(rate==='month')return schedule(a,b,monthly).reduce((n,r)=>add(n,r.amount),0);
+   assert(u.night>0,'هذه الوحدة للعقود الشهرية فقط.');
+   const n=nights(a,b);assert(Number.isInteger(n)&&n>0,'اختر مغادرة بعد الوصول.');assert(n<30,'هذه النسخة للإقامات حتى 29 ليلة. للإقامات الأطول اختر التسعير الشهري.');if(rate==='week'){assert(u.week>0,'حدد سعرًا أسبوعيًا للوحدة عند إضافتها أو اختر التسعير الليلي.');return Math.floor(n/7)*u.week+(n%7)*u.night}return n*u.night}
+  const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  function referenceKey(origin,value){
+   const normalized=value.normalize('NFKC').replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16))
+    .replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069]/gu,'').toUpperCase();
+   assert(normalized.length,'أدخل مرجعًا صالحًا.');
+   return origin+'|'+normalized
+  }
+  const shift = (date, n) => new Date(Date.parse(date) + n * 86400000).toISOString().slice(0, 10);
+  const monthOf = date => date.slice(0, 7);
+  const inside = (p, date) => p.start <= date && (!p.end || date < p.end);
+  const periodAt = (db, unit, date) => db.periods.find(p => p.unit === unit && inside(p, date));
+  const current = (db, unit) => db.periods.find(p => p.unit === unit && !p.end);
+  const unitById = (db, id) => db.units.find(u => u.id === id);
+  const stayById = (db, id) => db.bookings.find(b => b.id === id);
+  const isBlock = b => b.rate === 'maintenance';
+  const stays = (db, unit) => db.bookings.filter(b => b.unit === unit);
+  function calendarFree(db, unit, from) {
+    let date = from;
+    for (const b of stays(db, unit).sort((a,b) => a.start.localeCompare(b.start))) {
+      if (inside(b, date)) date = b.end;
+    }
+    return date;
+  }
+  function cycles(b) {
+    if (b.rate === 'month') return schedule(b.start, b.end, b.monthly);
+    const days = nights(b.start, b.end);
+    return [{date: b.start, until: b.end, days, length: days, amount: b.total}];
+  }
+  // Round cumulative entitlement within the rental cycle. Daily deltas sum exactly
+  // to the signed price and fee, including a partial final cycle.
+  function earned(b, row, days) {
+    if (b.rate === 'night') return days * b.night;
+    const prorate = (total, n, length) => Math.floor((total * n + Math.floor(length / 2)) / length);
+    if (b.rate === 'week') {
+      const weeks = Math.floor(row.days / 7);
+      if (days >= weeks * 7) return weeks * b.week + (days - weeks * 7) * b.night;
+      return Math.floor(days / 7) * b.week + prorate(b.week, days % 7, 7);
+    }
+    return prorate(b.monthly, days, row.length);
+  }
+
+  function blank() {
+    return {format, version: 2, buildings: [], units: [], periods: [], bookings: [], events: [], journal: [], closed: ''};
+  }
+  function freeze(x) {
+    if (x && typeof x === 'object' && !Object.isFrozen(x)) {
+      for (const v of Object.values(x)) freeze(v);
+      Object.freeze(x);
+    }
+    return x;
+  }
+  // A single event is the request and its audit record. All journal lines are
+  // persisted. Materialized calendars and booking state are rebuilt on restore.
+  function backup(db) {
+    return JSON.stringify({format, version: 2, events: db.events, journal: db.journal});
+  }
+  function trial(entries, to = '9999-12-31') {
+    const balances = Object.fromEntries(Object.keys(accounts).map(k => [k, 0]));
+    for (const j of entries) if (j.date <= to) {
+      for (const l of j.lines) balances[l.account] = add(balances[l.account], l.debit - l.credit);
+    }
+    return balances;
+  }
+  const journalFor = (db, booking) => db.journal.filter(j => j.booking === booking);
+  function balance(db, booking, to) {
+    const t = trial(journalFor(db, booking), to);
+    return {due: t.ar, held: 0-t.deposit, prepaid: 0-t.advance, deferred: 0-t.deferred,
+      paid: add(add(t.cash, t.card), t.bank) + t.deposit};
+  }
+  function outstanding(db, unit) {
+    return stays(db, unit).filter(b => !isBlock(b)).map(b => ({booking: b.id, customer: b.customer,
+      ...balance(db, b.id), unposted: b.through < shift(b.end, -1)}))
+      .filter(r => r.due || r.held || r.prepaid || r.deferred || r.unposted);
+  }
+  function validateTerms(c, mode, start) {
+    assert(typeof c.vat === 'string' && Object.hasOwn(vatTypes, c.vat), 'اختر المعاملة الضريبية صراحة.');
+    if (mode === 'daily') {
+      assert(validDate(c.expiry) && c.expiry >= start, 'تحقق من صلاحية التصريح اليومي.');
+      return {permit: text(c.permit), expiry: c.expiry, vat: c.vat};
+    }
+    assert(c.unregistered === undefined || typeof c.unregistered === 'boolean');
+    assert(c.unregistered === true ? !c.ejar : !!c.ejar, 'أدخل مرجع إيجار أو أقرّ بأنه غير مسجل.');
+    return {ejar: c.unregistered ? '' : text(c.ejar), unregistered: !!c.unregistered, vat: c.vat};
+  }
+  function openPeriod(db, c, unit, legacy = false) {
+    const {mode, start} = c;
+    assert(validDate(start) && typeof mode === 'string' && Object.hasOwn(modes, mode));
+    assert(!db.periods.some(p => p.unit === unit && (!p.end || p.end > start)), 'تداخل فترات التشغيل.');
+    assert(Number.isInteger(c.bps) && c.bps >= 0 && c.bps <= 10000, 'تحقق من نسبة الإدارة.');
+    const terms = legacy ? {} : validateTerms(c, mode, start);
+    const night = mode === 'daily' ? amount(c.night, 1e8) : 0;
+    const week = night && c.week ? amount(c.week, 7e8) : 0;
+    db.periods.push({id: c.id, unit, start, end: null, mode, night, week, bps: c.bps, ...terms});
+  }
+  function occupy(db, c, legacy = false) {
+    const {unit, start, end, rate} = c;
+    const period = periodAt(db, unit, start);
+    assert(validDate(start) && validDate(end) && start < end, 'تحقق من تاريخ البداية والمغادرة.');
+    assert(period && (!period.end || end <= period.end), 'يجب أن تقع الإقامة داخل فترة تشغيل واحدة.');
+    assert(!stays(db, unit).some(b => start < b.end && b.start < end), 'تعارض مع حجز أو صيانة في الجدول.');
+    const b = {id: c.id, unit, period: period.id, mode: period.mode, start, end, rate, guest: text(c.guest, 120)};
+    if (isBlock(b)) {
+      db.bookings.push({...b, status: 'maintenance', phone: '', total: 0});
+      return;
+    }
+    assert(period.mode === 'monthly' ? rate === 'month' : ['night','week'].includes(rate), 'التسعير لا يطابق نمط الفترة.');
+    assert(typeof c.phone === 'string' && c.phone.length <= 32);
+    const terms = legacy ? {vat: 'unknown'} : validateTerms({...c, permit: period.permit, expiry: period.expiry}, period.mode, shift(end, -1));
+    // Carried claims never migrate to another guest or contract.
+    const carried = db.events.find(e => e.id === period.id && e.type === 'switch')?.balances || [];
+    for (const r of carried) {
+      const t = balance(db,r.booking);
+      assert(r.customer === c.customer || !(t.due || t.held || t.prepaid || t.deferred),
+        'سوِّ الرصيد المحمول قبل تغيير العميل.');
+    }
+    const total = price(period, start, end, rate, c.monthly);
+    db.bookings.push({...b, ...terms, customer: text(c.customer), phone: c.phone, bps: period.bps,
+      night: period.night, week: period.week, monthly: c.monthly || 0, total,
+      status: legacy ? c.status : 'booked', through: shift(start, -1), extension: c.extension || ''});
+  }
+
+  function openDate(db, date) {
+    assert(validDate(date) && monthOf(date) > db.closed, 'التاريخ غير صالح أو الشهر مقفل. صحّح في شهر مفتوح.');
+  }
+
+  function posting(db, event, today) {
+    let sequence = 0;
+    function post(kind, subject, date, lines, extra = {}) {
+      openDate(db, date);
+      assert(date <= today, 'لا يمكن ترحيل حركة مستقبلية.');
+      let net = 0;
+      assert(lines.length >= 2);
+      for (const l of lines) {
+        assert(Object.hasOwn(accounts, l.account) && (l.debit === 0 || l.credit === 0));
+        amount(l.debit || l.credit);
+        net = add(net, l.debit - l.credit);
+      }
+      assert(net === 0, 'القيد غير متوازن.');
+      db.journal.push({id: event.id + ':' + ++sequence, date, kind, unit: subject.unit,
+        period: subject.period, booking: subject.customer ? subject.id : null,
+        customer: subject.customer || null, lines, ...extra});
+    }
+    function pair(dr, cr, n) {
+      return [{account: dr, debit: n, credit: 0}, {account: cr, debit: 0, credit: n}];
+    }
+    // Receipts and invoices can arrive in either order. Allocate only when BOTH
+    // exist, at the later date. A reversal can release an earlier allocation.
+    function settle(b) {
+      const rows = journalFor(db, b.id).sort((a, b) => a.date.localeCompare(b.date));
+      let ar = 0, advance = 0, deposits = 0, deferred = 0, received = 0;
+      for (const [i, j] of rows.entries()) {
+        for (const line of j.lines) {
+          const n = line.debit - line.credit;
+          if (line.account === 'ar') ar = add(ar, n);
+          if (line.account === 'advance') advance = add(advance, -n);
+          if (line.account === 'deposit') {
+            deposits = add(deposits,-n);
+            received = add(received,n);
+          }
+          if (line.account === 'deferred') deferred = add(deferred,-n);
+          if (Object.hasOwn(funds,line.account)) received = add(received,n);
+        }
+        if (rows[i+1]?.date === j.date) continue;
+        assert(deposits >= 0, 'الرصيد المحتجز لهذا العميل والحجز غير كافٍ.');
+        assert(deferred >= 0, 'اعكس الخدمة المرتبطة أولاً.');
+        assert(received >= 0 && received <= b.total, 'تحقق من رصيد العقد في تاريخ السند.');
+        const used = Math.min(ar, advance);
+        if (used) {
+          post('apply', b, j.date, used > 0 ? pair('advance','ar',used) : pair('ar','advance',-used));
+          ar -= used;
+          advance -= used;
+        }
+        assert(ar >= 0 && advance >= 0);
+      }
+    }
+    function accrue(b, until) {
+      assert(validDate(until) && until <= today, 'حدّد تاريخ خدمة حتى اليوم.');
+      const last = until < b.end ? until : shift(b.end, -1);
+      if (last <= b.through) return;
+      for (const row of cycles(b)) {
+        if (row.date > last) break;
+        if (row.date > b.through) post('bill', b, row.date, pair('ar','deferred',row.amount));
+        for (let i = Math.max(0, nights(row.date, b.through) + 1); i < row.days; i++) {
+          const date = shift(row.date, i);
+          if (date > last) break;
+          const start = earned(b, row, i), end = earned(b, row, i+1);
+          const fee = feeFor(end, b.bps) - feeFor(start, b.bps);
+          if (end > start) post('service', b, date, [
+            ...pair('deferred','owner',end-start), ...(fee ? pair('owner','commission',fee) : [])
+          ], {service: date});
+        }
+      }
+      b.through = last;
+      settle(b);
+    }
+    function cash(b, c) {
+      const n = amount(c.amount), fund = c.fund;
+      const receipt = {ref:c.ref || c.id};
+      assert(typeof fund === 'string' && Object.hasOwn(funds, fund));
+      if (c.type === 'rent') {
+        assert(n <= b.total - balance(db, b.id).paid, 'المبلغ يتجاوز متبقي العقد.');
+        post('rent', b, c.date, pair(fund,'advance',n),receipt);
+      } else if (c.type === 'deposit') {
+        post('deposit', b, c.date, pair(fund,'deposit',n),receipt);
+      } else {
+        post('refund', b, c.date, pair('deposit',fund,n),receipt);
+      }
+      settle(b);
+    }
+    function ownerCash(c) {
+      const p = periodAt(db, c.unit, c.date);
+      assert(p && typeof c.fund === 'string' && Object.hasOwn(funds, c.fund), 'اختر فترة تشغيل وحساب دفع.');
+      text(c.memo, 140);
+      const n = amount(c.amount);
+      if (c.type === 'payout') {
+        const t = trial(db.journal.filter(j => j.unit === c.unit), c.date);
+        assert(n <= -t.owner, 'المبلغ يتجاوز مستحق المالك.');
+      }
+      post(c.type, {unit: c.unit, period: p.id}, c.date, pair('owner',c.fund,n), {memo:c.memo,ref:c.ref});
+    }
+    function reverse(c) {
+      const j = db.journal.find(k => k.id === c.target);
+      assert(j && j.unit === c.unit && !j.reversalOf && j.kind !== 'apply' && j.date <= c.date,
+        'اختر قيداً أصلياً وتاريخاً لا يسبق القيد.');
+      assert(!db.journal.some(k => k.reversalOf === j.id), 'تم عكس هذا القيد سابقاً.');
+      const b = stayById(db, j.booking);
+      if (j.kind === 'bill') {
+        const row = cycles(b).find(r => r.date === j.date);
+        const reversed = new Set(db.journal.filter(k => k.date <= c.date).map(k => k.reversalOf));
+        assert(b.through >= shift(row.until,-1) && !journalFor(db,b.id).some(k =>
+          k.kind === 'service' && k.date >= row.date && k.date < row.until && !reversed.has(k.id)),
+          'أكمل دورة الإيجار واعكس خدماتها قبل عكس الاستحقاق.');
+      }
+      const subject = b || {unit: j.unit, period: j.period};
+      post('reverse', subject, c.date, j.lines.map(l => ({account:l.account, debit:l.credit, credit:l.debit})),
+        {reversalOf:j.id, memo:text(c.memo,140)});
+      if (b) settle(b);
+    }
+    return {cash, ownerCash, reverse, accrue};
+  }
+
+  function switchUnit(db, c, today) {
+    const p = current(db, c.unit);
+    assert(p.id === c.previous && c.mode !== p.mode, 'تغيرت فترة التشغيل. راجع الوحدة مجدداً.');
+    openDate(db, c.end);
+    openDate(db, c.start);
+    assert(p.start < c.end && c.end <= c.start && c.end <= today, 'تحقق من نهاية النمط وتاريخ التسليم.');
+    assert(c.vacant === true && c.handover === true && c.agreement === true,
+      'أكّد الإخلاء والتسليم واتفاق المالك.');
+    assert(!stays(db, c.unit).some(b => b.end > c.end || b.status === 'in'),
+      'يوجد إشغال أو حجز مستقبلي أو صيانة. سجّل المغادرة وراجع التقويم.');
+    const open = outstanding(db, c.unit);
+    assert(!open.some(r => r.unposted), 'رحّل أيام الخدمة المتبقية قبل التحويل.');
+    assert(open.length === 0 || (c.carry === true && open.every(r => r.customer === c.customer)),
+      'سوِّ الأرصدة أو أكّد ترحيلها لنفس رمز العميل.');
+    assert(!db.journal.some(j => j.period === p.id && !j.booking && j.date >= c.end),
+      'يوجد مصروف أو صرف مالك بعد نهاية الفترة المقترحة.');
+    p.end = c.end;
+    openPeriod(db, c, c.unit);
+    c.balances = open;
+  }
+  function undo(db, c) {
+    const p = current(db, c.unit);
+    const original = db.events.find(e => e.id === p.id && e.type === 'switch');
+    assert(original && c.target === p.id, 'اختر آخر تحويل فقط.');
+    openDate(db, original.end);
+    const later = db.events.slice(db.events.indexOf(original) + 1);
+    assert(!db.bookings.some(b => b.period === p.id) && !db.journal.some(j => j.period === p.id) &&
+      !later.some(e => e.unit === c.unit && (e.previous === p.id || e.date >= p.start || e.type === 'renew')),
+      'بدأ النشاط. استخدم تحويلاً جديداً.');
+    db.periods.splice(db.periods.indexOf(p), 1);
+    db.periods.find(k => k.id === original.previous).end = null;
+  }
+
+  // Read the original v1 short-stay format once. Missing regulatory data stays
+  // explicitly unknown. The original bookings, receipts and identifiers survive.
+  function importDaily(db, source, writer) {
+    assert(!db.events.length && source.format === format && source.version === 1 &&
+      Array.isArray(source.units) && Array.isArray(source.bookings) && !source.costs?.length);
+    const ids = new Set();
+    function unique(id) {
+      assert(validId(id) && !ids.has(id));
+      ids.add(id);
+    }
+    for (const u of source.units) {
+      unique(u.id);
+      assert(typeof u.dirty === 'boolean' && u.week >= 0 && Number.isSafeInteger(u.week));
+      db.units.push({id:u.id, title:text(u.title), dirty:u.dirty, owner:u.owner ? text(u.owner) : 'غير محدد'});
+      const start = source.bookings.filter(b => b.unit === u.id).map(b => b.start).sort()[0] || '1970-01-01';
+      openPeriod(db, {...u,start,mode:'daily',bps:u.bps ?? 0}, u.id, true);
+    }
+    for (const b of source.bookings) {
+      unique(b.id);
+      assert(['night','week'].includes(b.rate) && ['booked','in','out'].includes(b.status) && Array.isArray(b.payments));
+      assert(b.status !== 'in' || !stays(db,b.unit).some(k => k.status === 'in'));
+      occupy(db, {...b,customer:b.id}, true);
+      const stay = stayById(db,b.id);
+      assert(stay.total === b.total);
+      for (const p of b.payments) {
+        unique(p.id);
+        const fund = Object.keys(funds).find(k => funds[k] === p.method);
+        writer.cash(stay,{id:p.id,amount:p.amount,date:p.date,type:'rent',fund});
+      }
+    }
+  }
+  function layout(floors, perFloor, numbering='floor') {
+    assert(['floor','sequence'].includes(numbering), 'اختر طريقة ترقيم الوحدات.');
+    assert(Number.isInteger(floors) && floors >= 2 && floors <= 10, 'اختر من طابقين إلى 10 طوابق.');
+    assert(Number.isInteger(perFloor) && perFloor >= 1 && perFloor <= 12, 'اختر من 1 إلى 12 وحدة في الطابق.');
+    return Array.from({length:floors}, (_,i) =>
+      Array.from({length:perFloor}, (_,j) => (numbering==='floor' ? (i+1)*100 : i*perFloor)+j+1));
+  }
+
+  const maxBuildings = 20;
+  function checkNames(db, project, building, existing) {
+    assert(project === text(project,40) && building === text(building,40) && typeof existing === 'boolean');
+    const group = db.events.filter(e => e.type === 'building' && e.project === project);
+    assert(existing ? group.length : !group.length, existing ? 'المشروع غير موجود.' : 'اسم المشروع مستخدم. اختر اسماً آخر.');
+    assert(group.length < maxBuildings, 'بلغ المشروع الحد الأقصى وهو 20 مبنى.');
+    assert(!group.some(e => e.building === building), 'اسم المبنى مستخدم في هذا المشروع.');
+  }
+
+  // Replay a single immutable plan. Derive room and period IDs identically on restore.
+  function addBuilding(db, c, phase) {
+    checkNames(db,c.project,c.building,c.existing);
+    openDate(db,c.start);
+    assert(allowed(phase,c.mode), 'النمط مقفل في هذه الباقة.');
+    const {id,project,building,floors,perFloor} = c;
+    db.buildings.push({id,project,building,floors,perFloor,numbering:c.numbering || 'floor',accent:'iris'});
+    for (const number of layout(floors,perFloor,c.numbering).flat()) {
+      const id = c.id+'-'+number;
+      const title = c.project+' · '+c.building+' · '+number;
+      assert(validId(id) && !unitById(db,id) && !stayById(db,id) && !db.events.some(e=>e.id===id));
+      assert(!db.units.some(u=>u.title===title), 'اسم الوحدة مستخدم: '+title);
+      db.units.push({id,title,owner:text(c.owner),dirty:false,buildingId:c.id,number});
+      openPeriod(db,{...c,id},id);
+    }
+  }
+
+  const validId = id => typeof id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(id);
+  function apply(db, c, phase, today) {
+    const {type, id, unit} = c;
+    assert(validId(id) && validDate(today) && !db.events.some(e => e.id === id) && !unitById(db,id) && !stayById(db,id), 'مرجع مكرر أو غير صالح.');
+    const u = unitById(db, unit);
+    const b = stayById(db, c.booking);
+    const writer = posting(db, c, today);
+    if (!['unit','building','arrange','import','close'].includes(type)) assert(u, 'الوحدة غير موجودة.');
+    if (['rent','deposit','refund','arrive','leave','extend'].includes(type)) {
+      assert(b && b.unit === unit && !isBlock(b) && allowed(phase,b.mode));
+    }
+    if (['rent','refund','deposit','payout','expense'].includes(type)) {
+      const ref = referenceKey('voucher',text(c.ref,80));
+      assert(!db.journal.some(j => j.ref && referenceKey('voucher',j.ref) === ref), 'مرجع السند مكرر.');
+    }
+    switch (type) {
+      case 'import':
+        assert(allowed(phase, 'daily'));
+        importDaily(db, c.source, writer);
+        break;
+      case 'arrange': {
+        const target = db.buildings.find(b=>b.id===c.buildingId);
+        assert(target && ['iris','lagoon','clay','ocean'].includes(c.accent));
+        const group = db.buildings.filter(b=>b.project===target.project);
+        assert(Number.isInteger(c.position) && c.position>=0 && c.position<group.length);
+        group.splice(group.indexOf(target),1);
+        group.splice(c.position,0,{...target,accent:c.accent});
+        let index = 0;
+        db.buildings = db.buildings.map(b=>b.project===target.project ? group[index++] : b);
+        break;
+      }
+      case 'building':
+        addBuilding(db,c,phase);
+        break;
+      case 'unit':
+        openDate(db, c.start);
+        assert(!db.units.some(k => k.title === text(c.title)), 'اسم الوحدة مستخدم.');
+        assert(allowed(phase,c.mode), 'النمط مقفل في هذه الباقة.');
+        db.units.push({id, title:text(c.title), owner:text(c.owner), dirty:false});
+        openPeriod(db, c, id);
+        break;
+      case 'renew': {
+        const p = current(db,unit);
+        assert(allowed(phase,p.mode) && p.mode === 'daily' && p.permit && c.expiry > p.expiry,
+          'أدخل تاريخ انتهاء أحدث للتصريح.');
+        Object.assign(p, validateTerms({...c,vat:p.vat},p.mode,today));
+        break;
+      }
+      case 'terms': {
+        const p = current(db,unit);
+        assert(!p.permit && p.mode === 'daily' && allowed(phase,p.mode));
+        Object.assign(p, validateTerms(c,'daily',today));
+        u.owner = text(c.owner);
+        assert(Number.isInteger(c.bps) && c.bps >= 0 && c.bps <= 10000);
+        p.bps = c.bps;
+        break;
+      }
+      case 'book':
+      case 'extend': {
+        const p = periodAt(db,unit,c.start);
+        assert(p && allowed(phase,p.mode), 'اختر فترة تشغيل ضمن الباقة.');
+        openDate(db,c.start);
+        if (type === 'extend') {
+          assert(b && b.end === c.start && b.period === p.id && b.status !== 'out', 'تعذر تمديد هذه الإقامة.');
+          occupy(db, {...b, id, start:b.end, end:c.end, extension:b.id});
+        } else {
+          occupy(db,c);
+        }
+        break;
+      }
+      case 'arrive':
+        assert(b.status === 'booked' && inside(b,today) && !u.dirty && !stays(db,unit).some(k => k.status === 'in'),
+          'تحقق من تاريخ الوصول ومغادرة الضيف السابق والتنظيف.');
+        b.status = 'in';
+        break;
+      case 'leave':
+        assert(b.status === 'in', 'لا توجد إقامة نشطة.');
+        b.status = 'out';
+        u.dirty = true;
+        break;
+      case 'clean': u.dirty = false; break;
+      case 'accrue':
+        for (const stay of stays(db,unit)) if (!isBlock(stay)) writer.accrue(stay,c.date);
+        break;
+      case 'rent': case 'deposit': case 'refund': writer.cash(b,c); break;
+      case 'expense': case 'payout': writer.ownerCash(c); break;
+      case 'reverse': writer.reverse(c); break;
+      case 'switch':
+      case 'undo':
+        assert(phase === 3, 'التحويل متاح في الباقة الكاملة فقط.');
+        if (type === 'switch') switchUnit(db,c,today);
+        else undo(db,c);
+        break;
+      case 'close':
+        assert(typeof c.month === 'string' && validDate(c.month + '-01') && c.month > db.closed && c.month < monthOf(today), 'اختر شهراً منتهياً ومفتوحاً.');
+        assert(!db.bookings.some(k => !isBlock(k) && k.through < shift(k.end,-1) && monthOf(shift(k.through,1)) <= c.month),
+          'رحّل خدمات الشهر لكل الوحدات قبل الإقفال.');
+        db.closed = c.month;
+        break;
+      default: throw Error('عملية غير معروفة.');
+    }
+    db.events.push({...c, recorded:today});
+  }
+
+  function run(db, request, phase = 3, today = localDay()) {
+    assert(!Object.hasOwn(request,'recorded') && !Object.hasOwn(request,'balances'));
+    const prior = db.events.find(e => e.id === request.id);
+    if (prior) {
+      const {recorded, balances, ...original} = prior;
+      assert(Object.keys(original).length === Object.keys(request).length &&
+        Object.keys(original).every(k => JSON.stringify(original[k]) === JSON.stringify(request[k])), 'مرجع الطلب مستخدم لعملية أخرى.');
+      return db;
+    }
+    const next = {...db, buildings:[...db.buildings], units:structuredClone(db.units), periods:structuredClone(db.periods),
+      bookings:structuredClone(db.bookings), events:[...db.events], journal:[...db.journal]};
+    apply(next, structuredClone(request), phase, today);
+    trial(next.journal);
+    return freeze(next);
+  }
+  function restore(raw, phase = 3, today = localDay()) {
+    const source = JSON.parse(raw);
+    const db = blank();
+    if (source.version === 1) {
+      return run(db, {id:'migration-v1',type:'import',source}, phase, today);
+    }
+    assert(source.format === format && source.version === 2 && Array.isArray(source.events) && Array.isArray(source.journal));
+    for (const e of source.events) {
+      assert(e.recorded <= today, 'تاريخ التسجيل في المستقبل. تحقق من ساعة الجهاز.');
+      apply(db, structuredClone(e), phase, e.recorded);
+    }
+    // Replay checks every invariant, including links, historical rates and
+    // deterministic line amounts. Never silently repair a damaged journal.
+    assert(backup(db) === JSON.stringify(source), 'النسخة لا تطابق القيود أو سجل العمليات.');
+    trial(source.journal);
+    db.journal = source.journal;
+    return freeze(db);
+  }
+
+  function summarize(db, unit, start, end) {
+    const rows = db.periods.filter(p => p.unit === unit && p.start < end && (!p.end || p.end > start))
+      .map(p => ({period:p.id, mode:p.mode, start:p.start < start ? start : p.start,
+        end:!p.end || p.end > end ? end : p.end, occupied:0, rent:0, commission:0, expense:0, net:0}));
+    const result = {rows, occupied:0, vacant:0, turnover:0, rent:0, commission:0, expense:0,
+      collected:0, payout:0, net:0, proration:[]};
+    const byId = new Map(rows.map(r => [r.period,r]));
+    for (let d = start; d < end; d = shift(d,1)) {
+      const p = periodAt(db,unit,d);
+      const b = stays(db,unit).find(k => inside(k,d));
+      if (!p || (b && isBlock(b))) result.turnover++;
+      else if (!b) result.vacant++;
+      else {
+        result.occupied++;
+        byId.get(p.id).occupied++;
+      }
+    }
+    for (const b of stays(db,unit).filter(b => b.rate === 'month' && b.start < end && b.end > start)) {
+      for (const row of cycles(b).filter(r => r.date < end && r.until > start)) {
+        const a = row.date < start ? start : row.date, z = row.until > end ? end : row.until;
+        result.proration.push({start:a, end:z, days:nights(a,z), length:row.length, monthly:b.monthly});
+      }
+    }
+    const entries = db.journal.filter(j => j.unit === unit && j.date < end);
+    const original = new Map(entries.map(j => [j.id,j]));
+    const opening = trial(entries,shift(start,-1)), closing = trial(entries);
+    result.opening = 0-opening.owner;
+    result.closing = 0-closing.owner;
+    result.due = closing.ar;
+    result.held = 0-closing.deposit;
+    result.deferred = 0-closing.deferred - closing.advance;
+    for (const j of entries) {
+      if (j.date < start) continue;
+      const source = j.reversalOf ? original.get(j.reversalOf) : j;
+      const n = source.lines[0].debit * (j.reversalOf ? -1 : 1);
+      if (source.kind === 'rent') result.collected = add(result.collected, n);
+      if (source.kind === 'payout') result.payout = add(result.payout, n);
+      if (!['service','expense'].includes(source.kind)) continue;
+      if (!byId.has(j.period)) {
+        // An open-month correction can belong to an earlier mode.
+        const p = db.periods.find(p => p.id === j.period);
+        const r = {period:p.id, mode:p.mode, correction:true, occupied:0, rent:0, commission:0, expense:0, net:0};
+        rows.push(r);
+        byId.set(p.id,r);
+      }
+      const row = byId.get(j.period);
+      if (source.kind === 'expense') row.expense = add(row.expense,n);
+      else {
+        row.rent = add(row.rent,n);
+        row.commission = add(row.commission,-trial([j]).commission);
+      }
+    }
+    for (const row of rows) {
+      row.net = row.rent - row.commission - row.expense;
+      for (const key of ['rent','commission','expense','net']) result[key] = add(result[key],row[key]);
+    }
+    assert(result.opening + result.net - result.payout === result.closing, 'كشف المالك غير مطابق.');
+    return result;
+  }
+  function statement(db, unit, month) {
+    const start = month + '-01';
+    assert(unitById(db,unit) && validDate(start), 'اختر الوحدة والشهر.');
+    return {month, unit:unitById(db,unit).title, owner:unitById(db,unit).owner,
+      ...summarize(db,unit,start,anniversary(start,1))};
+  }
+  function compare(db, unit, to, assumptions, phase = 3) {
+    assert(phase === 3 && validDate(to) && to <= localDay() && unitById(db,unit));
+    const {night, nightsSold, monthly, dailyCosts, monthlyCosts, bps} = assumptions;
+    for (const n of [night,monthly,dailyCosts,monthlyCosts,nightsSold,bps]) assert(Number.isSafeInteger(n) && n >= 0 && n <= 1e9);
+    assert(nightsSold <= 90 && bps <= 10000);
+    const start = shift(to,-89);
+    const history = summarize(db,unit,start,shift(to,1));
+    const daily = night * nightsSold, rent = monthly * 3;
+    return {start, to, history, daily:daily-feeFor(daily,bps)-dailyCosts,
+      monthly:rent-feeFor(rent,bps)-monthlyCosts};
+  }
+
+  return {maxBuildings, layout, checkNames, format, modes, vatTypes, funds, accounts, allowed, assert, cents, add, price, schedule,
+    cycles, feeFor, localDay, nights, shift, anniversary, monthOf, periodAt, current, calendarFree,
+    isBlock, outstanding, trial, balance, statement, compare, blank, run, restore, backup};
+})();
+if (typeof module !== 'undefined') module.exports = Stays;
+</script>
+<script>
+'use strict';
+
+// The demo follows exactly the same commands as the front desk.
+function aprilDemo(ledger) {
+  const unit = 'suite-12';
+  const agreement = {vat:'exempt', bps:2000};
+  const guest = {unit, phone:'', vat:'exempt'};
+  const tenant = {...guest, ejar:'DEMO-42', guest:'مستأجر تجريبي', customer:'tenant'};
+  const requests = [
+    {id:unit, type:'unit', title:'جناح ١٢', owner:'مالك تجريبي', start:'2026-04-01',
+      mode:'daily', permit:'DEMO-12', expiry:'2026-12-31', night:30000, ...agreement},
+    {id:'daily', type:'book', ...guest, guest:'ضيف تجريبي', customer:'guest',
+      start:'2026-04-01', end:'2026-04-11', rate:'night'},
+    {id:'receipt-1', type:'rent', unit, booking:'daily', ref:'D-1', date:'2026-04-01', amount:300000, fund:'cash'},
+    {id:'earn-1', type:'accrue', unit, date:'2026-04-14'},
+    {id:'switch', type:'switch', unit, previous:unit, end:'2026-04-15', start:'2026-04-16', mode:'monthly',
+      agreement:true, vacant:true, handover:true, ejar:tenant.ejar, ...agreement},
+    {id:'monthly', type:'book', ...tenant, start:'2026-04-16', end:'2026-05-16', rate:'month', monthly:450000},
+    {id:'receipt-2', type:'rent', unit, booking:'monthly', ref:'M-1', date:'2026-04-16', fund:'bank', amount:450000},
+    {id:'earn-2', type:'accrue', unit, date:'2026-04-30'}
+  ];
+  return requests.reduce((db,c) => ledger.run(db,c,3,'2026-04-30'), ledger.blank());
+}
+if (typeof module !== 'undefined') module.exports = aprilDemo;
+</script>
+<script>
+'use strict';
+
+// Only application labels go through the dictionary. Ledger data stays verbatim.
+const Language = (() => {
+  const preference = Stays.format+'.language';
+  let english = false;
+  try { english = localStorage.getItem(preference)==='en'; } catch { /* Read-only storage */ }
+  const strings = {
+    'دفتر الإقامات':'Stays Ledger','الإشغال':'Occupancy','الوحدات':'Units','الحجوزات':'Bookings','كشف المالك':'Owner statement',
+    'تثبيت التطبيق':'Install app','يومي · الشهري مقفل':'Daily only','شهري فقط':'Monthly only','الباقة الكاملة':'Full plan',
+    'بيانات تجريبية منفصلة · أبريل ٢٠٢٦':'Sample data · April 2026','العودة إلى دفتري':'Back to my ledger',
+    'مخطط العقارات':'Property map','البداية':'The beginning','ابدأ':'Start','ابدأ بناء مشروعك':'Create your first building',
+    '＋ إضافة مبنى':'＋ Add building','المشاريع':'Projects','＋ مشروع جديد':'＋ New project','جارٍ تحميل المباني…':'Loading buildings…',
+    'البداية الجديدة':'New beginning','المشروع الجديد':'New project','إضافة مبنى إلى':'Add a building to',
+    'بلغ المشروع الحد الأقصى وهو 20 مبنى.':'This project has reached the limit of 20 buildings.',
+    'إلغاء':'Cancel','السابق':'Back','التالي':'Next','تقدم إنشاء المبنى':'Building setup progress',
+    'اسم المشروع':'Project name','اسم المبنى':'Building name','مثلاً، برج النسيم':'For example, Palm Tower',
+    'عدد الطوابق':'Floors','وحدات في كل طابق':'Units per floor','ترقيم الوحدات':'Unit numbering',
+    'حسب الطابق (101، 102…)':'By floor (101, 102…)','متسلسل (1، 2، 3…)':'Sequential (1, 2, 3…)',
+    'تُطبّق هذه البيانات على جميع وحدات المبنى. تأكد من شمول المستند لها.':'These terms apply to every unit. Check that the document covers them all.',
+    'اسم المالك أو رمزه':'Owner name or code','بداية التشغيل':'Operating start date','النمط':'Rental type',
+    'يومي':'Daily','شهري':'Monthly','عمولة الإدارة %':'Management fee (%)','مرجع عقد إيجار':'Ejar contract reference',
+    'رقم التصريح اليومي':'Daily rental permit number','صلاحية التصريح حتى':'Permit expiry date',
+    'الليلة (ر.س)':'Nightly rate (SAR)','الأسبوع (اختياري)':'Weekly rate (optional)',
+    'معاملة ضريبة القيمة المضافة':'VAT treatment','اختر صراحةً':'Select a treatment',
+    'خاضع':'Standard','معفى':'Exempt','صفري':'Zero-rated','خارج النطاق':'Out of scope','غير مسجل في إيجار':'Unregistered in Ejar',
+    'اختر اسماً':'Choose names','صمّم المبنى':'Building layout','بيانات التشغيل':'Operating details','راجع المبنى':'Review building',
+    'إنشاء المبنى':'Create building','جارٍ الحفظ…':'Saving…','المالك':'Owner',
+    'الوحدات الشاغرة':'Vacant units','الصيانة':'Maintenance','الوحدة':'Unit','التسجيل':'Recorded','العملية':'Event','التفاصيل':'Details',
+    'بنفسجي':'Violet','فيروزي':'Teal','طيني':'Clay','أزرق':'Blue','الموضع':'Position',
+    'سجل المبنى':'Building history','سجل الوحدة':'Unit history','العودة إلى المخطط':'Back to map',
+    'ترتيب المبنى من اليمين':'Building position from left','لون الواجهة':'Building colour','حفظ المخطط':'Save layout',
+    'فتح تقويم المبنى':'View building calendar','لا توجد وحدات بهذه الحالة اليوم.':'No units with this status today.',
+    'تم حفظ ترتيب المبنى ولون الواجهة.':'Building position and colour saved.',
+    'صيانة':'Maintenance','خارج التشغيل':'Out of service','مشغولة':'Occupied','بانتظار التنظيف':'Awaiting cleaning',
+    'محجوزة اليوم':'Reserved today','متاحة':'Available','شاغرة':'Vacant','عرض مبنى':'View building',
+    'العودة إلى المبنى':'Back to building','إغلاق':'Close','حجز الوحدة':'Book unit','فتح سجل الإقامة':'View stay',
+    'الليلة':'Nightly','الأسبوع':'Weekly','الضيف':'Guest','المتبقي':'Balance','الحجز القادم':'Next booking',
+    'أول ليلة خالية في الجدول':'First available night',
+    'تخصيص المخطط':'Layout updated','إنشاء مبنى':'Building created','إضافة وحدة':'Unit added','استكمال بيانات':'Details updated',
+    'تجديد تصريح':'Permit renewed','حجز':'Booking','تمديد':'Extension','تنظيف':'Cleaning','مغادرة':'Departure','وصول':'Arrival',
+    'تحويل':'Rental type changed','تراجع':'Change reversed','ترحيل':'Accrual','استحقاق':'Rent due','تسوية مقدم':'Advance applied',
+    'أجرة وعمولة':'Rent and fee','قبض أجرة':'Rent received','رد التأمين':'Deposit refunded','قبض تأمين':'Deposit received',
+    'مصروف':'Expense','صرف للمالك':'Owner payment','عكس':'Reversal','إقفال':'Period closed','استيراد':'Import',
+    'وصول اليوم':'Arrivals today','مغادرة اليوم':'Departures today','خروج متأخر':'Late departures','وحدات مشغولة':'Occupied units',
+    'بحاجة لتنظيف':'Cleaning needed','متبقي العقود مع المستقبل':'Outstanding including future stays',
+    'خريطة الإشغال':'Occupancy map','الأسبوع السابق':'Previous week','اليوم':'Today','الأسبوع التالي':'Next week',
+    'الوحدات اليوم':'Units today','كل الوحدات':'All units','الوحدة / الليلة':'Unit / night',
+    'بعد إضافة وحدة، يظهر هنا أسبوع الحجوزات. اختر أي ليلة متاحة لبدء الحجز.':'Add a unit to see the weekly booking calendar.',
+    '＋ حجز إقامة':'＋ Book a stay','＋ إضافة أول وحدة':'＋ Add a standalone unit',
+    'اختر قطعة الأرض لبدء مشروعك وإضافة أول مبنى.':'Select the plot to create your project and its first building.',
+    'اختر مبنى لعرض وحداته وسجله، أو استخدم اللافتة لإضافة مبنى.':'Select a building to see units and history. Use the sign to add a building.',
+    'أكمل الحقول المطلوبة.':'Complete the required fields.','تحقق من القيمة المدخلة.':'Check the value entered.',
+    'تحقق من الحقول النصية المطلوبة.':'Enter a valid name in each required field.',
+    'اسم المشروع مستخدم. اختر اسماً آخر.':'This project name is taken. Choose another.',
+    'اسم المبنى مستخدم في هذا المشروع.':'This building name is already in use in this project.',
+    'المشروع غير موجود.':'Project not found.','تحقق من صلاحية التصريح اليومي.':'The permit must cover the operating start date.',
+    'أدخل مرجع إيجار أو أقرّ بأنه غير مسجل.':'Provide an Ejar reference or mark the contract as unregistered.',
+    'التاريخ غير صالح أو الشهر مقفل. صحّح في شهر مفتوح.':'Choose a valid date in an open month.',
+    'تحقق من المبلغ بالهللة.':'Check the amount.','تحقق من نسبة الإدارة.':'Check the management fee.',
+    'أدخل المبلغ بمنزلتين عشريتين كحد أقصى.':'Enter up to two decimal places.','المبلغ خارج النطاق.':'Amount out of range.',
+    'تغيرت البيانات في نافذة أخرى. حدّث الصفحة.':'Data changed in another window. Refresh the page.',
+    'تعذرت الكتابة الآمنة. استخدم متصفحاً حديثاً عبر HTTPS أو localhost.':'Secure storage is unavailable in this browser.',
+    'تعذرت قراءة البيانات. أوقفت الكتابة لحماية النسخة السابقة.':'Unable to read the ledger. Saving is disabled to protect existing data.',
+    'تعذر تفعيل التشغيل دون اتصال. أعد فتح التطبيق أثناء الاتصال.':'Offline access is unavailable. Reopen the app while connected.',
+    'تعذر الحفظ. تحقق من البيانات والمساحة المتاحة.':'Unable to save. Check your entries and available storage.'
+  };
+  const t = value => english && Object.hasOwn(strings,value) ? strings[value] : value;
+  // Capture only static template nodes, before names, histories or suggestions are inserted.
+  function template(root) {
+    const nodes = [];
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode, key = node.data.trim();
+      if (Object.hasOwn(strings,key)) nodes.push([node,key]);
+    }
+    for (const el of [root,...root.querySelectorAll('[aria-label],[placeholder],[title]')]) {
+      for (const attr of el.attributes) {
+        if (['aria-label','placeholder','title'].includes(attr.name) && Object.hasOwn(strings,attr.value))
+          nodes.push([attr,attr.value]);
+      }
+    }
+    return ()=>{ for (const [node,key] of nodes) node.nodeValue=t(key); };
+  }
+  function choose(lang) {
+    english = lang==='en';
+    try { localStorage.setItem(preference,lang); } catch { /* Keep the session preference. */ }
+  }
+  return {t,template,choose,get english(){return english;}};
+})();
+</script>
+<script>
+'use strict';
+const {assert, cents, price, localDay, shift, anniversary, monthOf, periodAt, current, isBlock,
+  modes, vatTypes, funds, accounts, allowed, balance, trial, outstanding, calendarFree} = Stays;
+const $ = name => document.getElementById(name);
+const {t} = Language;
+const propertyMoney = n=>Language.english ? new Intl.NumberFormat('en',{style:'currency',currency:'SAR'}).format(n/100) : money(n);
+const phase = Number(document.documentElement.dataset.phase);
+const demo = phase === 3 && new URLSearchParams(location.search).get('demo') === '1';
+const key = Stays.format + (demo ? '.demo' : '');
+let noticeMessage;
+function say(message) {
+  noticeMessage = null;
+  $('notice').textContent = message;
+}
+function propertyNotice(message) {
+  noticeMessage = message;
+  $('notice').textContent = message();
+}
+function propertyError(message) {
+  if (message.startsWith('اسم الوحدة مستخدم: ') && Language.english)
+    return 'Unit name already in use: '+message.slice('اسم الوحدة مستخدم: '.length);
+  if (t(message)!==message || (!Language.english && /[ء-ي]/.test(message))) return t(message);
+  return t('تعذر الحفظ. تحقق من البيانات والمساحة المتاحة.');
+}
+const bf = $('bookingForm'), uf = $('unitForm'), pf = $('payForm'), sf = $('switchForm');
+const fileUnit = $('fileUnit'), selectedUnit = () => fileUnit.value;
+let db = Stays.blank(), raw = null, locked = false, saving = false, selected;
+const id=()=>crypto.randomUUID(), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>n<0?"−"+money(-n):Math.floor(n/100).toLocaleString('ar-SA')+'٫'+String(n%100).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' ر.س';
+const balanceLabel=n=>money(Math.abs(n))+(n<0?' دائن':n?' مدين':'');
+function reportTable(headers,rows){
+ if(!rows.length)return '<p>لا توجد حركات</p>';
+ const cells=(values,tag)=>'<tr>'+values.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('')+'</tr>';
+ return '<div style="overflow:auto"><table><thead>'+cells(headers,'th')+'</thead><tbody>'+
+  rows.map(row=>cells(row,'td')).join('')+'</tbody></table></div>'
+}
+function options(select,items,first=''){
+ const old=select.value;
+ select.innerHTML=first+items.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');
+ if(items.some(([id])=>id===old))select.value=old
+}
+function btn(action,id,label){return '<button type="button" class="secondary" data-action="'+action+'" data-id="'+id+'">'+label+'</button>'}
+const labels = {arrange:'تخصيص المخطط',building:'إنشاء مبنى',unit:'إضافة وحدة', terms:'استكمال بيانات', renew:'تجديد تصريح', book:'حجز', extend:'تمديد', clean:'تنظيف',
+  leave:'مغادرة', arrive:'وصول', switch:'تحويل', undo:'تراجع', accrue:'ترحيل', bill:'استحقاق',
+  apply:'تسوية مقدم', service:'أجرة وعمولة', rent:'قبض أجرة', refund:'رد التأمين', deposit:'قبض تأمين',
+  expense:'مصروف', payout:'صرف للمالك', reverse:'عكس', close:'إقفال', import:'استيراد'};
+const data = form => Object.fromEntries(new FormData(form));
+const unitById = ref => db.units.find(u => u.id === ref);
+const stayById = ref => db.bookings.find(b => b.id === ref);
+const remaining = b => b.total - balance(db,b.id).paid;
+const range = (a,z) => '<bdi>' + a + ' → ' + z + '</bdi>';
+const occupancy = b => isBlock(b) ? 'صيانة' : modes[b.mode];
+
+function load(value) {
+  if (value !== null) return Stays.restore(value,phase);
+  return demo ? aprilDemo(Stays) : Stays.blank();
+}
+async function save(request, replacement) {
+  assert((!locked || replacement !== undefined) && navigator.locks, 'تعذرت الكتابة الآمنة. استخدم متصفحاً حديثاً عبر HTTPS أو localhost.');
+  assert(!saving, 'جارٍ حفظ الطلب.');
+  saving = true;
+  try {
+    await navigator.locks.request(key, () => {
+      // No await or side effects between this re-read and the single commit.
+      const stored = localStorage.getItem(key);
+      assert(stored === raw, 'تغيرت البيانات في نافذة أخرى. حدّث الصفحة.');
+      const next = replacement !== undefined ? Stays.restore(replacement,phase) : Stays.run(load(stored),request,phase);
+      const value = Stays.backup(next);
+      localStorage.setItem(key,value);
+      db = next;
+      raw = value;
+      locked = false;
+    });
+  } finally { saving = false; }
+  render();
+}
+async function guarded(fn, output = $('notice'), arrangement=false) {
+  if (output===$('notice')) noticeMessage=null;
+  output.textContent = '';
+  try { await fn(); }
+  catch (e) {
+    if (output===$('planError')) {
+      output.dataset.error=e.message;
+      output.textContent=propertyError(e.message);
+    } else if (arrangement) {
+      propertyNotice(()=>propertyError(e.message));
+    } else output.textContent = e.message;
+  }
+}
+function submit(form, fn, output) {
+  form.onsubmit = e => {
+    e.preventDefault();
+    guarded(() => fn(data(form)),output,form.id==='arrangement');
+  };
+}
+function termsHTML(mode, agreement, defaults = {}) {
+  const monthly = mode === 'monthly';
+  return '<div class="grid">' + (agreement ?
+    '<label>عمولة الإدارة %<input name="percent" type="number" min="0" max="100" step=".01" required value="'+(defaults.bps ?? 0)/100+'"></label>' : '') +
+    (monthly ? '<label>مرجع عقد إيجار<input name="ejar" maxlength="100" value="'+esc(defaults.ejar || '')+'"></label>' :
+      agreement ? '<label>رقم التصريح اليومي<input name="permit" maxlength="100" required></label>'+
+      '<label>صلاحية التصريح حتى<input name="expiry" type="date" required></label>'+
+      (defaults.legacy ? '' : '<label>الليلة (ر.س)<input name="night" type="number" min=".01" step=".01" required></label>'+
+      '<label>الأسبوع (اختياري)<input name="week" type="number" min=".01" step=".01"></label>') : '')+
+    '<label>معاملة ضريبة القيمة المضافة<select name="vat" required><option value="">اختر صراحةً</option>'+
+    Object.entries(vatTypes).map(([k,v]) => '<option value="'+k+'">'+v+'</option>').join('')+'</select></label></div>'+
+    (monthly ? '<label class="warning"><input type="checkbox" name="unregistered"> غير مسجل في إيجار</label>' : '');
+}
+function terms(c) {
+  return {vat:c.vat, ejar:c.ejar?.trim() || '', unregistered:!!c.unregistered,
+    permit:c.permit?.trim() || '', expiry:c.expiry || '', bps:cents(c.percent || ''),
+    night:cents(c.night || ''), week:cents(c.week || '')};
+}
+function legal(p) {
+  const doc = p.mode === 'monthly' ? (p.unregistered ? 'غير مسجل في إيجار' : 'إيجار · '+p.ejar) :
+    (p.permit ? 'تصريح '+p.permit+' حتى '+p.expiry : 'التصريح غير محدد');
+  return esc(doc+' · الضريبة '+(vatTypes[p.vat] || 'غير محددة'));
+}
+$('plan').textContent = ['','يومي · الشهري مقفل','شهري فقط','الباقة الكاملة'][phase];
+$('demoBar').hidden = !demo;
+$('demo').hidden = demo || phase !== 3;
+$('demo').onclick = () => location.href = '?demo=1#accounts';
+uf.start.value = localDay();
+uf.mode.value = phase === 2 ? 'monthly' : 'daily';
+for (const option of uf.mode.options) option.disabled = !allowed(phase,option.value);
+uf.mode.onchange = () => $('initialTerms').innerHTML = termsHTML(uf.mode.value,true);
+uf.mode.onchange();
+submit(uf, async c => {
+  const unit = id();
+  await save({id:unit,type:'unit',title:c.title,owner:c.owner,start:c.start,mode:c.mode,...terms(c)});
+  uf.reset();
+  uf.start.value = localDay();
+  uf.mode.value = c.mode;
+  uf.mode.onchange();
+  fileUnit.value = bf.unit.value = unit;
+  $('addUnit').open = false;
+  render();
+  say('تم حفظ الوحدة.');
+});
+submit($('legacy'), async c => {
+  await save({id:id(),type:'terms',unit:selectedUnit(),owner:c.owner,...terms(c)});
+  say('تم حفظ بيانات الحجوزات المقبلة.');
+});
+submit($('renew'), async c => {
+  await save({id:id(),type:'renew',unit:selectedUnit(),...c});
+  $('renewal').open = false;
+  say('تم تجديد التصريح للحجوزات الجديدة.');
+});
+function preview() {
+  const p = periodAt(db,bf.unit.value,bf.start.value || localDay()) || current(db,bf.unit.value);
+  const mode = p?.mode || uf.mode.value;
+  const monthly = mode === 'monthly';
+  for (const option of bf.rate.options) {
+    option.disabled = option.value !== 'maintenance' && (option.value === 'month') !== monthly;
+  }
+  if (bf.rate.selectedOptions[0]?.disabled) bf.rate.value = monthly ? 'month' : 'night';
+  const block = bf.rate.value === 'maintenance';
+  $('rent').hidden = bf.monthly.disabled = !monthly || block;
+  bf.monthly.required = monthly && !block;
+  $('customer').hidden = bf.customer.disabled = block;
+  const tag = block ? 'block' : (p?.id || mode);
+  if ($('bookingTerms').dataset.period !== tag) {
+    $('bookingTerms').innerHTML = block ? '' : termsHTML(mode,false,p);
+    $('bookingTerms').dataset.period = tag;
+  }
+  try {
+    $('quote').textContent = block ? 'تمنع الصيانة أي حجز متداخل ولا تُنشئ قيوداً.' :
+      p && bf.start.value && bf.end.value ? 'قيمة الإقامة '+money(price(p,bf.start.value,bf.end.value,bf.rate.value,cents(bf.monthly.value))) : '';
+  } catch (e) { $('quote').textContent = e.message; }
+}
+bf.oninput = preview;
+submit(bf, async c => {
+  await save({id:id(),type:'book',unit:c.unit,start:c.start,end:c.end,customer:c.customer || '',
+    guest:c.guest,phone:c.phone.trim(),rate:c.rate,monthly:cents(c.monthly || ''),
+    vat:c.vat || '',ejar:c.ejar?.trim() || '',unregistered:!!c.unregistered});
+  bf.guest.value = bf.phone.value = bf.customer.value = '';
+  delete $('bookingTerms').dataset.period;
+  preview();
+  say('تم حفظ الفترة في التقويم. رحّل الخدمة من كشف المالك عند استحقاقها.');
+});
+
+function bookingRow(b) {
+  const head = '<article class="row" id="stay-'+b.id+'"><h3>'+esc(b.guest)+' · '+esc(unitById(b.unit).title)+
+    ' · '+occupancy(b)+'</h3><p>'+range(b.start,b.end);
+  if (isBlock(b)) return head+'</p></article>';
+  const t = balance(db,b.id);
+  let available = t.paid;
+  const breakdown = b.rate !== 'month' ? '' : '<details><summary>جدول الاستحقاقات</summary>'+
+    Stays.cycles(b).map(r => {
+      const applied = Math.min(available,r.amount);
+      available -= applied;
+      return '<p>'+range(r.date,r.until)+' · '+money(r.amount)+' · المتبقي '+money(r.amount-applied)+'</p>';
+    }).join('')+'</details>';
+  const receipts = db.journal.filter(j => j.booking === b.id && ['deposit','refund','rent'].includes(j.kind));
+  return head+' · '+({booked:'حجز مؤكد',in:'مقيم',out:'غادر'})[b.status]+' · '+esc(b.phone)+' · رمز العميل '+esc(b.customer)+
+    '</p><p>'+legal(b)+'</p><p>الإجمالي '+money(b.total)+' · المدفوع '+money(t.paid)+' · المتبقي مع المستقبل '+money(remaining(b))+
+    ' · ذمم مرحّلة '+money(t.due)+' · تأمين محتجز '+money(t.held)+'</p>'+breakdown+'<div class="actions">'+
+    (remaining(b) ? btn('rent',b.id,'تحصيل دفعة') : '')+btn('deposit',b.id,'قبض تأمين')+
+    (t.held ? btn('refund',b.id,'رد تأمين') : '')+
+    (b.status === 'booked' ? btn('arrive',b.id,'تسجيل الوصول') : b.status === 'in' ? btn('leave',b.id,'تسجيل المغادرة') : '')+
+    (b.status !== 'out' ? btn('extend',b.id,'تمديد') : '')+
+    receipts.map(j => btn('receipt',j.id,labels[j.kind]+' '+money(j.lines[0].debit))).join('')+'</div></article>';
+}
+const plan = $('planForm'), fields = plan.elements;
+const stages = ['names','structure','operation','review'];
+const headings = ['اختر اسماً','صمّم المبنى','بيانات التشغيل','راجع المبنى'];
+let planStep, existing, activeBuilding;
+
+function facade(floors, perFloor, numbering, compact=false) {
+  const rows = Stays.layout(floors,perFloor,numbering).reverse().map((numbers,i) => {
+    const label = compact ? '' : (Language.english?'F ':'ط ')+(floors-i);
+    return '<span class="level">'+label+'<span>'+numbers.map(n=>'<b>'+n+'</b>').join('')+'</span></span>';
+  });
+  return '<span class="facade" aria-hidden="'+compact+'" style="--cols:'+perFloor+';--mobile:'+Math.min(4,perFloor)+'">'+rows.join('')+'</span>';
+}
+
+const accents = {iris:'بنفسجي',lagoon:'فيروزي',clay:'طيني',ocean:'أزرق'};
+function historyTable(buildingId, rooms, single=false) {
+  const members = new Map(rooms.map(u=>[u.id,u]));
+  const events = db.events.filter(e=>members.has(e.unit) ||
+    (e.type==='building' && e.id===buildingId) ||
+    (!single && e.type==='arrange' && e.buildingId===buildingId));
+  const rows = events.sort((a,b)=>a.recorded.localeCompare(b.recorded)).map(e=>{
+    const booking = stayById(e.id) || stayById(e.booking);
+    const note = e.type==='arrange' ? t(accents[e.accent])+' · '+t('الموضع')+' '+(e.position+1) :
+      booking ? [booking.guest,booking.start,booking.end].join(' · ') :
+      [t(modes[e.mode]),e.start,e.date,e.ref].filter(Boolean).join(' · ');
+    return [e.recorded,esc(members.get(e.unit)?.number || '—'),
+      t(booking && isBlock(booking)?'صيانة':labels[e.type]),esc(note)];
+  });
+  return reportTable(['التسجيل','الوحدة','العملية','التفاصيل'].map(t),rows);
+}
+function buildingDetail(b, rooms, group) {
+  const detail = $('buildingDetail');
+  const optionsFor = (entries,value)=>entries.map(([key,label])=>
+    '<option value="'+key+'"'+(key===value?' selected':'')+'>'+t(label)+'</option>').join('');
+  const lists = [['all','الوحدات'],['free','الوحدات الشاغرة'],['blocked','الصيانة']].map(([state,title])=>{
+    const subset = rooms.filter(r=>state==='all'||r.state===state);
+    const links = subset.map(({u,state,active})=>{
+      const label = t('الوحدة')+' '+u.number+' · '+t(stateNames[state]);
+      return '<button class="secondary" data-history="'+u.id+'" aria-label="'+t('سجل الوحدة')+' · '+esc(u.title)+'">'+
+        label+(state==='blocked'?' · '+esc(active.guest):'')+'</button>';
+    });
+    return '<details data-list="'+state+'" open><summary>'+t(title)+' ('+subset.length+')</summary><div class="actions">'+
+      (links.join('') || t('لا توجد وحدات بهذه الحالة اليوم.'))+'</div></details>';
+  });
+  detail.innerHTML = '<div class="bar"><h2>'+esc(b.project+' · '+b.building)+'</h2>'+
+    '<button class="secondary" data-return>'+t('العودة إلى المخطط')+'</button></div>'+
+    '<form id="arrangement" class="grid"><label>'+t('ترتيب المبنى من اليمين')+'<select name="position">'+
+    optionsFor(group.map((_,i)=>[i,i+1]),group.indexOf(b))+'</select></label>'+
+    '<label>'+t('لون الواجهة')+'<select name="accent">'+optionsFor(Object.entries(accents),b.accent)+'</select></label>'+
+    '<button>'+t('حفظ المخطط')+'</button></form><a href="#availability">'+t('فتح تقويم المبنى')+'</a>'+
+    '<details id="buildingLog"><summary>'+t('سجل المبنى')+'</summary>'+historyTable(b.id,rooms.map(r=>r.u))+'</details>'+lists.join('');
+  submit($('arrangement'),async c=>{
+    await save({type:'arrange',id:id(),buildingId:b.id,position:+c.position,accent:c.accent});
+    propertyNotice(()=>t('تم حفظ ترتيب المبنى ولون الواجهة.'));
+    focusTower(b.id);
+  });
+}
+function focusTower(ref) {
+  const tower = document.querySelector('[data-building="'+ref+'"]');
+  tower.focus();
+  tower.scrollIntoView({block:'center',inline:'center'});
+}
+$('buildingDetail').onclick = e=>{
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.dataset.history) showUnit(unitById(button.dataset.history),true);
+  if (button.hasAttribute('data-return')) {
+    const ref = activeBuilding;
+    $('allRooms').click();
+    focusTower(ref);
+  }
+};
+function drawProjects() {
+  const list = db.buildings, day = localDay();
+  $('plot').hidden = !!list.length || locked;
+  $('projects').hidden = !list.length;
+  if (!list.some(b=>b.id===activeBuilding)) activeBuilding = null;
+  $('buildingDetail').hidden = !activeBuilding;
+  if (!activeBuilding) $('buildingDetail').replaceChildren();
+  $('projectList').innerHTML = [...new Set(list.map(b=>b.project))].map(project=>{
+    const group = list.filter(b=>b.project===project);
+    const cards = group.map(b=>{
+      const rooms = db.units.filter(u=>u.buildingId===b.id).map(u=>({u,...unitToday(u,day)}));
+      const count = state=>rooms.filter(r=>r.state===state).length;
+      const selected = activeBuilding===b.id;
+      if (selected) buildingDetail(b,rooms,group);
+      return '<button class="tower" data-accent="'+b.accent+'" data-building="'+b.id+'" aria-expanded="'+selected+
+        '" aria-controls="buildingDetail" aria-label="'+t('عرض مبنى')+' '+esc(b.building+' · '+project)+'">'+
+        facade(b.floors,b.perFloor,b.numbering,true)+'<strong dir="auto">'+esc(b.building)+'</strong>'+
+        '<span>'+b.floors+(Language.english?' floors · ':' طوابق · ')+rooms.length+(Language.english?' units':' وحدة')+
+        '</span><small>'+t('مشغولة')+' '+count('in')+' · '+t('شاغرة')+' '+count('free')+' · '+t('صيانة')+' '+count('blocked')+'</small></button>';
+    });
+    const full = group.length>=Stays.maxBuildings;
+    const limit = full ? '<p class="limit">'+t('بلغ المشروع الحد الأقصى وهو 20 مبنى.')+'</p>' : '';
+    const sign = full ? '' :
+      '<button class="siteSign" data-extend="'+group[0].id+'" aria-label="'+t('البداية الجديدة')+' · '+t('المشروع الجديد')+' · '+t('إضافة مبنى إلى')+' '+esc(project)+'">'+t('البداية الجديدة')+'<small>'+t('المشروع الجديد')+'</small></button>';
+    const add = full ? '' : '<button class="secondary" data-add-to="'+group[0].id+'">'+t('＋ إضافة مبنى')+'</button>';
+    return '<div class="bar projectHeading"><h3 dir="auto">'+esc(project)+'</h3>'+add+'</div>'+limit+
+      '<div class="towers">'+cards.join('')+sign+'</div>';
+  }).join('');
+}
+$('projectList').onclick = e=>{
+  const button = e.target.closest('button');
+  if (!button) return;
+  const target = button.dataset.extend || button.dataset.addTo;
+  if (target) return startPlan(db.buildings.find(b=>b.id===target).project);
+  activeBuilding = button.dataset.building;
+  drawProjects();
+  drawBoard();
+  $('buildingDetail').focus();
+  $('buildingDetail').scrollIntoView();
+};
+$('allRooms').onclick = ()=>{
+  activeBuilding = null;
+  drawProjects();
+  drawBoard();
+  $('availability').focus();
+};
+$('newProject').onclick = $('plot').onclick = ()=>startPlan();
+$('cancelPlan').onclick = ()=>$('builder').close();
+$('builder').oncancel = e=>{if (saving) e.preventDefault();};
+$('backPlan').onclick = ()=>showStep(planStep-1);
+for (const [field,min,max] of [[fields.floors,2,10],[fields.perFloor,1,12]]) {
+  for (let i=min;i<=max;i++) field.add(new Option(i,i));
+  field.onchange = drawPlan;
+}
+for (const name of ['owner','start','mode']) {
+  $('sharedFields').append(uf.elements[name].closest('label').cloneNode(true));
+}
+fields.numbering.onchange = drawPlan;
+let translateTerms;
+fields.mode.onchange = ()=>{
+  $('sharedTerms').innerHTML = termsHTML(fields.mode.value,true);
+  translateTerms = Language.template($('sharedTerms'));
+  translateTerms();
+};
+
+function startPlan(project='') {
+  existing = !!project;
+  plan.reset();
+  plan.querySelector('.language select').value=Language.english?'en':'ar';
+  fields.project.value = project;
+  fields.project.readOnly = existing;
+  fields.start.value = localDay();
+  fields.mode.value = phase===2?'monthly':'daily';
+  fields.mode.onchange();
+  fields.perFloor.value = 4;
+  $('ideas').hidden = existing;
+  function suggest(container, input, names) {
+    $(container).replaceChildren(...names.map(name=>{
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'secondary';
+      button.textContent = name;
+      button.onclick = ()=>{
+        input.value = name;
+        fields.building.focus();
+      };
+      return button;
+    }));
+  }
+  suggest('ideas',fields.project,['مجمع الياسمين','دار النخيل','أبراج اللؤلؤ','مساكن الروضة']);
+  suggest('buildingIdeas',fields.building,['برج النسيم','دار الورد','برج اللؤلؤ']);
+  showStep(0);
+  $('builder').showModal();
+  $('builder').scrollTop = 0;
+  (existing ? fields.building : fields.project).focus();
+}
+function drawPlan() {
+  const floors = +fields.floors.value, perFloor = +fields.perFloor.value;
+  $('elevation').innerHTML = '<strong role="status">'+floors+(Language.english?' floors × ':' طوابق × ')+perFloor+
+    (Language.english?(perFloor===1?' unit':' units'):' وحدات')+' = '+floors*perFloor+
+    (Language.english?' units':' وحدة')+'</strong>'+facade(floors,perFloor,fields.numbering.value);
+}
+function showStep(index,refresh=false) {
+  planStep = index;
+  stages.forEach((name,i)=>$(name).hidden = i!==planStep);
+  $('stepTitle').textContent = t(headings[planStep]);
+  $('steps').value = planStep+1;
+  $('stepCount').textContent = Language.english?'Step '+(planStep+1)+' of 4':'الخطوة '+(planStep+1)+' من 4';
+  $('backPlan').hidden = !planStep;
+  $('nextPlan').textContent = t(saving?'جارٍ الحفظ…':planStep===3?'إنشاء المبنى':'التالي');
+  if (!refresh) $('planError').textContent = '';
+  $('elevation').hidden = planStep!==1 && planStep!==3;
+  if (!$('elevation').hidden) drawPlan();
+  if (planStep===3) {
+    const c = data(plan);
+    $('review').textContent = [c.project,c.building,t('المالك')+': '+c.owner,t(modes[c.mode]),c.start,
+      fields.numbering.selectedOptions[0].textContent].join(' · ');
+  }
+  if (refresh) return;
+  $('stepTitle').focus();
+  $('builder').scrollTop = 0;
+}
+submit(plan, async c=>{
+  if (saving) return;
+  // Validate only the visible step. Keep all entered values in FormData for review and retry.
+  for (const field of $(stages[planStep]).querySelectorAll('input,select')) {
+    if (!field.validity.valid) {
+      field.focus();
+      throw Error(field.validity.valueMissing?'أكمل الحقول المطلوبة.':'تحقق من القيمة المدخلة.');
+    }
+  }
+  const project = c.project.trim(), building = c.building.trim();
+  if (!planStep) Stays.checkNames(db,project,building,existing);
+  if (planStep===2 || planStep===3) {
+    const request = {type:'building',id:id(),project,building,existing,floors:+c.floors,
+      perFloor:+c.perFloor,numbering:c.numbering,owner:c.owner,start:c.start,mode:c.mode,...terms(c)};
+    if (planStep===2) {
+      Stays.run(db,request,phase);
+    } else {
+      const buttons = [$('cancelPlan'),$('backPlan'),$('nextPlan')];
+      buttons.forEach(b=>b.disabled=true);
+      $('nextPlan').textContent = t('جارٍ الحفظ…');
+      try {
+        await save(request);
+        if (activeBuilding) {
+          activeBuilding = null;
+          drawProjects();
+          drawBoard();
+        }
+        $('builder').close();
+        propertyNotice(()=>Language.english ? 'Created '+building+' in '+project+'.' : 'تم إنشاء '+building+' في '+project+'.');
+        focusTower(request.id);
+      } finally {
+        buttons.forEach(b=>b.disabled=false);
+        $('nextPlan').textContent = t('إنشاء المبنى');
+      }
+      return;
+    }
+  }
+  showStep(planStep+1);
+},$('planError'));
+
+function drawStats() {
+  const B = db.bookings.filter(b => !isBlock(b)), U = db.units, day = localDay();
+  $('stats').innerHTML = [['وصول اليوم',B.filter(b=>b.start===day && b.status==='booked').length],
+    ['مغادرة اليوم',B.filter(b=>b.end===day && b.status==='in').length],
+    ['خروج متأخر',B.filter(b=>b.end<day && b.status==='in').length],
+    ['وحدات مشغولة',B.filter(b=>b.status==='in').length+' / '+U.length],
+    ['بحاجة لتنظيف',U.filter(u=>u.dirty).length],['متبقي العقود مع المستقبل',propertyMoney(B.reduce((s,b)=>Stays.add(s,remaining(b)),0))]]
+    .map(([l,v])=>'<div>'+t(l)+'<b>'+v+'</b></div>').join('');
+}
+function render() {
+  drawProjects();
+  drawStats();
+  const U=db.units, day=localDay();
+  $('units').innerHTML = U.map(u => {
+    const p = periodAt(db,u.id,day);
+    return '<div class="row"><b>'+esc(u.title)+'</b> · '+esc(u.owner)+' · '+(p ? modes[p.mode] : 'خارج التشغيل')+
+      (p?.night ? ' · '+money(p.night)+' / ليلة' : '')+' '+btn('file',u.id,'كشف المالك والسجل')+
+      (u.dirty ? btn('clean',u.id,'تأكيد التنظيف') : '')+'</div>';
+  }).join('') || 'أضف أول وحدة وأسعارها لبدء الحجز.';
+  for (const select of [bf.unit,fileUnit]) options(select,U.map(u => [u.id,u.title]));
+  drawBookings();
+  drawBoard();
+  preview();
+  drawFile();
+}
+function drawBookings() {
+  $('bookings').innerHTML = db.bookings.filter(matches).reverse().map(bookingRow).join('') ||
+    (db.bookings.length ? 'لا توجد حجوزات مطابقة.' : 'ستظهر الحجوزات والمدفوعات هنا.');
+}
+function showReceipt(ref) {
+  const j = db.journal.find(j => j.id === ref), b = stayById(j.booking);
+  const fund = j.kind === 'refund' ? j.lines[1].account : j.lines[0].account;
+  $('receiptText').textContent = [labels[j.kind],b.guest,unitById(b.unit).title,money(j.lines[0].debit),
+    funds[fund],j.date,'رقم السند '+(j.ref || j.id),'مرجع الحجز '+b.id,
+    db.journal.some(k=>k.reversalOf===ref) ? 'معكوس' : ''].join(' · ');
+  $('receipt').showModal();
+}
+document.onclick = e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  guarded(async () => {
+    const {action,id:ref} = el.dataset, b = stayById(ref);
+    if (action === 'file') {
+      fileUnit.value = ref;
+      drawFile();
+      $('accounts').scrollIntoView();
+    } else if (action === 'receipt') showReceipt(ref);
+    else if (['rent','deposit','refund'].includes(action)) {
+      selected = {id:id(),type:action,unit:b.unit,booking:b.id};
+      pf.reset();
+      const t = balance(db,b.id);
+      $('payTitle').textContent = labels[action]+' · '+b.guest;
+      $('payError').textContent = '';
+      $('balance').textContent = 'الذمم '+money(t.due)+' · المتبقي '+money(remaining(b))+' · التأمين '+money(t.held);
+      pf.amount.value = action === 'rent' ? (t.due || remaining(b))/100 : action === 'refund' ? t.held/100 : '';
+      pf.date.max = pf.date.value = localDay();
+      $('payment').showModal();
+    } else if (action === 'reverse') {
+      const memo = prompt('سبب العكس');
+      if (!memo) return;
+      const date = prompt('تاريخ التصحيح في شهر مفتوح',localDay());
+      if (date) await save({id:id(),type:action,target:ref,unit:selectedUnit(),date,memo});
+    } else if (action === 'extend') {
+      const end = prompt('تاريخ المغادرة الجديد · فترة إضافية متصلة بنفس الشروط',shift(b.end,1));
+      if (end) await save({id:id(),type:action,unit:b.unit,booking:b.id,start:b.end,end});
+    } else if (action === 'clean') await save({id:id(),type:action,unit:ref});
+    else if (['arrive','leave'].includes(action)) {
+      if (action === 'leave' && !confirm('تسجيل المغادرة؟ المتبقي '+money(remaining(b)))) return;
+      await save({id:id(),type:action,unit:b.unit,booking:b.id});
+    }
+  });
+};
+submit(pf, async c => {
+  await save({...selected,date:c.date,amount:cents(c.amount),ref:c.ref,
+    fund:Object.keys(funds).find(k => funds[k] === c.method)});
+  $('payment').close();
+  say('تم حفظ السند.');
+},$('payError'));
+
+function drawStatement() {
+  const unit = selectedUnit(), month = $('month').value;
+  $('statement').innerHTML = '';
+  $('reports').hidden = !unit || !month;
+  if (!unit || !month) return;
+  const s = Stays.statement(db,unit,month);
+  const row = (name,value) => '<div class="row"><span>'+name+'</span><b>'+money(value)+'</b></div>';
+  const end = shift(anniversary(month+'-01',1),-1);
+  const unposted = db.bookings.some(b => b.unit === unit && !isBlock(b) && b.through < end && shift(b.through,1) < b.end);
+  $('statement').innerHTML = '<h2>كشف المالك · '+esc(s.owner)+' · '+esc(s.unit)+' · '+month+'</h2>'+
+    (unposted ? '<p class="warning">كشف جزئي · توجد أيام خدمة لم تُرحّل بعد.</p>' : '')+
+    '<p>الإشغال '+s.occupied+' · الشغور '+s.vacant+' · التجهيز والصيانة '+s.turnover+' يوم</p>'+
+    '<div class="stats">'+[['الأجرة المكتسبة',s.rent],['عمولة الإدارة',s.commission],['مصروفات المالك',s.expense],['صافي المالك',s.net]]
+      .map(([name,n])=>'<div>'+name+'<b>'+money(n)+'</b></div>').join('')+'</div>'+
+    s.rows.map(r => '<h3>'+modes[r.mode]+' · '+(r.correction ? 'تصحيح فترة سابقة' : range(r.start,r.end))+'</h3>'+
+      '<p>الأجرة '+money(r.rent)+' · العمولة '+money(r.commission)+' · المصروف '+money(r.expense)+' · الصافي '+money(r.net)+'</p>').join('')+
+    s.proration.map(r=>'<p>التناسب بالأيام الفعلية للدورة · <bdi>'+r.days+'/'+r.length+'</bdi> × '+money(r.monthly)+' · '+range(r.start,r.end)+'</p>').join('')+
+    '<p class="muted">تاريخ نهاية كل فترة غير مشمول. الأجرة للمالك وإيراد المشغّل هو العمولة فقط.</p>'+
+    row('رصيد المالك الافتتاحي',s.opening)+row('الصافي خلال الشهر',s.net)+row('المصروف للمالك',s.payout)+
+    row('رصيد المالك الختامي',s.closing)+row('المحصّل من الأجرة',s.collected)+row('ذمم العملاء',s.due)+
+    row('مؤجل ومقدم',s.deferred)+row('تأمينات محتجزة',s.held);
+  const entries = db.journal.filter(j=>j.unit === unit);
+  const t = trial(entries,end);
+  $('trial').innerHTML = reportTable(['الحساب','الرصيد'],Object.entries(t).map(([code,value])=>[accounts[code],balanceLabel(value)]));
+  const reversed = new Set(entries.map(j=>j.reversalOf));
+  $('entries').innerHTML = reportTable(['التاريخ','القيد','مدين','دائن','المرجع','التصحيح'],
+    entries.filter(j=>monthOf(j.date) === month).sort((a,b)=>a.date.localeCompare(b.date)).map(j=>{
+      const lines = side => j.lines.filter(l=>l[side]).map(l=>accounts[l.account]+' '+money(l[side])).join('<br>');
+      return [j.date,labels[j.kind]+' '+esc(j.memo || ''),lines('debit'),lines('credit'),esc(j.ref || j.id)+(j.customer ? '<br>العميل · '+esc(j.customer) : ''),
+        j.reversalOf ? 'عكس '+esc(j.reversalOf) : reversed.has(j.id) ? 'معكوس' : j.kind === 'apply' ? 'تلقائي' : btn('reverse',j.id,'عكس')];
+    }));
+  $('audit').innerHTML = reportTable(['التسجيل','العملية','التفاصيل','الطلب'],
+    db.events.filter(e=>(e.type==='building' && e.id===unitById(unit)?.buildingId) || e.unit === unit || e.id === unit || ['close','import'].includes(e.type)).reverse()
+      .map(e=>[e.recorded,labels[e.type],esc(e.type === 'switch' ? modes[e.mode]+' · '+e.end+' ← '+e.start+
+        (e.balances.length ? ' · ترحيل أرصدة '+e.customer : '') : e.date || e.month || e.start || ''),esc(e.id)]));
+  $('closed').textContent = db.closed ? 'مقفل حتى '+db.closed : 'كل الأشهر مفتوحة.';
+}
+$('month').value = demo ? '2026-04' : monthOf(localDay());
+$('month').onchange = () => guarded(drawStatement);
+$('printStatement').onclick = () => { if ($('statement').textContent) window.print(); };
+$('closeMonth').onclick = () => guarded(async () => {
+  const month = $('month').value;
+  if (confirm('إقفال جميع الوحدات حتى نهاية '+month+'؟ لا يمكن التراجع.'))
+    await save({type:'close',unit:selectedUnit(),id:id(),month});
+});
+for (const form of [$('accrue'),$('cost')]) form.date.max = form.date.value = localDay();
+submit($('accrue'), async c => {
+  await save({type:'accrue',unit:selectedUnit(),id:id(),date:c.date});
+  say('تم ترحيل الأيام المستحقة.');
+});
+submit($('cost'), async c => {
+  await save({...c,amount:cents(c.amount),unit:selectedUnit(),id:id()});
+  $('cost').reset();
+  $('cost').date.value = localDay();
+  say('تم ترحيل الصرف.');
+});
+
+let switchRequest;
+function step(review) {
+  $('dates').hidden = $('dates').disabled = review;
+  $('checks').hidden = $('checks').disabled = !review;
+  $('switchError').textContent = '';
+}
+function drawFile() {
+  const unit = selectedUnit();
+  $('unitFile').hidden = $('operations').hidden = $('printStatement').hidden = !unit;
+  $('noUnits').hidden = !!unit;
+  drawStatement();
+  if (!unit) return;
+  const periods = db.periods.filter(p=>p.unit === unit), p = current(db,unit);
+  $('fileTitle').textContent = unitById(unit).title;
+  $('timeline').innerHTML = periods.map((k,i) => (i && periods[i-1].end < k.start ?
+    '<p>تجهيز · '+range(periods[i-1].end,k.start)+'</p>' : '')+
+    '<p><b>'+modes[k.mode]+'</b> · '+range(k.start,k.end || 'مفتوح')+' · '+legal(k)+' · عمولة '+k.bps/100+'%</p>').join('');
+  $('renewal').hidden = !p.permit;
+  $('renew').permit.value = p.permit || '';
+  $('renew').expiry.value = p.expiry || '';
+  $('legacy').hidden = !!p.permit || p.mode !== 'daily';
+  $('legacyTerms').innerHTML = $('legacy').hidden ? '' : termsHTML('daily',true,{legacy:true});
+  $('full').hidden = phase !== 3;
+  if (phase !== 3) return;
+  $('undo').hidden = periods.length < 2;
+  sf.reset();
+  step(false);
+  sf.end.max = localDay();
+  sf.end.value = sf.start.value = localDay();
+  const free = calendarFree(db,unit,localDay());
+  $('free').textContent = 'أول تاريخ خالٍ في التقويم من اليوم · '+free+' (لا يؤكد الإخلاء أو جاهزية التحويل).';
+  const open = outstanding(db,unit);
+  $('balances').innerHTML = open.map(r=>'<p>'+esc(r.customer)+' · ذمم '+money(r.due)+' · تأمين '+money(r.held)+
+    ' · مؤجل ومقدم '+money(r.deferred+r.prepaid)+(r.unposted ? ' · خدمة لم ترحّل' : '')+'</p>').join('') || '<p>لا توجد أرصدة عملاء مفتوحة.</p>';
+  $('carryArea').hidden = !open.length;
+  conflicts();
+  const f = $('assumptions');
+  f.to.max = localDay();
+  f.to.value = demo ? '2026-04-30' : localDay();
+  f.night.value = (periods.findLast(k=>k.night)?.night || 0)/100;
+  f.monthly.value = (db.bookings.findLast(b=>b.unit === unit && b.monthly)?.monthly || 0)/100;
+  f.sold.value = db.bookings.filter(b=>b.unit === unit && !isBlock(b) && b.mode === 'daily')
+    .reduce((sum,b)=>sum + Math.max(0,Stays.nights(b.start > shift(f.to.value,-89) ? b.start : shift(f.to.value,-89),
+      b.end <= f.to.value ? b.end : shift(f.to.value,1))),0);
+  f.percent.value = p.bps/100;
+  f.dailyCosts.value = f.monthlyCosts.value = 0;
+  estimate(data(f));
+}
+function conflicts() {
+  const blockers = db.bookings.filter(b=>b.unit === selectedUnit() && (b.end > sf.end.value || b.status === 'in'));
+  $('conflicts').textContent = blockers.length ? 'يمنع التحويل · '+blockers.map(b=>b.guest+' حتى '+b.end).join('، ') : '';
+  return blockers.length;
+}
+fileUnit.onchange = drawFile;
+sf.end.oninput = conflicts;
+$('back').onclick = () => step(false);
+submit(sf, async c => {
+  const unit = selectedUnit(), p = current(db,unit);
+  if ($('checks').hidden) {
+    assert(!conflicts() && c.end > p.start && c.end <= c.start, 'راجع التعارضات ونهاية الفترة وتاريخ البداية.');
+    const mode = p.mode === 'daily' ? 'monthly' : 'daily';
+    switchRequest = {id:id(),type:'switch',unit,mode,previous:p.id,end:c.end,start:c.start};
+    $('target').textContent = '٢ · تحويل إلى '+modes[mode]+' من '+c.start+' · تجهيز '+Stays.nights(c.end,c.start)+' يوم';
+    $('newTerms').innerHTML = termsHTML(mode,true,p);
+    step(true);
+    return;
+  }
+  await save({...switchRequest,...terms(c),vacant:!!c.vacant,handover:!!c.handover,agreement:!!c.agreement,
+    carry:!!c.carry,customer:c.customer.trim()});
+  $('wizard').open = false;
+  say('تم التحويل دون تغيير القيود.');
+},$('switchError'));
+$('undo').onclick = () => guarded(async () => {
+  const unit = selectedUnit();
+  if (confirm('التراجع عن آخر تحويل؟')) await save({type:'undo',id:id(),unit,target:current(db,unit).id});
+});
+function estimate(c) {
+  const r = Stays.compare(db,selectedUnit(),c.to,{night:cents(c.night), monthly:cents(c.monthly),
+    nightsSold:Number(c.sold), dailyCosts:cents(c.dailyCosts), monthlyCosts:cents(c.monthlyCosts), bps:cents(c.percent)},phase);
+  const h = r.history;
+  $('comparison').innerHTML = '<p class="tip">السجل الفعلي · '+range(r.start,r.to)+' شاملاً · إشغال '+h.occupied+
+    ' يوم · صافي المالك '+money(h.net)+'</p>'+
+    h.rows.map(row=>'<p>'+modes[row.mode]+' · '+row.occupied+' يوم · صافي '+money(row.net)+'</p>').join('')+
+    '<p>التقدير بعد العمولة والمصروفات · يومي '+money(r.daily)+' · شهري '+money(r.monthly)+'</p>';
+}
+submit($('assumptions'),estimate);
+$('backup').onclick = () => guarded(() => {
+  assert(!locked && localStorage.getItem(key) === raw,'تحقق من التخزين وحدّث الصفحة.');
+  const url = URL.createObjectURL(new Blob([Stays.backup(db)],{type:'application/json'})), a = document.createElement('a');
+  a.href = url;
+  a.download = 'stays-'+(demo ? 'demo-' : '')+localDay()+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+$('restore').onclick = () => $('upload').click();
+$('upload').onchange = async e => {
+  try {
+    const file = e.target.files[0];
+    if (!file) return;
+    const value = await file.text(), x = Stays.restore(value,phase);
+    if (confirm('استبدال كل البيانات بنسخة تضم '+x.units.length+' وحدة و'+x.bookings.length+' فترة إشغال؟')) {
+      await save(null,value);
+      say('تم استرجاع النسخة.');
+    }
+  } catch (err) { say('تعذر الاسترجاع. '+err.message); }
+  finally { e.target.value = ''; }
+};
+let offset=0;
+function matches(b){const q=$('search').value.trim().toLowerCase();return [b.guest,b.phone,db.units.find(u=>u.id===b.unit).title].some(v=>v.toLowerCase().includes(q))}
+function reserve(unit,date){bf.unit.value=unit;bf.start.value=date;bf.rate.value=periodAt(db,unit,date)?.mode==='daily'?'night':'month';bf.end.value=bf.rate.value==='month'?anniversary(date,1):shift(date,1);preview();$('reserve').scrollIntoView();bf.guest.focus({preventScroll:true})}
+function openStay(b){$('search').value='';render();const el=$('stay-'+b.id);el.scrollIntoView();el.tabIndex=-1;el.focus({preventScroll:true})}
+function bookingAt(unit,date){return db.bookings.find(b=>b.unit===unit&&b.start<=date&&date<b.end)}
+const roomModel='<span aria-hidden="true" class="model"><span class="slab"><i class="bed3"></i><i class="rug3"></i></span></span>';
+const stateNames={blocked:'صيانة',gap:'خارج التشغيل',in:'مشغولة',dirty:'بانتظار التنظيف',booked:'محجوزة اليوم',free:'متاحة'};
+function unitToday(u,date){
+ if (!periodAt(db,u.id,date)) return {state:'gap'};
+ const active=bookingAt(u.id,date);
+ if (active && isBlock(active)) return {state:'blocked',active};
+ const stay=db.bookings.find(b=>b.unit===u.id&&b.status==='in');
+ const booking=db.bookings.find(b=>b.unit===u.id&&b.status==='booked'&&b.start<=date&&date<b.end);
+ return {state:stay?'in':u.dirty?'dirty':booking?'booked':'free',active:stay||booking};
+}
+function suiteButton(u,date){const {state}=unitToday(u,date);return '<button class="suite" data-room="'+u.id+'" data-state="'+state+'">'+roomModel+'<strong>'+esc(u.title)+'</strong><small>'+t(stateNames[state])+'</small></button>'}
+function showUnit(u,fromBuilding=false){
+ const date=localDay(),{state,active}=unitToday(u,date),first=calendarFree(db,u.id,date),p=periodAt(db,u.id,date);
+ const upcoming=db.bookings.filter(b=>b.unit===u.id&&b.status==='booked'&&b.start>date).sort((a,b)=>a.start.localeCompare(b.start))[0];
+ $('roomName').textContent=u.title;
+ const lines=[t(stateNames[state]),
+   p?.night?t('الليلة')+' '+propertyMoney(p.night)+(p.week?' · '+t('الأسبوع')+' '+propertyMoney(p.week):''):p?t('شهري'):'',
+   active?[isBlock(active)?t('صيانة'):t('الضيف'),active.guest,active.start,active.end].join(' · '):'',
+   active&&!isBlock(active)?t('المتبقي')+' '+propertyMoney(remaining(active)):'',
+   upcoming?[t('الحجز القادم'),upcoming.guest,upcoming.start].join(' · '):'',
+   t('أول ليلة خالية في الجدول')+' · '+first];
+ $('roomContent').innerHTML=lines.filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join('');
+ if (u.buildingId) $('roomContent').innerHTML+='<h3>'+t('سجل الوحدة')+'</h3>'+historyTable(u.buildingId,[u],true);
+ $('roomClose').textContent=t(fromBuilding?'العودة إلى المبنى':'إغلاق');
+ $('roomStay').hidden=!active;$('roomStay').onclick=()=>{$('roomInfo').close();openStay(active)};
+ $('roomReserve').hidden=!periodAt(db,u.id,first);$('roomReserve').onclick=()=>{$('roomInfo').close();reserve(u.id,first)};$('roomClose').onclick=()=>$('roomInfo').close();$('roomInfo').dataset.unit=u.id;
+ $('roomInfo').dataset.source=fromBuilding?'building':'map';
+ if (!$('roomInfo').open) {
+   const list=document.activeElement.closest('[data-list]')?.dataset.list;
+   $('roomInfo').onclose=()=>{
+     if (list) document.querySelector('[data-list="'+list+'"] [data-history="'+u.id+'"]')?.focus({preventScroll:true});
+   };
+   $('roomInfo').showModal();
+ }
+}
+function drawBoard(){
+ const now=localDay(),days=Array.from({length:7},(_,i)=>shift(now,offset+i)),U=activeBuilding?db.units.filter(u=>u.buildingId===activeBuilding):db.units;
+ const scope=db.buildings.find(b=>b.id===activeBuilding);
+ $('allRooms').hidden=!scope;
+ $('roomScope').textContent=scope?scope.project+' · '+scope.building:t('الوحدات اليوم');
+ $('today').textContent=new Intl.DateTimeFormat(Language.english?'en':'ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ $('summary').textContent=t(db.buildings.length?'اختر مبنى لعرض وحداته وسجله، أو استخدم اللافتة لإضافة مبنى.':'اختر قطعة الأرض لبدء مشروعك وإضافة أول مبنى.');
+ $('primary').textContent=t(U.length?'＋ حجز إقامة':'＋ إضافة أول وحدة');
+ $('period').textContent=days[0]+'  —  '+days[6];
+ $('map').innerHTML=U.length?U.map(u=>suiteButton(u,now)).join(''):'';
+ $('map').hidden=!U.length;
+ $('calendar').innerHTML=U.length?'<table><thead><tr><th>'+t('الوحدة / الليلة')+'</th>'+days.map(d=>'<th>'+new Intl.DateTimeFormat(Language.english?'en':'ar-SA-u-ca-gregory',{weekday:'short',day:'numeric'}).format(new Date(d+'T12:00:00'))+'</th>').join('')+'</tr></thead><tbody>'+U.map(u=>'<tr><th>'+esc(u.title)+'</th>'+days.map(d=>{const b=bookingAt(u.id,d);if(!periodAt(db,u.id,d))return '<td><button disabled>'+t('خارج التشغيل')+'</button></td>';return '<td><button data-unit="'+u.id+'" data-date="'+d+'" class="'+(b?'occupied':'')+'">'+(b?esc(b.guest):t('متاحة'))+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table>':'<p class="empty">'+t('بعد إضافة وحدة، يظهر هنا أسبوع الحجوزات. اختر أي ليلة متاحة لبدء الحجز.')+'</p>';
+}
+$('primary').onclick=()=>{if(db.units.length){$('reserve').scrollIntoView();bf.unit.focus({preventScroll:true})}else{$('addUnit').open=true;$('inventory').scrollIntoView();uf.elements.namedItem('title').focus({preventScroll:true})}};
+$('search').oninput=drawBookings;
+$('prevWeek').onclick=()=>{offset-=7;drawBoard()};$('nextWeek').onclick=()=>{offset+=7;drawBoard()};$('thisWeek').onclick=()=>{offset=0;drawBoard()};
+$('calendar').onclick=e=>{const cell=e.target.closest('[data-date]');if(!cell)return;const {unit,date}=cell.dataset,b=bookingAt(unit,date);if(b)openStay(b);else reserve(unit,date)};
+$('map').onclick=e=>{const tile=e.target.closest('[data-room]');if(tile)showUnit(db.units.find(u=>u.id===tile.dataset.room))};
+
+// Capture static labels once, before rendering any user-supplied text.
+const translateStatic = [...document.querySelectorAll('header,#demoBar,.languageBar,.hero,#projects,#builder,#roomInfo,#availability')]
+  .map(Language.template);
+const languageControl = document.querySelector('.language');
+$('stepCount').after(languageControl.cloneNode(true));
+$('roomInfo').prepend(languageControl.cloneNode(true));
+const switches = document.querySelectorAll('.language select');
+function applyLanguage() {
+  const lang = Language.english?'en':'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = Language.english?'ltr':'rtl';
+  document.title = t('دفتر الإقامات')+' | '+t('مخطط العقارات');
+  for (const select of switches) {
+    select.value = lang;
+    select.setAttribute('aria-label',Language.english?'Language':'اللغة');
+  }
+  translateStatic.forEach(update=>update());
+  translateTerms?.();
+}
+function changeLanguage(lang) {
+  const room = $('roomInfo'), wizard = $('builder');
+  const arrangement = $('arrangement') && data($('arrangement'));
+  const expanded = [...$('buildingDetail').querySelectorAll('details')].map(el=>el.open);
+  const scroll = [...document.querySelectorAll('.towers')].map(el=>Math.abs(el.scrollLeft));
+  Language.choose(lang);
+  applyLanguage();
+  if (wizard.open) {
+    showStep(planStep,true);
+    if ($('planError').textContent) $('planError').textContent=propertyError($('planError').dataset.error);
+  }
+  if (noticeMessage && $('notice').textContent) $('notice').textContent=noticeMessage();
+  drawProjects();
+  if (arrangement) {
+    for (const [key,value] of Object.entries(arrangement)) $('arrangement').elements[key].value=value;
+    $('buildingDetail').querySelectorAll('details').forEach((el,i)=>el.open=expanded[i]);
+  }
+  document.querySelectorAll('.towers').forEach((el,i)=>el.scrollLeft=scroll[i]*(Language.english?1:-1));
+  drawStats();
+  drawBoard();
+  if (room.open) showUnit(unitById(room.dataset.unit),room.dataset.source==='building');
+}
+for (const select of switches) select.onchange=()=>changeLanguage(select.value);
+applyLanguage();
+
+try {
+  raw = localStorage.getItem(key);
+  db = load(raw);
+} catch (error) {
+  locked = true;
+  propertyNotice(()=>t('تعذرت قراءة البيانات. أوقفت الكتابة لحماية النسخة السابقة.')+
+    (Language.english?'':' '+error.message));
+}
+render();
+</script>
+</html>
