@@ -378,6 +378,27 @@ button[aria-disabled=true],button:disabled{color:#534e69;background:#ecebf4}
 #reminders li{margin-block:8px}
 #reminders .message{white-space:pre-line;unicode-bidi:plaintext;text-align:start;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px;overflow-wrap:anywhere}
 summary{padding-block:9px}
+#booksNav{margin-block:14px}
+#books details{margin-block:14px;scroll-margin-top:14px;box-shadow:none}
+#books summary{font-weight:650;color:#433c98}
+#books td,#books th{text-align:start;vertical-align:top;min-width:0}
+#books td:nth-last-child(-n+2){white-space:nowrap}
+#books .sheet{width:100%;max-width:640px}
+#books .sheet td:last-child{text-align:end}
+#books td:first-child,#books th{overflow-wrap:normal;white-space:nowrap}
+#books .sheet td:first-child,#books .sheet th{white-space:normal}
+#books .sum td{font-weight:700;border-top:2px solid var(--edge)}
+#books .balanced{color:#14634f;font-weight:650}
+@media print{
+  #booksNav,#books button{display:none!important}
+  body.print-group #groupAccounts:has(.print-only)>:not(#books),#books:has(.print-only)>:not(.print-only){display:none!important}
+}
+#sampleTools{flex-wrap:wrap}
+#rolePreview{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#rolePreview span{font-weight:600}
+#building #rolePreview button{flex:1 1 auto;margin:0}
+#building #rolePreview button[aria-pressed=true]{background:var(--accent);color:#fff}
+@media(max-width:680px){#rolePreview,#rolePreview span{flex-basis:100%}#books td,#books th{font-size:13px;padding:6px 3px}}
 </style>
 <header><strong><i aria-hidden="true"><svg><use href="#i-building"/></svg></i>دفتر الإقامات</strong>
 <span id="plan"></span>
@@ -400,6 +421,7 @@ summary{padding-block:9px}
 </dialog>
 <details id="settings">
   <summary id="identity"></summary>
+  <p id="demoUsers" hidden>لا تحتاج التجربة إلى حساب. في النسخة الكاملة لكل مستخدم اسم وكلمة مرور.</p>
   <button id="logout">خروج</button>
   <form id="passwordForm" class="grid">
     <label>كلمة المرور الحالية<input type="password" name="old" autocomplete="current-password" required></label>
@@ -410,7 +432,7 @@ summary{padding-block:9px}
   <label>المالك<select id="exportFor"></select></label><button id="exportOwner">تنزيل نسخة المالك</button> <span id="lastExport"></span>
 </section>
   <div id="manage" hidden>
-    <h2>المستخدمون</h2>
+    <div id="userAdmin"><h2>المستخدمون</h2>
     <p class="warning">هذه حماية بسيطة فقط. يمكن لمن يستخدم الجهاز أو تخزين المتصفح تجاوزها. تحتاج الحماية الفعلية إلى خادم يتحقق من الهوية والصلاحيات.</p>
     <p>اختر مستخدماً لتعديله. اترك كلمة المرور فارغة لتبقى كما هي. المالك والمدير يريان كل المباني.</p><div id="people"></div>
     <form id="userForm" class="grid">
@@ -420,7 +442,7 @@ summary{padding-block:9px}
       <label>كلمة المرور للمستخدم الجديد<input type="password" name="secret" autocomplete="new-password"></label>
       <label><input type="checkbox" name="disabledUser">إيقاف الحساب</label>
       <button>حفظ المستخدم</button>
-    </form>
+    </form></div>
     <button id="unlock" hidden>تفعيل النسخة المشتراة</button>
     <h2>ألوان خريطة الدخل</h2>
     <form id="paletteForm"><div class="grid" id="swatches"></div>
@@ -450,6 +472,12 @@ summary{padding-block:9px}
     <a href="?demo=daily">١ · يومي</a>
     <a href="?demo=monthly">٢ · شهري</a>
     <a href="?demo=hybrid">٣ · هجين</a>
+  </div>
+  <div id="rolePreview" role="group" aria-label="عرض البرنامج بدور"><span>عرض البرنامج بدور</span>
+    <button type="button" class="light" data-role="owner">المالك</button>
+    <button type="button" class="light" data-role="admin">المدير</button>
+    <button type="button" class="light" data-role="accountant">المحاسب</button>
+    <button type="button" class="light" data-role="receptionist">موظف الاستقبال</button>
   </div>
   <button class="light" id="loadSample" hidden>تحميل مثال جاهز</button>
   <button class="light" id="resetBuilding"><svg aria-hidden="true"><use href="#i-reset"/></svg>إعادة الضبط</button>
@@ -724,8 +752,15 @@ summary{padding-block:9px}
     <label>شهر التقرير<input type="month" id="reportMonth"></label>
     <label id="ownerChoice">كشف المالك<select id="ownerFilter"></select></label>
   </div>
+  <nav id="booksNav" class="actions" aria-label="الحسابات والقوائم المالية">
+    <button type="button" class="secondary" data-book="chart">دليل الحسابات</button>
+    <button type="button" class="secondary" data-book="journal">قيود اليومية</button>
+    <button type="button" class="secondary" data-book="trialBalance">ميزان المراجعة</button>
+    <button type="button" class="secondary" data-book="balanceSheet">قائمة المركز المالي</button>
+  </nav>
   <div id="heat"></div>
   <div id="groupReport"></div>
+  <div id="books"></div>
 </section>
 </div>
 <dialog id="profit"><form method="dialog"><button>إغلاق</button></form><div id="profitDetail"></div></dialog>
@@ -761,7 +796,7 @@ summary{padding-block:9px}
 <label>الدفع من<select name="fund"><option value="cash">الصندوق</option><option value="bank">البنك</option></select></label></div>
 <button>تسجيل الصرف</button></form></details>
 <div id="reports">
-<details id="accountTools" data-accounts><summary>تصحيح الأرصدة</summary>
+<details id="accountTools"><summary>تصحيح الأرصدة</summary>
   <p>اختر الوحدة أعلاه. انقل المبلغ بين حسابين أو اعكس العملية الخطأ ثم سجلها من جديد.</p>
   <form id="transfer" class="grid">
     <label>من<select name="from"></select></label><label>إلى<select name="to"></select></label>
@@ -776,10 +811,10 @@ summary{padding-block:9px}
   </form>
 </details>
 
-<details data-accounts><summary>ملخص حسابات الوحدة آخر الشهر (ميزان المراجعة)</summary><div id="trial"></div></details>
+<details><summary>ملخص حسابات الوحدة آخر الشهر (ميزان المراجعة)</summary><div id="trial"></div></details>
 <details><summary>عمليات الشهر وتصحيح الأخطاء</summary><p>تُعكس تسوية المقدم تلقائياً عند عكس أصل السند.</p><div id="entries"></div></details>
 <details><summary>سجل العمليات</summary><div id="audit"></div></details>
-<details data-accounts><summary>إقفال الأشهر لجميع الوحدات</summary><p id="closed"></p>
+<details><summary>إقفال الأشهر لجميع الوحدات</summary><p id="closed"></p>
 <button id="closeMonth" class="secondary">إقفال الدفتر حتى نهاية الشهر المختار</button></details>
 </div></div></section>
 <section id="unitFile" hidden><h2>سجل أنماط الوحدة</h2><p id="fileTitle"></p><div id="timeline"></div>
@@ -836,6 +871,11 @@ const Stays = (() => {
   const funds = {cash: 'نقدي', card: 'مدى / شبكة', bank: 'تحويل بنكي'};
   const accounts = {...funds, ar: 'ذمم العملاء', advance: 'دفعات مقدمة', deferred: 'إيجار مؤجل',
     deposit: 'تأمينات محتجزة', owner: 'مستحق للمالك', commission: 'إيراد عمولة الإدارة'};
+  // The operator's books. Rent after the fee is owed to the property owner, so
+  // the operator's own profit is the management fee.
+  const chart = {cash:['1100','asset'], card:['1110','asset'], bank:['1120','asset'], ar:['1200','asset'],
+    advance:['2100','liability'], deferred:['2200','liability'], deposit:['2300','liability'], owner:['2400','liability'],
+    commission:['4100','income']};
   const allowed = (phase, mode) => typeof mode === 'string' && Object.hasOwn(modes, mode) &&
     (phase === 3 || phase === (mode === 'daily' ? 1 : 2));
   function assert(ok, message = 'بيانات غير صالحة أو نسخة غير متوافقة.') {
@@ -1568,7 +1608,7 @@ const Stays = (() => {
       .map(p => ({period:p.id, mode:p.mode, start:p.start < start ? start : p.start,
         end:!p.end || p.end > end ? end : p.end, occupied:0, rent:0, commission:0, expense:0, net:0}));
     const result = {rows, occupied:0, vacant:0, turnover:0, rent:0, commission:0, expense:0,
-      collected:0, payout:0, net:0, opening:0, closing:0, payable:0, due:0, deferred:0, held:0, maintenance:0, items:[], proration:[]};
+      collected:0, payout:0, net:0, opening:0, closing:0, earlier:0, payable:0, due:0, deferred:0, held:0, maintenance:0, items:[], proration:[]};
     const byId = new Map(rows.map(r => [r.period,r]));
     for (let d = start; d < end; d = shift(d,1)) {
       const p = periodAt(db,unit,d);
@@ -1591,6 +1631,7 @@ const Stays = (() => {
     const opening = trial(entries,shift(start,-1)), closing = trial(entries);
     result.opening = 0-opening.owner;
     result.closing = 0-closing.owner;
+    result.earlier = 0-opening.commission;
     result.due = closing.ar;
     result.held = 0-closing.deposit;
     result.prepaid = 0-closing.advance;
@@ -1656,7 +1697,7 @@ const Stays = (() => {
   // receivables and held balances are closing amounts, never daily snapshots.
   function rollup(items) {
     const fields = ['occupied','rent','commission','expense','net','held','deferred','unearned','prepaid','due'];
-    const totals = [...fields,'maintenance','opening','closing','collected','payout','payable','vacant','turnover'];
+    const totals = [...fields,'maintenance','opening','closing','earlier','collected','payout','payable','vacant','turnover'];
     const zero = keys => Object.fromEntries(keys.map(k=>[k,0]));
     const result = {...zero(totals), trial:trial([]), modes:{}};
     function sum(target, source, keys) {
@@ -1689,6 +1730,21 @@ const Stays = (() => {
     return {month,buildings,...report};
   }
 
+  // Every balance of the trial balance lands on one line here. An owner who owes
+  // more than their rent becomes an asset. Fees are split into earlier and this month.
+  function balanceSheet({trial:t, earlier}) {
+    const rows = group => Object.keys(chart).filter(code=>chart[code][1] === group);
+    const assets = rows('asset').map(code=>({code,amount:t[code]}));
+    if (t.owner > 0) assets.push({code:'ownerDue',amount:t.owner});
+    const liabilities = rows('liability').filter(code=>code !== 'owner' || t.owner <= 0)
+      .map(code=>({code,amount:0-t[code]}));
+    const equity = [{code:'earlier',amount:earlier},{code:'current',amount:add(0-t.commission,0-earlier)}];
+    const total = list => list.reduce((sum,row)=>add(sum,row.amount),0);
+    const totals = {assets:total(assets),liabilities:total(liabilities),equity:total(equity)};
+    assert(totals.assets === add(totals.liabilities,totals.equity),'قائمة المركز المالي غير متوازنة.');
+    return {assets,liabilities,equity,totals};
+  }
+
   function compare(db, unit, to, assumptions, phase = 3) {
     assert(phase === 3 && validDate(to) && to <= localDay() && unitById(db,unit));
     const {night, nightsSold, monthly, dailyCosts, monthlyCosts, bps} = assumptions;
@@ -1701,7 +1757,7 @@ const Stays = (() => {
       monthly:rent-feeFor(rent,bps)-monthlyCosts};
   }
 
-  return {planFor, consentFor, defaultPlan, readPlan, validDate,layout, scope, format, modes, vatTypes, funds, accounts, allowed, assert, cents, add, price, schedule,
+  return {planFor, consentFor, defaultPlan, readPlan, validDate,layout, scope, format, modes, vatTypes, funds, accounts, chart, balanceSheet, allowed, assert, cents, add, price, schedule,
     cycles, feeFor, localDay, nights, shift, anniversary, monthOf, periodAt, current, calendarFree,
     isBlock, outstanding, trial, balance, payable, statement, buildingStatement, portfolio, compare, blank, run, restore, backup};
 })();
@@ -1948,9 +2004,6 @@ const Language = (() => {
     "اختر شهراً لعرض الدخل.": "Choose a month to see income.",
     "لا توجد وحدات في هذا المبنى.": "This building has no units.",
     "لا توجد نتائج.": "No results.",
-    "الحسابات حسب نوع المبلغ (دليل الحسابات وميزان المراجعة)": "Amounts by account (chart of accounts and trial balance)",
-    "الجانب الأيمن (مدين)": "Left side (debit)",
-    "الجانب الأيسر (دائن)": "Right side (credit)",
 
     "اسم المستخدم": "Username",
     "كلمة المرور": "Password",
@@ -2167,6 +2220,46 @@ const Language = (() => {
     "استعادة العينة وحذف التعديلات التجريبية في هذه المرحلة فقط؟": "Reset only this phase's sample and discard its changes?",
     "تمت استعادة البيانات التجريبية.": "Sample restored.",
     "تحميل مثال جاهز": "Load an example",
+    "المبلغ السالب يعني أن ما دفع من هذا الحساب أكثر مما سجل فيه.": "A minus amount means more was paid out of this account than was recorded in it.",
+    "عرض البرنامج بدور": "View the program as",
+    "لا تحتاج التجربة إلى حساب. في النسخة الكاملة لكل مستخدم اسم وكلمة مرور.": "The demo needs no account. In the full program each user has a name and password.",
+    "الحسابات والقوائم المالية": "Accounts and financial reports",
+    "دليل الحسابات": "Chart of accounts",
+    "قيود اليومية": "Journal entries",
+    "ميزان المراجعة": "Trial balance",
+    "قائمة المركز المالي": "Balance sheet",
+    "الأصول (ما لدينا)": "Assets (what we have)",
+    "الالتزامات (ما علينا)": "Liabilities (what we owe)",
+    "الإيرادات (ما كسبناه)": "Income (what we earned)",
+    "حقوق الملكية (ما يبقى لنا)": "Equity (what is left for us)",
+    "الرقم": "Number",
+    "النوع": "Type",
+    "ماذا يعني؟": "What it means",
+    "شهر": "Month",
+    "مبالغ على المالك لنا": "Owed to us by the owner",
+    "ربح أو خسارة الأشهر السابقة": "Profit or loss from earlier months",
+    "ربح أو خسارة هذا الشهر": "Profit or loss this month",
+    "مجموع الأصول": "Total assets",
+    "مجموع الالتزامات": "Total liabilities",
+    "مجموع حقوق الملكية": "Total equity",
+    "مجموع الالتزامات وحقوق الملكية": "Total liabilities and equity",
+    "القائمة متوازنة. الأصول تساوي الالتزامات مع حقوق الملكية.": "The sheet balances. Assets equal liabilities plus equity.",
+    "قائمة المركز المالي غير متوازنة.": "The balance sheet does not balance.",
+    "هذه حسابات من يدير العقار. نصيب المالك من الإيجار يظهر ضمن الالتزامات لأنه مبلغ يدفع له، والربح هنا هو عمولة الإدارة. لا تشمل القائمة رأس المال ولا مصروفات المكتب لأنها لا تسجل في البرنامج.": "These are the books of whoever manages the property. The owner’s share of rent is a liability because it must be paid to them, and the profit here is the management fee. Capital and office expenses are not included because the program does not record them.",
+    "طباعة قائمة المركز المالي": "Print balance sheet",
+    "قائمة بكل الحسابات. كل حساب يجمع نوعاً واحداً من المبالغ.": "A list of every account. Each account collects one kind of amount.",
+    "كل عملية تسجل في حسابين أو أكثر، ومجموع المدين يساوي مجموع الدائن.": "Every transaction is recorded in two or more accounts, and total debits equal total credits.",
+    "رصيد كل حساب. تساوي المجموعين يعني أن القيود متوازنة.": "The balance of every account. Equal totals mean the entries balance.",
+    "ما لدينا وما علينا في هذا التاريخ، وما يبقى بعد ذلك.": "What we have and what we owe on this date, and what is left.",
+    "النقد الموجود في الصندوق": "Cash in the cash box",
+    "مبالغ دفعت بالشبكة": "Money paid by card",
+    "المال في الحساب البنكي": "Money in the bank account",
+    "إيجار مستحق لم يدفعه المستأجرون بعد": "Rent that is due but not yet paid by tenants",
+    "مبالغ دفعها المستأجرون قبل موعدها": "Money tenants paid before it was due",
+    "إيجار يخص أياماً لم تأت بعد": "Rent for days that have not happened yet",
+    "تأمينات نعيدها للمستأجرين": "Deposits we return to tenants",
+    "نصيب المالك الذي لم يدفع له بعد": "The owner’s share not yet paid to them",
+    "أجر إدارة العقار، وهو دخل من يديره": "The fee for managing the property, earned by the manager",
     "حذف كل ما أدخلته في التجربة والبدء من أرض فارغة؟": "Delete everything you entered in this trial and start from an empty plot?",
     "يمكنك البدء من جديد.": "You can start again.",
     "استبدال ما أدخلته في التجربة ببيانات المثال؟": "Replace what you entered in this trial with the example?",
@@ -2580,15 +2673,19 @@ const Access = (() => {
       throw Error('تحقق من اسم المستخدم وكلمة المرور أو راجع المدير.');
     return user;
   }
-  const samples = [
-    {"name":"owner","role":"owner","salt":"g5YqIZgfeh5duf/qIggH6w==","digest":"7AqdUrFIp9I3BiwgztiDpGThQ6g1yuzK2WAH6p6t7Ho="},
-    {"name":"admin","role":"admin","salt":"gKTplncsIbF+26aU8/5SwQ==","digest":"MYwW9DtFUEzHyPGoDqtedeGxABLwnuSnMTiud26x1vo="},
-    {"name":"accountant","role":"accountant","salt":"Y6+Rk1ll6CkDuAa0ivFN6Q==","digest":"araF6Qi9Jw4j83pnKeTzXzEAhxcrlrscsJHp4BLOyJM="},
-    {"name":"receptionist","role":"receptionist","salt":"gaUGqZ9uF/RSwA55QWxO/Q==","digest":"vO71P/wUf8ui8SLA6HL8BnCroRCoQwSUEJlfiWJWRzA="},
-  ];
+  // Demos have no accounts or passwords. A visitor only picks which role to preview.
+  function preview() {
+    const key = 'stays.demo.role';
+    const users = ()=>roles.map(role=>({name:role,role}));
+    const current = ()=>users().find(u=>u.role===sessionStorage.getItem(key)) || users()[0];
+    const choose = role=>sessionStorage.setItem(key,role);
+    const refuse = async()=>{ throw Error(denied); };
+    return {users,current,choose,login:refuse,update:refuse,change:refuse,logout:()=>sessionStorage.removeItem(key),key};
+  }
   function directory(sample) {
-    const key = 'stays.users.'+(sample?'demo':'local');
-    const users = ()=>JSON.parse(localStorage.getItem(key) || 'null') || (sample?samples:[]);
+    if (sample) return preview();
+    const key = 'stays.users.local';
+    const users = ()=>JSON.parse(localStorage.getItem(key) || 'null') || [];
     const save = list=>localStorage.setItem(key,JSON.stringify(list));
     function current() {
       const session = JSON.parse(sessionStorage.getItem(key) || 'null');
@@ -3243,11 +3340,13 @@ function buildingHub() {
   $('openReports').onclick = () => $('groupAccounts').scrollIntoView();
   $('ownerFilter').onchange = () => guarded(report);
   $('reportMonth').onchange = () => guarded(report);
-  $('printGroup').onclick = () => {
-    document.body.classList.add('print-group');
-    window.print();
-    document.body.classList.remove('print-group');
-  };
+  $('printGroup').onclick = () => printPage();
+  // Plain meanings for an owner who is not an accountant.
+  const meanings = {cash:'النقد الموجود في الصندوق',card:'مبالغ دفعت بالشبكة',bank:'المال في الحساب البنكي',
+    ar:'إيجار مستحق لم يدفعه المستأجرون بعد',advance:'مبالغ دفعها المستأجرون قبل موعدها',
+    deferred:'إيجار يخص أياماً لم تأت بعد',deposit:'تأمينات نعيدها للمستأجرين',
+    owner:'نصيب المالك الذي لم يدفع له بعد',commission:'أجر إدارة العقار، وهو دخل من يديره'};
+  let opened = new Set(['balanceSheet']);
 
   function draw() {
     const building = site();
@@ -3419,12 +3518,16 @@ function buildingHub() {
   }
 
   function report() {
+    Access.requireRole(directory.current(),'reports');
+    const shown = $('books').querySelectorAll('details');
+    if (shown.length) opened = new Set([...shown].filter(el=>el.open).map(el=>el.id));
     const month = $('reportMonth').value;
     const owner = site() ? $('ownerFilter').value : '';
     $('ownerChoice').hidden = !site();
     $('reportTitle').textContent = site() ? t('كشف المبنى · ')+buildingName(site()) : db.compounds.find(k=>k.id===compoundId)?.title || t('تقرير جميع المباني');
     if (site()) $('reportTitle').insertAdjacentHTML('afterbegin',mark(site()));
-    $('groupReport').innerHTML = $('heat').innerHTML = '';
+    $('groupReport').innerHTML = $('heat').innerHTML = $('books').innerHTML = '';
+    $('booksNav').hidden = !month;
     $('printGroup').disabled = !month;
     if (!month) { $('heat').textContent=t('اختر شهراً لعرض الدخل.'); return; }
     const s = site() ? Stays.buildingStatement(db,siteId,month,owner) : Stays.portfolio(db,month,{compound:compoundId || undefined});
@@ -3454,7 +3557,8 @@ function buildingHub() {
       row(t('الرصيد الافتتاحي'),s.opening)+row(t('المبلغ الذي استلمته'),s.collected)+row(t('إيجار لم يدفع بعد'),s.due)+
       row(t('مصروفات المالك'),s.expense)+
       row(t('المصروف للمالك'),s.payout)+row(t('الرصيد الختامي'),s.closing)+row(t('المتاح للصرف من المحصّل'),s.payable)+'</div>'+
-      (phase >= 2 ? chart(s.trial) : '')+(site()?historyTable(s.units):'');
+      (site()?historyTable(s.units):'');
+    $('books').innerHTML = books(s,month,owner);
   }
 
   function historyTable(units) {
@@ -3467,18 +3571,79 @@ function buildingHub() {
           labels[e.type],esc([e.guest,e.ref,e.memo,e.title].filter(Boolean).join(' · '))]))+'</details>';
   }
 
-  function chart(balances) {
+  // The four accounting reports share the month, building, compound and owner of the page.
+  function books(s,month,owner) {
+    const signed = n => [n>0 ? money(n) : '',n<0 ? money(-n) : ''];
+    const total = cells => cells.map(c=>'<b>'+c+'</b>');
+    const last = shift(Stays.anniversary(month+'-01',1),-1), end = last < localDay() ? last : localDay();
+    const place = site() ? buildingName(site()) : db.compounds.find(k=>k.id===compoundId)?.title || t('جميع المباني');
+    const scope = '<p class="muted">'+esc(place)+(owner ? ' · '+esc(owner) : '')+' · ';
+    const until = scope+t('حتى تاريخ')+' <bdi>'+end+'</bdi></p>';
+    const book = (key,title,help,body) => '<details id="'+key+'"'+(opened.has(key)?' open':'')+'><summary>'+t(title)+'</summary><p>'+t(help)+'</p>'+body+'</details>';
+    const groups = {asset:t('الأصول (ما لدينا)'),liability:t('الالتزامات (ما علينا)'),income:t('الإيرادات (ما كسبناه)')};
+    const codes = Object.keys(Stays.chart);
+
+    const accountsTable = reportTable([t('الرقم'),t('الحساب'),t('الرصيد'),t('النوع'),t('ماذا يعني؟')],
+      codes.map(code=>[Stays.chart[code][0],accounts[code],balanceLabel(s.trial[code]),groups[Stays.chart[code][1]],t(meanings[code])]));
+
     let debit = 0, credit = 0;
-    const rows = Object.entries(balances).map(([code,value])=>{
-      debit = Stays.add(debit,Math.max(value,0));
-      credit = Stays.add(credit,Math.max(-value,0));
-      return [code,accounts[code],money(Math.max(value,0)),money(Math.max(-value,0))];
-    });
+    const units = new Map((site() ? s.units : s.buildings.flatMap(b=>b.units)).map(u=>[u.id,u]));
+    const lines = db.journal.filter(j=>units.has(j.unit) && j.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date))
+      .flatMap(j=>j.lines.map((l,i)=>{
+        debit = Stays.add(debit,l.debit);
+        credit = Stays.add(credit,l.credit);
+        return [...(i ? ['','',''] : ['<bdi>'+j.date+'</bdi>',site() ? esc(unitById(j.unit).title) : esc(pathFor(unitById(j.unit))),labels[j.kind]+' '+esc(j.memo || '')+(j.ref ? ' · '+esc(j.ref) : '')]),
+          accounts[l.account],l.debit ? money(l.debit) : '',l.credit ? money(l.credit) : ''];
+      }));
     assert(debit === credit,t('أرصدة المباني لا تطابق الدفتر.'));
-    rows.push(['',t('الإجمالي'),money(debit),money(credit)]);
-    return '<details id="chart"><summary>'+t('الحسابات حسب نوع المبلغ (دليل الحسابات وميزان المراجعة)')+'</summary>'+
-      reportTable([t('الرمز'),t('الحساب'),t('الجانب الأيمن (مدين)'),t('الجانب الأيسر (دائن)')],rows)+'</details>';
+    if (lines.length) lines.push(total([t('الإجمالي'),'','','',money(debit),money(credit)]));
+    const journalTable = reportTable([t('التاريخ'),t('الوحدة'),t('العملية'),t('الحساب'),t('مدين'),t('دائن')],lines);
+
+    const sums = codes.reduce(([d,c],code)=>[Stays.add(d,Math.max(s.trial[code],0)),Stays.add(c,Math.max(-s.trial[code],0))],[0,0]);
+    assert(sums[0] === sums[1],t('أرصدة المباني لا تطابق الدفتر.'));
+    const trialTable = reportTable([t('الرقم'),t('الحساب'),t('مدين'),t('دائن')],
+      [...codes.map(code=>[Stays.chart[code][0],accounts[code],...signed(s.trial[code])]),total(['',t('الإجمالي'),...sums.map(money)])]);
+
+    const sheet = Stays.balanceSheet(s);
+    const names = {...accounts,ownerDue:t('مبالغ على المالك لنا'),earlier:t('ربح أو خسارة الأشهر السابقة'),current:t('ربح أو خسارة هذا الشهر')+' <bdi>'+month+'</bdi>'};
+    const part = (title,rows,label,sum) => '<tbody><tr><th colspan="2">'+title+'</th></tr>'+
+      rows.map(r=>'<tr data-line="'+r.code+'"><td>'+names[r.code]+'</td><td>'+money(r.amount)+'</td></tr>').join('')+
+      '<tr class="sum"><td>'+label+'</td><td>'+money(sum)+'</td></tr></tbody>';
+    const {assets,liabilities,equity} = sheet.totals;
+    const sheetTable = '<div style="overflow:auto"><table class="sheet">'+
+      part(groups.asset,sheet.assets,t('مجموع الأصول'),assets)+
+      part(groups.liability,sheet.liabilities,t('مجموع الالتزامات'),liabilities)+
+      part(t('حقوق الملكية (ما يبقى لنا)'),sheet.equity,t('مجموع حقوق الملكية'),equity)+
+      '<tbody><tr class="sum"><td>'+t('مجموع الالتزامات وحقوق الملكية')+'</td><td>'+money(Stays.add(liabilities,equity))+'</td></tr></tbody></table></div>'+
+      '<p class="balanced">✓ '+t('القائمة متوازنة. الأصول تساوي الالتزامات مع حقوق الملكية.')+'</p>'+
+      (sheet.assets.some(r=>r.amount<0) ? '<p class="muted">'+t('المبلغ السالب يعني أن ما دفع من هذا الحساب أكثر مما سجل فيه.')+'</p>' : '')+
+      '<p class="muted">'+t('هذه حسابات من يدير العقار. نصيب المالك من الإيجار يظهر ضمن الالتزامات لأنه مبلغ يدفع له، والربح هنا هو عمولة الإدارة. لا تشمل القائمة رأس المال ولا مصروفات المكتب لأنها لا تسجل في البرنامج.')+'</p>'+
+      '<button type="button" class="secondary" data-print="balanceSheet">'+t('طباعة قائمة المركز المالي')+'</button>';
+
+    return '<h3>'+t('الحسابات والقوائم المالية')+'</h3>'+
+      book('chart','دليل الحسابات','قائمة بكل الحسابات. كل حساب يجمع نوعاً واحداً من المبالغ.',until+accountsTable)+
+      book('journal','قيود اليومية','كل عملية تسجل في حسابين أو أكثر، ومجموع المدين يساوي مجموع الدائن.',scope+t('شهر')+' <bdi>'+month+'</bdi></p>'+journalTable)+
+      book('trialBalance','ميزان المراجعة','رصيد كل حساب. تساوي المجموعين يعني أن القيود متوازنة.',until+trialTable)+
+      book('balanceSheet','قائمة المركز المالي','ما لدينا وما علينا في هذا التاريخ، وما يبقى بعد ذلك.',until+sheetTable);
   }
+  function printPage(only) {
+    const closed = [...$('books').querySelectorAll('details:not([open])')];
+    closed.forEach(el=>el.open = true);
+    document.body.classList.add('print-group');
+    if (only) $(only).classList.add('print-only');
+    window.print();
+    if (only) $(only).classList.remove('print-only');
+    document.body.classList.remove('print-group');
+    closed.forEach(el=>el.open = false);
+  }
+  $('booksNav').onclick = e => {
+    const target = e.target.dataset.book && $(e.target.dataset.book);
+    if (!target) return;
+    target.open = true;
+    target.querySelector('summary').focus({preventScroll:true});
+    target.scrollIntoView();
+  };
+  $('books').onclick = e => { if (e.target.dataset.print) printPage(e.target.dataset.print); };
   return {draw,added};
 }
 </script>
@@ -4469,8 +4634,6 @@ if (!policy.entitled) {
   $('removeBuilding').hidden = true;
 }
 $('resetBuilding').hidden = !admin;
-// Corrections and the activity log stay available in every plan.
-$('reports').querySelectorAll('[data-accounts]').forEach(el=>el.hidden = phase===1);
 
 const key = Stays.format + (example ? sampleKey : demo ? '.demo' : '');
 const tools = buildingTools(Stays,t);
@@ -4626,6 +4789,18 @@ $('tryBuilding').hidden = example;
 $('tryBuilding').href = '?demo='+routes[plan];
 $('deskLink').hidden = publicTrial || !(demo || example);
 $('sampleTools').hidden = !(demo || example);
+// No sign-in in a demo. The role buttons only change which view is shown.
+if (demo || example) {
+  for (const el of ['logout','passwordForm','userAdmin']) $(el).hidden = true;
+  $('demoUsers').hidden = false;
+  for (const button of $('rolePreview').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(button.dataset.role === actor.role));
+    button.onclick = ()=>{
+      directory.choose(button.dataset.role);
+      location.reload();
+    };
+  }
+}
 $('demoLinks').hidden = publicTrial || !example || plan !== 3;
 $('loadSample').hidden = !publicTrial || !admin;
 if (example) {
@@ -4945,6 +5120,7 @@ submit(pf, async c => {
 },$('payError'));
 
 function openFile(ref, showModes = false) {
+  Access.requireRole(directory.current(),'reports');
   assert(belongs(ref),t('اختر وحدة من المبنى الحالي.'));
   assert(!showModes || phase === 3,t('التحويل متاح في الباقة الكاملة فقط.'));
   $('month').value = $('reportMonth').value || monthOf(localDay());
@@ -4957,6 +5133,7 @@ function openFile(ref, showModes = false) {
   section.scrollIntoView();
 }
 function drawStatement() {
+  Access.requireRole(directory.current(),'reports');
   const unit = selectedUnit(), month = $('month').value;
   $('statement').innerHTML = $('unitStays').innerHTML = '';
   $('reports').hidden = !unit || !month;
@@ -5344,7 +5521,7 @@ function drawSettings() {
   $('manage').hidden = !admin;
   $('look').hidden = !admin || !site();
   $('accountForm').hidden = !!(actor.building || actor.compound);
-  $('closeMonth').parentElement.hidden = phase===1 || !!(actor.building || actor.compound);
+  $('closeMonth').parentElement.hidden = !!(actor.building || actor.compound);
   options($('transfer').from,Object.entries(funds));
   options($('transfer').to,Object.entries(funds));
   $('transfer').date.value = localDay();
@@ -5390,6 +5567,7 @@ submit($('passwordForm'),async c=>{
 $('logout').onclick = ()=>{directory.logout();location.reload();};
 
 function drawReception() {
+  if (/accounts|reports/i.test(location.hash)) say(t(Access.denied));
   $('front').hidden = false;
   $('buildingList').hidden = !site();
   drawResults();
@@ -5460,14 +5638,13 @@ window.addEventListener('storage',e=>{
   if (e.key===directory.key || e.key===entitlementKey) location.reload();
 });
 if (!actor) {
-  $('accountHint').textContent = example || demo ? t('بيانات تجريبية') : directory.users().length ? t('دفتري') :
+  $('accountHint').textContent = directory.users().length ? t('دفتري') :
     t('أنشئ حساب المالك. استخدم ثمانية أحرف على الأقل.');
-  $('otherSpace').hidden = publicTrial;
-  $('otherSpace').href = example || demo?'?desk=1':'?demo='+routes[plan];
-  $('otherSpace').textContent = example || demo?t('دفتري'):t('تجربة المبنى');
+  $('otherSpace').href = '?demo='+routes[plan];
+  $('otherSpace').textContent = t('تجربة المبنى');
   $('signIn').showModal();
 } else {
-  $('identity').textContent = actor.name+' · '+roleLabels[actor.role]+' · '+t('الإعدادات');
+  $('identity').textContent = (demo || example ? '' : actor.name+' · ')+roleLabels[actor.role]+' · '+t('الإعدادات');
   start();
 }
 </script>
