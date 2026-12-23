@@ -493,7 +493,7 @@ summary{padding-block:9px}
   #books th {font-weight:700}
   #books :is(#journal,#trialBalance) :is(td,th):nth-last-child(-n+2),
   #books #chart td:nth-child(3),#books .sheet td:last-child {
-    font-weight:650;text-align:end;white-space:nowrap;direction:ltr
+    font-weight:650;text-align:end;white-space:nowrap
   }
   #books :is(#journal,#trialBalance) tr:last-child td {background:#d7e9de}
   #books #chart td:nth-last-child(-n+2) {white-space:normal;min-width:145px}
@@ -3554,7 +3554,7 @@ function buildingModel(floors, compact, states, number, building, t = value=>val
       const size = compact ? 33 : 22;
       const length = Math.min(bay-28, Math.max(compact ? 94 : 76, name.length*size*.72+34));
       const short = name.length > (compact ? 5 : 8) ? name.slice(0,compact ? 4 : 7)+'…' : name;
-      const description = esc(name+'، '+states[u.state]+'، '+t("الطابق")+' '+number(floor));
+      const description = esc([name,states[u.state],t("الطابق")+' '+number(floor)].join(Language.english ? ', ' : '، '));
       return `<g class="unit-zone" transform="translate(${x} 13)" tabindex="0" role="button" aria-haspopup="dialog"
           data-state="${u.state}" data-unit-id="${u.id}" aria-label="${description}">
         <title>${description}</title>
@@ -4564,7 +4564,7 @@ function businessTools() {
     $('comparisonList').innerHTML = list.map(c=>{
       const b = stayById(c.booking);
       const issues = records.differences(db,c);
-      return '<h3>'+esc(c.number)+' · '+(issues.length?t('راجع الاختلافات')+' · '+issues.map(t).join('، '):t('مطابق'))+'</h3>'+
+      return '<h3>'+esc(c.number)+' · '+(issues.length?t('راجع الاختلافات')+' · '+issues.map(t).join(Language.english ? ', ' : '، '):t('مطابق'))+'</h3>'+
         reportTable(['',t('اسم العميل'),t('الوحدة'),t('البداية'),t('النهاية'),t('قيمة العقد')],[
           [t('التطبيق'),esc(b.guest),esc(pathFor(unitById(b.unit))),b.start,b.end,money(b.total)],
           [t('إيجار'),esc(c.tenant),esc(pathFor(unitById(c.expectedUnit))),c.start,c.end,money(cents(c.rent))]])+
@@ -5862,7 +5862,7 @@ function drawFile() {
 }
 function conflicts() {
   const blockers = db.bookings.filter(b=>b.unit === selectedUnit() && (b.end > sf.end.value || b.status === 'in'));
-  $('conflicts').textContent = blockers.length ? t('يمنع التحويل · ')+blockers.map(b=>b.guest+' '+t('حتى')+' '+b.end).join('، ') : '';
+  $('conflicts').textContent = blockers.length ? t('يمنع التحويل · ')+blockers.map(b=>b.guest+' '+t('حتى')+' '+b.end).join(Language.english ? ', ' : '، ') : '';
   return blockers.length;
 }
 fileUnit.onchange = drawFile;
