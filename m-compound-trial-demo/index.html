@@ -418,7 +418,7 @@ summary{padding-block:9px}
   #desk,#building {width:min(92%,1180px)}
   #settings {width:100%;padding:4px 18px}
   #building {padding-top:16px}
-  body :is(section,details),#studio,#firstBuilding {
+  body :is(section,details):not(#land),#studio,#firstBuilding {
     border:1px solid var(--edge);
     border-radius:16px;
     box-shadow:0 3px 10px #47361706;
@@ -440,16 +440,16 @@ summary{padding-block:9px}
   }
   #firstBuilding {
     display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.16fr);
-    column-gap:6%;align-content:center;
+    grid-template-rows:auto auto 1fr;column-gap:6%;align-content:center;
     padding:clamp(24px,4vw,60px);margin-bottom:20px;background:white;
     box-shadow:0 8px 24px #47361709;
   }
-  #firstBuilding h1 {font-size:clamp(26px,2.6vw,36px);line-height:1.35;align-self:end}
+  #firstBuilding h1 {font-size:clamp(26px,2.6vw,36px);line-height:1.35}
   #firstBuilding>p:not(#firstError) {color:var(--muted);margin:0}
-  #firstBuilding>p:not(#firstError)::after {
-    content:"";display:block;height:180px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTkwIj4KICA8Y2lyY2xlIGN4PSIyMjYiIGN5PSI3MyIgcj0iNDkiIGZpbGw9IiNlZmFkNjciLz4KICA8cGF0aCBmaWxsPSIjZWNkOGJlIiBkPSJNNSAxMzVRNjUgNTkgMTcwIDExNVQzNTUgMTA0VjE0OUg1Ii8+CiAgPHBhdGggZmlsbD0iI2QzYjI4ZiIgZD0iTTMzIDEzOVExMjUgMTM1IDIxNiA5OVQzNTUgMTM3VjE1MUgzMyIvPgogIDxwYXRoIGZpbGw9IiNmZmYyZGIiIGQ9Ik0xMDkgMTQ4VjUzaDQ3VjI5aDYxdjUwaDMzdjY5Ii8+CiAgPHBhdGggZmlsbD0iI2M0N2E1MiIgZD0iTTIxNyAyOWwyNCAxMnYzOGgtMjRNMjUwIDc5bDE4IDl2NTloLTE4TTE1NiA1M2wxOSA5djg1aC0xOSIvPgogIDxwYXRoIHN0cm9rZT0iIzgwNTAzOSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA1IDU0aDUzbS02LTI1aDY4bS00MyA1MGg3NiIvPgogIDxwYXRoIGZpbGw9IiMyMzU0NGMiIGQ9Ik0xMjEgNjhoOXYxNmgtOXptMTUgMGg5djE2aC05em0tMTUgMjloOXYxNmgtOXptMTUgMGg5djE2aC05em00OS01M2gxNXYyMmgtMTV6bTUgMTAzdi0zNmExNSAxNSAwIDAgMSAzMCAwdjM2bTEwLTUxaDl2MjJoLTkiLz4KICA8cGF0aCBzdHJva2U9IiM4MjU0M2MiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgZD0iTTgzIDE0OXE4LTQ2LTgtNzVtMjEwIDczcS01LTIzIDQtNDgiLz4KICA8cGF0aCBmaWxsPSIjMjM2NTU3IiBkPSJNNzYgNzZRNDcgNDMgMjYgODhxMjctMTcgNDctOVE0MSA3NiA0NCAxMTZxOS0yMyAzNC0zNSAyMyA3IDI2IDI1IDYtMjctMjMtMzAgMTQtMTIgMzktNC0yMC0yOS00MS0xUTcxIDM5IDUxIDQ0ek0yODggOTlxLTIxLTIxLTM0IDcgMTctMTAgMzAtNC0yMyAzLTE4IDIyIDctMTYgMjItMjAgMTcgNiAyMCAyMiA0LTIyLTE0LTI0IDE1LTYgMzIgNC0xNS0yNS0zNC05IDQtMTkgMTgtMjUtMjMgMS0yMiAyNyIvPgogIDxwYXRoIGZpbGw9IiM3Nzk1N2EiIGQ9Ik0yNCAxNTBxNy0zMyAzMS0xNCA5LTI0IDM0IDEgMTgtMTYgMzggMTFoMTA0cTEwLTI1IDI5LTEzIDEzLTE3IDMyIDMgMjctMjUgNDQgMTIiLz4KICA8cGF0aCBzdHJva2U9IiMyODU4NDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMTIgMTUwaDMzNk04NSAxNjJoOTJtMjAgMGg0OW0tOTAgMTFoNDQiLz4KPC9zdmc+Cg==") center bottom / contain no-repeat;
-  }
-  #firstName,#firstUnits {grid-column:2;grid-row:1/3;align-self:center;min-width:0}
+  /* The drawing stays beside the fields, so every choice is seen as it is made. */
+  #firstLook {position:sticky;top:76px;align-self:start}
+  #building #firstLook svg {display:block;width:100%;max-width:380px;margin-inline:auto;height:auto}
+  #firstName,#firstUnits {grid-column:2;grid-row:1/4;align-self:center;min-width:0}
   #firstLayout>.sample-fields:has(#firstMode[hidden]) label:has([name=kind]) {grid-column:1/-1}
   #firstBuilding input[type=checkbox] {min-height:0}
   #firstBuilding label:has(input[type=checkbox]) {margin:10px 0;cursor:pointer}
@@ -464,7 +464,7 @@ summary{padding-block:9px}
   #firstBuilding label,#editUnit label {display:block;font-weight:600;margin-bottom:14px}
   #firstBuilding :is(input:not([type=checkbox]),select),#editUnit input {margin-top:5px;min-height:48px}
   #firstBuilding button {padding-inline:24px;min-height:48px}
-  #firstNext,#useSample {width:100%}
+  #firstNext,#useSample,#firstCancel {width:100%}
   #firstUnits p {padding:12px;background:#f8f6ef;border-radius:8px}
   #firstPreview {display:block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
   #firstError {grid-column:2;margin:12px 0 0}
@@ -520,7 +520,8 @@ summary{padding-block:9px}
     .building-mode header strong {font-size:17px}
     #plan {font-size:14px}
     #firstBuilding {display:block;padding:20px}
-    #firstBuilding>p:not(#firstError)::after {height:105px;margin-block:6px}
+    #firstLook {position:static}
+    #building #firstLook svg {max-width:230px;margin-block:-14px 4px}
     #firstBuilding h2 {margin-bottom:12px}
     #firstBuilding label {margin-bottom:10px}
     #booksNav,#rolePreview {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -574,7 +575,7 @@ summary{padding-block:9px}
   #building #lockedBuilding {flex-basis:auto;white-space:normal}
   #purchaseLock:empty {display:none}
   #purchaseLock {margin:0;position:fixed;inset:auto;width:min(315px,100vw - 24px);box-shadow:0 5px 24px #34211226}
-  #building #useSample {background:transparent;color:var(--accent);margin-top:4px}
+  #building :is(#useSample,#firstCancel) {background:transparent;color:var(--accent);margin-top:4px}
   #building #firstUnits button {display:inline-flex;margin-top:6px}
   #advancedSetup {background:#f7faf6;padding:4px 14px;box-shadow:none}
   #advancedSetup small {display:block;line-height:1.5;font-weight:400;margin:5px 0 10px;color:var(--muted)}
@@ -601,7 +602,11 @@ summary{padding-block:9px}
   .localized-field:has(input:is([type=date],[type=month],[type=time]))::after {left:10px;right:auto!important;unicode-bidi:isolate}
   .localized-field input:is([type=date],[type=month],[type=time]) {direction:ltr}
   .localized-field input[type=number] {direction:rtl}
+  /* A browser set to Arabic puts the calendar icon over the day. Keep it on the empty side. */
   .localized-field input::-webkit-calendar-picker-indicator {position:absolute;right:14px;left:auto;margin:0}
+  #takenDay {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;padding:10px 14px;border-radius:9px;background:#fbf0d6;color:#6b4a10}
+  #takenDay[hidden] {display:none}
+  #takenDay button {margin:0}
   .localized-field:not([data-display=""]):not(:focus-within) input {color:transparent!important}
   .localized-field:not([data-display=""]):not(:focus-within)::after {
     content:attr(data-display);position:absolute;bottom:10px;right:12px;direction:ltr;pointer-events:none;
@@ -638,7 +643,7 @@ summary{padding-block:9px}
     #results:empty {margin:0}
     #building .building-heading {gap:9px;margin-bottom:12px}
     #building .building-buttons {width:100%;gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    #building .building-buttons:has(#lockedBuilding[hidden]) {grid-template-columns:1fr 1fr}
+    #building .building-buttons:has(#lockedBuilding[hidden]):has(#addBuilding[hidden]) {grid-template-columns:1fr 1fr}
     .restricted #building .building-buttons:has(#lockedBuilding[hidden]) {grid-template-columns:1fr}
     #building .building-buttons :is(button,#lockedBuilding) {font-size:14px;padding:5px;line-height:1.35;gap:4px;min-height:50px}
     #building .building-buttons svg {flex-shrink:0;width:17px}
@@ -665,7 +670,70 @@ summary{padding-block:9px}
 .building-mode header strong.product-mark {display:block;flex:none;margin-inline-end:auto;background:#fbf7ec;border-radius:10px;padding:5px 8px}
 #signIn .product-mark {display:grid;place-items:center;margin:0 0 16px}
 #signIn .product-mark svg {width:117px!important;height:130px!important}
-
+/* The fenced plot. Buttons sit over the drawing, so each building is one large target. */
+@media screen {
+  #land {
+    margin:0 0 20px;padding:clamp(18px,3vw,34px) clamp(12px,3vw,34px) 10px;text-align:center;
+    border:1px solid #e6dcc3;border-radius:18px;box-shadow:0 8px 24px #47361709;
+    background:radial-gradient(ellipse 62% 52% at 50% 62%,#f6e7c2,#fbf5e6 62%,#fffdf8);
+  }
+  #land h1 {margin:0;font-size:clamp(25px,3vw,38px);line-height:1.35;color:#12463b;overflow-wrap:anywhere}
+  #landHint {margin:4px 0 0;color:#5f5a45}
+  #plot {
+    position:relative;container-type:inline-size;margin-inline:auto;direction:ltr;
+    width:min(100%,calc(max(320px,100vh - 375px)*var(--ratio)));aspect-ratio:var(--ratio);
+  }
+  #building #plotView svg {display:block;width:100%;height:100%;overflow:visible}
+  #building #plot button {margin:0;box-shadow:none;filter:none}
+  #building #plot .site {
+    --unit:calc(var(--lot)/200);position:absolute;width:calc(var(--unit)*136);height:calc(var(--unit)*var(--tall));min-width:0;min-height:0;
+    left:calc(var(--x) - var(--unit)*68);top:calc(var(--y) + var(--unit)*(34 - var(--tall)));padding:0;background:transparent;pointer-events:none;
+  }
+  /* A building answers where it is drawn, and its name always answers, even in front of a taller neighbour. */
+  #plot .site i {
+    position:absolute;inset:0;pointer-events:auto;
+    clip-path:polygon(50% 0,100% calc(var(--unit)*34),100% calc(100% - var(--unit)*34),50% 100%,0 calc(100% - var(--unit)*34),0 calc(var(--unit)*34));
+  }
+  #plot .site span {
+    position:absolute;z-index:1;left:50%;bottom:calc(var(--unit)*-20);translate:-50%;pointer-events:auto;max-width:calc(var(--lot)*.94);padding:.3em .75em;border-radius:9px;background:#fffdf7f2;border:1px solid #d9c188;color:#12463b;
+    font-size:clamp(11px,2.2cqw,16px);line-height:1.3;box-shadow:0 3px 8px #3d2f1226;
+  }
+  #plot .site :is(b,small) {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #plot .site small {font-size:.86em;font-weight:500;color:#5f5a45}
+  #plot .site:hover span {background:#12463b;border-color:#12463b;color:#fffdf7}
+  #plot .site:hover small {color:#f3dfae}
+  #plot.crowded .site span {font-size:clamp(9px,1.75cqw,14px);padding:.15em .5em}
+  #plot.crowded .site small {display:none}
+  #building #startPlot {position:absolute;inset:16% 0 6%;width:100%;padding:0;background:transparent;border-radius:28px;display:grid;place-items:center}
+  #startPlot b {
+    padding:.42em 1.5em;border-radius:3em;background:#12463b;color:#fffaf0;border:3px solid #e2c27c;
+    font-size:clamp(22px,4.6cqw,34px);line-height:1.4;box-shadow:0 8px 20px #12463b4d;transition:scale .15s;
+  }
+  #startPlot:hover b {scale:1.06;background:#0d5a4a}
+  /* A wooden board on two posts, standing on the next free lot. */
+  #building #anotherBuilding {
+    position:absolute;z-index:2;left:var(--x);top:var(--y);translate:-50% 4%;max-width:calc(var(--lot)*.9);
+    display:flex;align-items:center;justify-content:center;gap:.4em;padding:.5em .8em;min-height:0;
+    background:#fff3d3;color:#12463b;border:3px solid #b98737;border-radius:8px;line-height:1.3;
+    font-size:clamp(11px,2.35cqw,17px);white-space:normal;box-shadow:0 4px 10px #3d2f1233;
+  }
+  #building #plot.crowded #anotherBuilding {font-size:clamp(9px,1.8cqw,14px);padding:.35em .5em;border-width:2px}
+  #anotherBuilding::before,#anotherBuilding::after {
+    content:"";position:absolute;top:100%;width:.42em;height:1.4em;background:#94703f;border-radius:0 0 2px 2px;
+  }
+  #anotherBuilding::before {left:20%}
+  #anotherBuilding::after {right:20%}
+  #building #anotherBuilding:hover {background:#12463b;color:#fffaf0}
+  #building #anotherBuilding svg {width:1.2em;height:1.2em;flex:none}
+  .rising {transform-box:fill-box;transform-origin:50% 100%;animation:rising .9s cubic-bezier(.2,.9,.3,1.12)}
+  @keyframes rising {from {transform:scaleY(.02);opacity:.2}}
+  @media(prefers-reduced-motion:reduce) {.rising {animation:none}}
+  @media(max-width:760px) {
+    #land {padding-inline:6px}
+    #plot {width:100%}
+  }
+}
+@media print {#land {display:none}}
 </style>
 <header><strong class="product-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 80 432 480" role="img" aria-label="M$ Compound"><path fill="#12463b" d="M48 420V92H147L256.0 262L365 92H464V420H380V234L256.0 384L132 234V420Z"/><path d="M254.3 356.4Q234.3 356.4 215.9 351.4Q197.4 346.4 185.8 338.6L200.9 304.7Q211.8 311.7 226.1 316.2Q240.3 320.7 254.5 320.7Q264 320.7 269.8 319Q275.6 317.2 278.3 314.3Q280.9 311.4 280.9 307.5Q280.9 301.9 275.8 298.7Q270.7 295.4 262.6 293.3Q254.5 291.2 244.6 289.2Q234.8 287.1 224.9 283.8Q215.1 280.6 207 275.4Q198.8 270.1 193.7 261.7Q188.6 253.2 188.6 240.2Q188.6 225.6 196.6 213.8Q204.6 202 220.6 194.8Q236.6 187.6 260.5 187.6Q276.5 187.6 291.9 191.2Q307.4 194.8 319.4 201.7L305.3 235.8Q293.7 229.6 282.3 226.4Q271 223.3 260.3 223.3Q250.8 223.3 245 225.3Q239.2 227.2 236.6 230.5Q234.1 233.7 234.1 237.9Q234.1 243.2 239.1 246.4Q244.1 249.5 252.3 251.5Q260.5 253.4 270.4 255.5Q280.2 257.6 290.1 260.8Q299.9 263.9 308.1 269.1Q316.2 274.3 321.2 282.8Q326.2 291.2 326.2 304Q326.2 318.2 318.2 330.1Q310.2 342 294.3 349.2Q278.4 356.4 254.3 356.4ZM243.6 381V163H271.2V381Z" fill="#c69a45" stroke="#fbf7ec" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/><path fill="#12463b" d="M93.8 521Q88.7 521 84.4 519.3Q80 517.7 76.8 514.6Q73.6 511.5 71.8 507.3Q70 503.2 70 498.2Q70 493.3 71.8 489.1Q73.6 484.9 76.8 481.9Q80.1 478.8 84.4 477.1Q88.7 475.4 93.9 475.4Q99.6 475.4 104.2 477.4Q108.9 479.4 112 483.2L105.5 489.3Q103.2 486.7 100.4 485.4Q97.7 484.1 94.4 484.1Q91.3 484.1 88.7 485.1Q86.2 486.1 84.3 488Q82.4 489.9 81.4 492.5Q80.3 495.1 80.3 498.2Q80.3 501.4 81.4 503.9Q82.4 506.5 84.3 508.4Q86.2 510.3 88.7 511.3Q91.3 512.3 94.4 512.3Q97.7 512.3 100.4 511Q103.2 509.7 105.5 507.1L112 513.1Q108.9 517 104.2 519Q99.6 521 93.8 521ZM135.4 520.7Q129.9 520.7 125.8 518.5Q121.6 516.2 119.2 512.3Q116.7 508.3 116.7 503.3Q116.7 498.2 119.2 494.3Q121.6 490.4 125.8 488.1Q129.9 485.9 135.4 485.9Q140.7 485.9 144.9 488.1Q149.1 490.4 151.5 494.3Q153.9 498.2 153.9 503.3Q153.9 508.3 151.5 512.3Q149.1 516.2 144.9 518.5Q140.7 520.7 135.4 520.7ZM135.4 512.7Q137.8 512.7 139.8 511.6Q141.7 510.4 142.8 508.3Q144 506.2 144 503.3Q144 500.4 142.8 498.3Q141.7 496.2 139.8 495.1Q137.8 493.9 135.4 493.9Q132.9 493.9 131 495.1Q129 496.2 127.8 498.3Q126.7 500.4 126.7 503.3Q126.7 506.2 127.8 508.3Q129 510.4 131 511.6Q132.9 512.7 135.4 512.7ZM162.1 520.2V486.4H171.5V495.6L169.7 492.9Q171.5 489.5 174.7 487.7Q177.9 485.9 182.1 485.9Q186.7 485.9 190.2 488.2Q193.7 490.6 194.9 495.5L191.4 494.5Q193.1 490.5 196.8 488.2Q200.6 485.9 205.4 485.9Q209.5 485.9 212.6 487.5Q215.7 489.1 217.5 492.4Q219.3 495.7 219.3 500.9V520.2H209.5V502.4Q209.5 498.3 207.8 496.3Q206.1 494.4 203 494.4Q200.8 494.4 199.1 495.4Q197.4 496.3 196.5 498.3Q195.6 500.2 195.6 503.3V520.2H185.7V502.4Q185.7 498.3 184.1 496.3Q182.4 494.4 179.3 494.4Q177.2 494.4 175.5 495.4Q173.8 496.3 172.8 498.3Q171.9 500.2 171.9 503.3V520.2ZM249.7 520.7Q245.4 520.7 242.2 518.9Q239 517 237.2 513.1Q235.4 509.2 235.4 503.3Q235.4 497.3 237.1 493.5Q238.8 489.7 242 487.8Q245.2 485.9 249.7 485.9Q254.5 485.9 258.3 488.1Q262.1 490.2 264.3 494.1Q266.6 498 266.6 503.3Q266.6 508.7 264.3 512.6Q262.1 516.5 258.3 518.6Q254.5 520.7 249.7 520.7ZM229.7 532.4V486.4H239.1V493.3L238.9 503.4L239.5 513.4V532.4ZM248 512.7Q250.5 512.7 252.4 511.6Q254.3 510.4 255.5 508.3Q256.6 506.2 256.6 503.3Q256.6 500.4 255.5 498.3Q254.3 496.2 252.4 495.1Q250.5 493.9 248 493.9Q245.6 493.9 243.6 495.1Q241.7 496.2 240.5 498.3Q239.4 500.4 239.4 503.3Q239.4 506.2 240.5 508.3Q241.7 510.4 243.6 511.6Q245.6 512.7 248 512.7ZM290.8 520.7Q285.4 520.7 281.3 518.5Q277.1 516.2 274.7 512.3Q272.2 508.3 272.2 503.3Q272.2 498.2 274.7 494.3Q277.1 490.4 281.3 488.1Q285.4 485.9 290.8 485.9Q296.2 485.9 300.4 488.1Q304.6 490.4 307 494.3Q309.4 498.2 309.4 503.3Q309.4 508.3 307 512.3Q304.6 516.2 300.4 518.5Q296.2 520.7 290.8 520.7ZM290.8 512.7Q293.3 512.7 295.3 511.6Q297.2 510.4 298.3 508.3Q299.5 506.2 299.5 503.3Q299.5 500.4 298.3 498.3Q297.2 496.2 295.3 495.1Q293.3 493.9 290.8 493.9Q288.4 493.9 286.4 495.1Q284.5 496.2 283.3 498.3Q282.2 500.4 282.2 503.3Q282.2 506.2 283.3 508.3Q284.5 510.4 286.4 511.6Q288.4 512.7 290.8 512.7ZM331.9 520.7Q327.6 520.7 324.3 519.1Q321 517.5 319.2 514.1Q317.4 510.7 317.4 505.5V486.4H327.2V504.1Q327.2 508.3 329 510.3Q330.8 512.2 334.1 512.2Q336.3 512.2 338.1 511.3Q339.8 510.3 340.9 508.3Q341.9 506.2 341.9 503.1V486.4H351.7V520.2H342.4V510.9L344.1 513.6Q342.4 517.2 339.1 518.9Q335.8 520.7 331.9 520.7ZM362.4 520.2V486.4H371.8V495.8L370 492.9Q371.9 489.5 375.3 487.7Q378.7 485.9 383 485.9Q387 485.9 390.2 487.5Q393.4 489.1 395.2 492.4Q397 495.7 397 500.9V520.2H387.2V502.4Q387.2 498.3 385.4 496.3Q383.6 494.4 380.4 494.4Q378 494.4 376.2 495.4Q374.3 496.3 373.3 498.3Q372.2 500.4 372.2 503.5V520.2ZM422.1 520.7Q417.3 520.7 413.4 518.6Q409.6 516.4 407.4 512.5Q405.1 508.6 405.1 503.3Q405.1 498 407.4 494.1Q409.6 490.2 413.4 488Q417.3 485.9 422.1 485.9Q426.3 485.9 429.5 487.8Q432.8 489.7 434.5 493.5Q436.3 497.3 436.3 503.3Q436.3 509.2 434.6 513.1Q432.9 517 429.7 518.9Q426.5 520.7 422.1 520.7ZM423.8 512.7Q426.1 512.7 428.1 511.6Q430 510.4 431.2 508.3Q432.4 506.2 432.4 503.3Q432.4 500.4 431.2 498.3Q430 496.2 428.1 495.1Q426.1 493.9 423.8 493.9Q421.3 493.9 419.4 495.1Q417.4 496.2 416.2 498.3Q415.1 500.4 415.1 503.3Q415.1 506.2 416.2 508.3Q417.4 510.4 419.4 511.6Q421.3 512.7 423.8 512.7ZM432.6 520.2V513.3L432.8 503.3L432.2 493.3V473.6H442V520.2Z"/></svg></strong>
 <span id="plan"></span>
@@ -718,14 +786,25 @@ summary{padding-block:9px}
   <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
 </svg>
+  <section id="land" hidden aria-labelledby="landTitle">
+    <h1 id="landTitle"></h1>
+    <p id="landHint"></p>
+    <div id="plot">
+      <div id="plotView"></div>
+      <button type="button" id="startPlot" hidden><b>ابدأ</b></button>
+      <button type="button" id="anotherBuilding" hidden>أضف مبنى آخر</button>
+    </div>
+  </section>
   <form id="firstBuilding" hidden novalidate>
     <h1>أنشئ مبناك الأول</h1>
     <p>ابدأ من أرض فارغة. يمكنك تعديل الشقق وإضافة غيرها بعد ذلك.</p>
+    <div id="firstLook" aria-hidden="true"></div>
     <div id="firstName">
       <h2>١ · اسم المبنى</h2>
       <label>اسم المبنى<input name="title" maxlength="100" required></label>
-      <label>اسم المجمع (اختياري)<input name="compound" maxlength="100"></label>
+      <label>اسم المجمع (اختياري)<input name="compound" maxlength="100" list="knownCompounds"></label><datalist id="knownCompounds"></datalist>
       <button type="button" id="firstNext">التالي</button>
+      <button type="button" class="secondary" id="firstCancel">رجوع إلى الأرض</button>
       <button type="button" class="secondary" id="useSample" hidden>تحميل مثال جاهز</button>
     </div>
     <div id="firstUnits" hidden>
@@ -869,7 +948,7 @@ summary{padding-block:9px}
     <button>إضافة مجمع</button>
     <button class="secondary" type="button" id="removeCompound">حذف المجمع</button>
   </form>
-  <div class="bar"><h1>المباني</h1>
+  <div class="bar"><h2>المباني</h2>
     <form id="buildingForm" class="actions"><input aria-label="اسم المبنى" name="title" placeholder="اسم المبنى" maxlength="100" required>
       <label>المجمع<select name="compound" id="parentCompound"></select></label><button>إضافة مبنى</button></form></div>
   <div id="sites"></div>
@@ -886,6 +965,7 @@ summary{padding-block:9px}
   <div class="building-buttons">
       <button id="newUnit"><svg aria-hidden="true"><use href="#i-add"/></svg>إضافة وحدة</button>
     <button class="secondary" id="lockedBuilding" hidden>المبنى الثاني</button>
+    <button class="secondary" id="addBuilding" hidden>أضف مبنى آخر</button>
     <button class="light" id="openReports">تقرير المبنى</button>
   </div>
 </div>
@@ -1107,7 +1187,8 @@ summary{padding-block:9px}
 <section id="reserve" hidden><h2 id="reserveTitle"></h2><form id="bookingForm"><div class="grid">
 <input name="unit" type="hidden"><label>اسم الضيف أو وصف الصيانة<input name="guest" maxlength="120" required></label><label>بريد إلكتروني<input name="email" type="email"></label><label>الجوال (اختياري)<input name="phone" type="tel" maxlength="32"></label><label>الوصول<input name="start" type="date" required></label><label>المغادرة<input name="end" type="date" required></label><label>التسعير<select name="rate"><option value="night">بالليلة</option><option value="week">بالأسبوع + الليالي الإضافية</option><option value="month">شهري / طويل الأجل</option><option value="maintenance">حظر صيانة</option></select></label><label id="rent" hidden>إيجار الشهر (ر.س)<input name="monthly" type="number" min=".01" max="10000000" step=".01" disabled></label><label id="customer">رمز العميل الثابت<input name="customer" maxlength="100" required></label>
 </div><div id="bookingTerms"></div>
-<p>يوم المغادرة غير مشمول. أدخل رمز العميل نفسه في إقاماته المتتابعة.</p><p id="quote" class="muted"></p><button>تأكيد الحجز</button></form></section>
+<p>يوم المغادرة غير مشمول. أدخل رمز العميل نفسه في إقاماته المتتابعة.</p><div id="takenDay" role="status" hidden><span id="takenText"></span><button type="button" class="secondary" id="useFreeDay">اختر أول يوم متاح</button></div>
+<p id="quote" class="muted"></p><button>تأكيد الحجز</button></form></section>
 <section id="ledger"><div class="bar"><h2>الحجوزات والتحصيل</h2><input type="search" id="search" aria-label="بحث الحجوزات" placeholder="بحث بالضيف أو الجوال أو الوحدة"></div><div id="bookings"></div></section>
 
 <details id="ownerLedger"><summary>كشف الوحدة والمصروفات</summary>
@@ -2228,6 +2309,12 @@ const Language = (() => {
     "السعر الأسبوعي": "Weekly price",
     "للتصنيف فقط. اكتب الأسعار كما يدفعها المستأجر شاملة الضريبة.": "For classification only. Enter prices as the tenant pays them, VAT included.",
     "اكتب الأسعار كما يدفعها المستأجر شاملة الضريبة.": "Enter prices as the tenant pays them, VAT included.",
+    'أضف مبنى آخر':'Add another building','أضف مبنى جديدًا':'Add a new building','رجوع إلى الأرض':'Back to the plot',
+    'اضغط على أي مبنى لفتحه.':'Select any building to open it.','عدد المباني':'Buildings','بدون شقق بعد':'No apartments yet',
+    'النافذة المضيئة وحدة مشغولة.':'A lit window is an occupied unit.',
+    'اكتملت الأرض. يتسع الدفتر لعشرين مبنى.':'The plot is full. The ledger holds twenty buildings.',
+    'تم إنشاء المبنى على أرضك. اضغط عليه لفتحه.':'Your building is on the plot. Select it to open it.',
+    'الوحدة محجوزة في':'This unit is taken on','أول يوم متاح':'First free day','اختر أول يوم متاح':'Use the first free day',
     'أقسام الدفتر':'Ledger sections','الإشغال والحجوزات':'Occupancy & bookings',
     'المال والحسابات':'Money & accounts','عرض بدور':'View as','المبنى الثاني':'Second building',
     'تصفية المباني':'Filter buildings','الدخل وتسوية المالك':'Income and owner settlement',
@@ -3307,7 +3394,8 @@ function portfolioTools(L) {
     for (const e of events) if (e.type==='renameAccount') names[e.code] = e.title;
     return names;
   }
-  const maxDemoUnits = 15;
+  const maxDemoUnits = 15, maxBuildings = 20;
+  const fullMessage = 'اكتملت الأرض. يتسع الدفتر لعشرين مبنى.';
   const lockMessage = 'يفتح بعد الشراء. التجربة لمبنى واحد وثلاثة طوابق و15 وحدة فقط.';
   function authorize(db,request,policy) {
     const roles = typeof Access==='undefined' ? require('./access') : Access;
@@ -3324,6 +3412,7 @@ function portfolioTools(L) {
     if (request.type==='renameAccount') L.assert(!Object.entries(accountNames(db.events)).some(([code,title])=>
       code!==request.code && normal(title)===normal(request.title)),'يوجد حساب آخر بهذا الاسم.');
     if (request.type==='remind') L.assert(Number.isInteger(request.stage));
+    if (request.type==='building') L.assert(db.buildings.length<maxBuildings,fullMessage);
     if (policy.entitled) return;
     // A public trial starts empty, so its first compound and first building are allowed.
     if (policy.trial && ((request.type==='building' && !db.buildings.length) ||
@@ -3339,7 +3428,7 @@ function portfolioTools(L) {
         new Set([...others,...added]).size<=3 && (edit || count<=maxDemoUnits),lockMessage);
     }
   }
-  return {digits,phone,accountNames,search,matches,normal,alerts,access,ownerBackup,authorize,lockMessage};
+  return {digits,phone,accountNames,search,matches,normal,alerts,access,ownerBackup,authorize,lockMessage,maxBuildings,fullMessage};
 }
 if (typeof module !== 'undefined') module.exports = portfolioTools;
 </script>
@@ -3808,6 +3897,87 @@ function buildingModel(floors, compact, states, number, building, t = value=>val
     </g>
   </svg>`;
 }
+
+// The buyer's fenced plot. It starts empty and fills up building by building. Every
+// storey, window and lit room is read from the ledger, never from a picture.
+const landGrids = [[3,2],[4,3],[5,4]];
+function landPlan(count, grid) {
+  const [columns,rows] = grid || landGrids.find(([c,r])=>count<c*r) || landGrids.at(-1);
+  const edge = .22, w = (columns+rows+edge*4)*100+48, top = 130+edge*100;
+  const h = top+(columns+rows+edge*2)*50+44, left = (rows+edge*2)*100+24;
+  const point = (c,r,z = 0)=>[left+(c-r)*100,top+(c+r)*50-z];
+  // Back to front, so a newer building is never hidden behind an older one.
+  const slots = Array.from({length:columns*rows},(_,i)=>[i%columns,Math.floor(i/columns)])
+    .sort(([a,b],[c,d])=>a+b-c-d || c-a).map(([c,r])=>point(c+.5,r+.5));
+  return {columns,rows,w,h,point,slots,place:([x,y])=>'--x:'+(x/w*100).toFixed(2)+'%;--y:'+(y/h*100).toFixed(2)+'%'};
+}
+// Taller buildings get lower floors, so twenty still fit. A foundation is one low slab.
+const towerHeight = floors => floors ? Math.min(floors*26,166) : 8;
+function landModel(plan, sites, raised = -1) {
+  const {columns,rows,w,h,point,slots} = plan, out = .14, soil = 22;
+  const at = list=>list.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L');
+  const area = (a,b,c,d,z = 0)=>'M'+at([point(a,b,z),point(c,b,z),point(c,d,z),point(a,d,z)])+'Z';
+  const right = columns+.22, front = rows+.22;
+  const wall = (a,b)=>'M'+at([a,b,[b[0],b[1]+soil],[a[0],a[1]+soil]])+'Z';
+  const ground = `<ellipse cx="${w/2}" cy="${h-34}" rx="${w*.43}" ry="26" fill="#5b4a2c" opacity=".12"/>
+    <path fill="#b98f55" d="${wall(point(-.22,front),point(right,front))}"/><path fill="#a0783f" d="${wall(point(right,front),point(right,-.22))}"/>
+    <path fill="#a9cdaa" d="${area(-.22,-.22,right,front)}"/><path fill="#9ac39e" d="${area(0,0,columns,rows)}"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="9 8" d="${
+      Array.from({length:columns*rows},(_,i)=>[i%columns,Math.floor(i/columns)]).map(([c,r])=>area(c+.12,r+.12,c+.88,r+.88)).join('')}"/>`;
+  // The two front runs are drawn after the buildings, so the fence closes around them.
+  function fence(a, b, gate) {
+    const long = Math.hypot(b[0]-a[0],b[1]-a[1]), n = Math.round(long*5), rails = [], pales = [];
+    const spot = k=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k], half = .3/long;
+    for (const [from,to] of gate ? [[0,.5-half],[.5+half,1]] : [[0,1]])
+      for (const z of [10,21]) rails.push('M'+at([point(...spot(from),z),point(...spot(to),z)]));
+    for (let i=0; i<=n; i++) if (!gate || Math.abs(i/n-.5)>=half) {
+      const [x,y] = point(...spot(i/n));
+      pales.push(`M${x.toFixed(1)} ${(y+1).toFixed(1)}v-27`);
+    }
+    const posts = gate ? [.5-half,.5+half].map(k=>point(...spot(k))).map(([x,y])=>`M${x.toFixed(1)} ${(y+2).toFixed(1)}v-41`).join('') : '';
+    return `<g fill="none" stroke-linecap="round"><path stroke="#c69a45" stroke-width="4" d="${rails.join('')}"/>
+      <path stroke="#8a6a32" stroke-opacity=".45" stroke-width="7" d="${pales.join('')}"/><path stroke="#fff8e6" stroke-width="5" d="${pales.join('')}"/>
+      ${posts ? `<path stroke="#12463b" stroke-width="8" d="${posts}"/>` : ''}</g>`;
+  }
+  const corners = [[-out,-out],[columns+out,-out],[columns+out,rows+out],[-out,rows+out]];
+  const palm = ([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="17" ry="6" fill="#1b4b3c" opacity=".16"/>
+    <path d="M0 0q4-20 0-42" stroke="#94703f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M0-42q-22-13-28 7 12-9 28-7M0-42q22-13 28 7-12-9-28-7M0-42q-15-23-29-13 16 1 29 13M0-42q15-23 29-13-16 1-29 13" fill="#2f7a63"/></g>`;
+  function tower({levels}, [x,y], fresh) {
+    const W = 68, D = 34, n = levels.length, H = n ? towerHeight(n) : 0, storey = n ? H/n : 0;
+    const side = (near,u)=>near ? [-W+W*u,D*u] : [W*u,D-D*u];
+    const pane = (near,u,v,low,high)=>{
+      const [a,b] = side(near,u), [c,d] = side(near,v);
+      return `M${a.toFixed(1)} ${(b-low).toFixed(1)}L${c.toFixed(1)} ${(d-low).toFixed(1)}V${(d-high).toFixed(1)}L${a.toFixed(1)} ${(b-high).toFixed(1)}Z`;
+    };
+    const top = (z,k = 1)=>`M${-W*k} ${-z}L0 ${D*k-z}L${W*k} ${-z}L0 ${-D*k-z}Z`;
+    const shadow = `<path d="M-60 4L6 38L${88+H*.3} ${-2}L22 -36Z" fill="#173f34" opacity=".2"/>`;
+    // A building without units yet is a marked foundation.
+    if (!n) return `<g transform="translate(${x} ${y})"><g class="${fresh?'rising':''}"><path fill="#d8c39a" d="${pane(true,0,1,0,8)}"/><path fill="#c4aa78" d="${pane(false,0,1,0,8)}"/>
+      <path fill="#f3e7cb" stroke="#c69a45" stroke-width="2" stroke-dasharray="7 5" d="${top(8)}"/></g></g>`;
+    const glass = {lit:['',''],dark:['','']}, bands = [];
+    levels.forEach((rooms,floor)=>{
+      const low = floor*storey, half = Math.ceil(rooms.length/2);
+      if (floor) bands.push(pane(true,0,1,low-.7,low+.7),pane(false,0,1,low-.7,low+.7));
+      [rooms.slice(0,half),rooms.length>1 ? rooms.slice(half) : rooms].forEach((list,face)=>list.forEach((lit,i)=>{
+        const cell = .84/list.length, u = .08+cell*(i+.18);
+        glass[lit ? 'lit' : 'dark'][face] += pane(!face,u,u+cell*.64,low+storey*.27,low+storey*.8);
+      }));
+    });
+    return `<g transform="translate(${x} ${y})">${shadow}<g class="${fresh?'rising':''}">
+      <path fill="#fffaee" d="${pane(true,0,1,0,H)}"/><path fill="#e8dabb" d="${pane(false,0,1,0,H)}"/><path fill="#cdb98d" d="${bands.join('')}"/>
+      <path fill="#2f6f66" d="${glass.dark[0]}"/><path fill="#255a53" d="${glass.dark[1]}"/><path fill="#f2b33d" d="${glass.lit[0]}"/><path fill="#dc9a28" d="${glass.lit[1]}"/>
+      <path fill="#12463b" d="${pane(true,.44,.56,0,Math.min(15,storey*.72))}"/>
+      <path fill="#c69a45" d="${pane(true,0,1,H,H+5)}"/><path fill="#a87f33" d="${pane(false,0,1,H,H+5)}"/>
+      <path fill="#d9b666" d="${top(H+5)}"/><path fill="#f7efdc" d="${top(H+4,.9)}"/>
+      <path fill="#12463b" d="M-14 ${-H-8}L4 ${-H+1}V${-H-11}L-14 ${-H-20}Z"/><path fill="#0d352d" d="M4 ${-H+1}L22 ${-H-8}V${-H-20}L4 ${-H-11}Z"/><path fill="#2c7463" d="M-14 ${-H-20}L4 ${-H-11}L22 ${-H-20}L4 ${-H-29}Z"/></g></g>`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}
+    ${fence(corners[0],corners[1])}${fence(corners[0],corners[3])}${palm(point(0,-.02))}
+    ${sites.map((site,i)=>slots[i] ? tower(site,slots[i],i===raised) : '').join('')}
+    ${palm(point(columns+.02,.02))}${palm(point(.02,rows))}${fence(corners[1],corners[2])}${fence(corners[3],corners[2],true)}</svg>`;
+}
+if (typeof module !== 'undefined') module.exports = {buildingModel,landPlan,landModel,towerHeight};
 </script>
 <script>
 'use strict';
@@ -3835,7 +4005,45 @@ function buildingHub() {
     ar:'إيجار مستحق لم يدفعه المستأجرون بعد',advance:'مبالغ دفعها المستأجرون قبل موعدها',
     deferred:'إيجار يخص أياماً لم تأت بعد',deposit:'تأمينات نعيدها للمستأجرين',
     owner:'نصيب المالك الذي لم يدفع له بعد',commission:'أجر إدارة العقار، وهو دخل من يديره'};
-  let opened = new Set(['balanceSheet']);
+  let opened = new Set(['balanceSheet']), raised = '';
+
+  // The compound seen from above: the buyer's own buildings, then a sign on the next free lot.
+  function drawLand() {
+    const sites = propertyView().buildings, count = db.buildings.length;
+    $('land').hidden = !!site() || locked;
+    $('addBuilding').hidden = !canBuild(true);
+    $('addBuilding').disabled = count>=portfolio.maxBuildings;
+    if ($('land').hidden) return;
+    const today = localDay(), plan = landPlan(sites.length);
+    const towers = sites.map(b=>{
+      const rooms = tools.units(db,today,b.id);
+      return {count:rooms.length,levels:[...new Set(rooms.map(u=>u.floor))].sort((a,b)=>a-b)
+        .map(f=>rooms.filter(u=>u.floor===f).map(u=>u.state==='in'))};
+    });
+    // One compound on screen gives the plot its name.
+    const home = sites.every(b=>b.compound===sites[0].compound) && db.compounds.find(k=>k.id===sites[0]?.compound);
+    const lit = towers.some(b=>b.levels.flat().some(Boolean));
+    $('landTitle').textContent = sites.length ? home?.title || t('مخطط العقارات') : t('ابدأ بناء مشروعك');
+    $('landHint').textContent = !sites.length ? t('اختر قطعة الأرض لبدء مشروعك وإضافة أول مبنى.') :
+      [t('اضغط على أي مبنى لفتحه.'),count>=portfolio.maxBuildings ? t(portfolio.fullMessage) :
+        policy.entitled ? t('عدد المباني')+' '+number(count)+' / '+number(portfolio.maxBuildings)+'.' : '',
+        lit ? t('النافذة المضيئة وحدة مشغولة.') : ''].filter(Boolean).join(' ');
+    $('plotView').innerHTML = landModel(plan,towers,sites.findIndex(b=>b.id===raised))+sites.map((b,i)=>
+      '<button type="button" class="site" data-action="building" data-id="'+b.id+'" style="'+plan.place(plan.slots[i])+
+        ';--tall:'+(towerHeight(towers[i].levels.length)+68)+'"><i></i><span><b>'+
+        esc(b.title)+'</b><small>'+(towers[i].count ? unitCount(towers[i].count) : t('بدون شقق بعد'))+'</small></span></button>').join('');
+    $('plot').style.setProperty('--ratio',plan.w/plan.h);
+    $('plot').style.setProperty('--lot',(200/plan.w*100).toFixed(2)+'cqw');
+    $('plot').classList.toggle('crowded',plan.columns>3);
+    $('startPlot').hidden = !!sites.length || !canBuild();
+    $('anotherBuilding').hidden = !sites.length || !admin || count>=portfolio.maxBuildings;
+    if (!$('anotherBuilding').hidden) $('anotherBuilding').style = plan.place(plan.slots[sites.length]);
+    raised = '';
+  }
+  function raise(ref) {
+    raised = ref;
+    drawLand();
+  }
 
   function draw() {
     const building = site();
@@ -3855,6 +4063,7 @@ function buildingHub() {
       return '<button class="'+(b.layout || "grid")+'" data-action="building" data-id="'+b.id+'">'+mark(b)+
         '<strong>'+esc(buildingName(b))+'</strong><span>'+unitCount(count)+'</span>'+facade+'</button>';
     }).join('') || t('<p>أنشئ أول مبنى، ثم أضف وحداته من المجسّم.</p>');
+    drawLand();
     options($('ownerFilter'),[...new Set(siteUnits().map(u=>u.owner))].map(owner=>[owner,owner]),
       t('<option value="">جميع الملاك</option>'));
     report();
@@ -3925,7 +4134,7 @@ function buildingHub() {
     const events = tools.history(db,u,day,money,date);
     $('panelTitle').textContent = tools.kinds[u.kind]+' '+number(u.title);
     const next = current(db,u.id);
-    const first = calendarFree(db,u.id,day < next.start ? next.start : day);
+    const first = day < next.start ? next.start : day;
     const bookLabel = next.mode === 'monthly' ? t('إضافة عقد شهري') : t('حجز إقامة');
     detail.innerHTML = '<span class="state-tag" data-state="'+u.state+'">'+tools.states[u.state]+'</span>'+
       '<span class="muted">'+modes[u.mode]+'</span>'+
@@ -4180,7 +4389,7 @@ function buildingHub() {
     target.scrollIntoView();
   };
   $('books').onclick = e => { if (e.target.dataset.print) printPage(e.target.dataset.print); };
-  return {draw,added};
+  return {draw,added,raise};
 }
 </script>
 <script>
@@ -5222,7 +5431,14 @@ function formatNumbers() {
     }
   }
   function fields() {
-    if (!Language.english) document.querySelectorAll('input').forEach(updateField);
+    for (const input of document.querySelectorAll('input')) {
+      // Four-digit years only. Chrome otherwise accepts 12027 when a whole date is typed into the year.
+      if (input.type==='date') {
+        input.min ||= '2000-01-01';
+        input.max ||= '9999-12-31';
+      }
+      if (!Language.english) updateField(input);
+    }
   }
   format(document.body);
   fields();
@@ -5233,6 +5449,16 @@ function formatNumbers() {
     fields();
   }).observe(document.body,{subtree:true,childList:true});
   if (!Language.english) {
+    // At rest the date is painted in Arabic order, while the browser's own field below it can
+    // hold day, month and year elsewhere. A click must not land on a part the person cannot see,
+    // so typing always begins at the first part. The calendar button keeps its own click.
+    document.addEventListener('mousedown',e=>{
+      const input = e.target;
+      if (e.button || !(input instanceof HTMLInputElement) || input===document.activeElement ||
+        !['date','month','time'].includes(input.type) || !input.closest('.localized-field')) return;
+      e.preventDefault();
+      input.focus();
+    });
     document.addEventListener('input',e=>updateField(e.target));
     document.addEventListener('reset',()=>queueMicrotask(fields));
     document.addEventListener('focusout',e=>updateField(e.target));
@@ -5247,7 +5473,7 @@ function formatNumbers() {
 function workspaceNavigation() {
   const nav = $('workspaceNav');
   const pages = {
-    building:['finder','portfolioHome','buildingDetail','essentials'],
+    building:['finder','land','portfolioHome','buildingDetail','essentials'],
     bookings:['reminders','front','backToBuilding','stats','availability','reserve','ledger','inventory'],
     money:['groupAccounts','ownerLedger'],
     settings:['sampleTools','settings','look','workspaceTools','backups']
@@ -5259,7 +5485,7 @@ function workspaceNavigation() {
     delete pages.money;
   }
   const home = reception ? 'bookings' : 'building';
-  let active = home;
+  let active = home, adding = false;
   for (const name of Object.keys(pages)) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -5269,7 +5495,7 @@ function workspaceNavigation() {
     button.onclick = ()=>go(name);
     nav.append(button);
   }
-  function show(name) {
+  function draw(name) {
     active = Object.hasOwn(pages,name) ? name : home;
     const empty = !db.buildings.length && !locked && !db.compounds.length;
     const setup = empty && admin && (publicTrial || policy.entitled);
@@ -5277,14 +5503,24 @@ function workspaceNavigation() {
     $('previewRole').hidden = empty || !(example || demo);
     $('emptySettings').hidden = !setup || publicTrial;
     $('emptySettings').textContent = active==='settings' ? t('رجوع') : titles.settings;
-    first.hidden = !setup || active==='settings';
+    first.hidden = !adding;
     for (const [page,ids] of Object.entries(pages))
-      for (const id of ids) $(id).classList.toggle('inactive',active!==page || (setup && active!=='settings'));
+      for (const id of ids) $(id).classList.toggle('inactive',active!==page || adding ||
+        (setup && active!=='settings' && id!=='land'));
     for (const button of nav.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.view===active));
     $('desk').classList.toggle('inactive',active===home && !reception);
     $('ownerLedger').hidden = !site();
     $('arrange').hidden = !site();
     $('removeBuilding').hidden = !site() || !policy.entitled;
+  }
+  // Leaving the form for any other section closes it. Redrawing the page does not.
+  function show(name) {
+    adding = false;
+    draw(name);
+  }
+  function build() {
+    adding = true;
+    draw(home);
   }
   function go(name) {
     say('');
@@ -5301,7 +5537,7 @@ function workspaceNavigation() {
       if (!$('previewRole').contains(event.target)) $('previewRole').open = false;
     });
   }
-  return {show,refresh:()=>show(active)};
+  return {show,build,refresh:()=>draw(active)};
 }
 
 // The explanatory popover belongs to the control that opened it. No purchase
@@ -5316,7 +5552,7 @@ function trialLimits() {
     }
     if (!closed) button.querySelector('svg')?.remove();
     button.type = closed ? 'button' : 'submit';
-    if (button!==$('lockedBuilding')) button.setAttribute('aria-disabled',String(closed));
+    if (![$('lockedBuilding'),$('anotherBuilding')].includes(button)) button.setAttribute('aria-disabled',String(closed));
     if (closed) button.setAttribute('aria-describedby','purchaseLock');
     else button.removeAttribute('aria-describedby');
     button.onclick = closed ? ()=>{
@@ -5331,6 +5567,7 @@ function trialLimits() {
   for (const event of ['resize','scroll']) window.addEventListener(event,()=>lock.hidePopover());
   $('lockedBuilding').hidden = !admin;
   setLock($('lockedBuilding'),true);
+  setLock($('anotherBuilding'),true);
   return ()=>{
     for (const [form,items] of [[$('buildingForm'),db.buildings],[$('compoundForm'),db.compounds]]) {
       const closed = !publicTrial || !!items.length;
@@ -5343,7 +5580,7 @@ function trialLimits() {
 <script>
 'use strict';
 const {assert, cents, price, localDay, shift, anniversary, monthOf, periodAt, current, isBlock,
-  allowed, balance, trial, outstanding, calendarFree} = Stays;
+  allowed, balance, trial, outstanding, calendarFree, validDate} = Stays;
 /** @returns {any} Dynamic DOM lookup includes named form controls. */
 const $ = name => document.getElementById(name);
 const t = Language.t;
@@ -5396,8 +5633,10 @@ document.body.classList.toggle('accountant',actor?.role==='accountant');
 const first = $('firstBuilding');
 function firstRequests() {
   const c = /** @type {Record<string,string>} */ (data(first)), monthly = c.mode==='monthly', building = id();
-  const compound = c.compound.trim() ? id() : '';
-  const requests = [...(compound ? [{type:'compound',id:compound,title:c.compound}] : []),
+  const typed = c.compound.trim();
+  const known = typed && db.compounds.find(k=>portfolio.normal(k.title)===portfolio.normal(typed));
+  const compound = known ? known.id : typed ? id() : '';
+  const requests = [...(typed && !known ? [{type:'compound',id:compound,title:typed}] : []),
     {type:'building',id:building,title:c.title,compound}];
   if (!publicTrial && !c.withUnits) return requests;
   const unit = tools.unitRequest(building,{...c,title:'1',floor:'1',capacity:c.capacity.trim() || '2',
@@ -5428,8 +5667,28 @@ function previewFirst() {
     $('setupHint').textContent = t('تُستخدم قيم المثال للحقول الفارغة.')+' '+
       (monthly ? t('العقد التجريبي غير مسجل في إيجار.') : t('التصريح التجريبي صالح لسنة.'));
   }
-  $('firstPreview').textContent = Stays.layout(+first.floors.value,+first.perFloor.value)
-    .map(row=>row.join(' · ')).join(' / ');
+  const rows = Stays.layout(+first.floors.value,+first.perFloor.value);
+  $('firstPreview').textContent = rows.map(row=>row.join(' · ')).join(' / ');
+  // The lot in the form shows what the button below would build.
+  const started = !$('firstUnits').hidden, built = started && !$('firstLayout').hidden;
+  $('firstLook').innerHTML = landModel(landPlan(0,[1,1]),started ? [{levels:built ? rows.map(row=>row.map(()=>false)) : []}] : []);
+}
+// A trial may build once. The full product has room for twenty.
+const canBuild = another => admin && !locked && (policy.entitled || (!another && publicTrial && !whole.buildings.length));
+function openBuilder() {
+  assert(canBuild(),t(portfolio.lockMessage));
+  const more = whole.buildings.length>0;
+  assert(whole.buildings.length<portfolio.maxBuildings,t(portfolio.fullMessage));
+  first.reset();
+  $('advancedSetup').open = false;
+  first.querySelector('h1').textContent = t(more ? 'أضف مبنى جديدًا' : 'أنشئ مبناك الأول');
+  $('knownCompounds').innerHTML = db.compounds.map(k=>'<option value="'+esc(k.title)+'"></option>').join('');
+  first.compound.value = db.compounds.find(k=>k.id===(compoundId || db.buildings.at(-1)?.compound))?.title || '';
+  say('');
+  workspace.build();
+  firstStep(false);
+  previewFirst();
+  window.scrollTo({top:0,behavior:'instant'});
 }
 function startFirst() {
   options(first.mode,Object.entries(modes).filter(([mode])=>allowed(phase,mode)));
@@ -5445,18 +5704,28 @@ function startFirst() {
     first.capacity.placeholder = sample('2');
     first.permit.placeholder = sample('DEMO');
   } else {
-    for (const [select,max] of [[first.floors,10],[first.perFloor,12]])
+    for (const [select,max] of [[first.floors,10],[first.perFloor,12]]) {
       options(select,Array.from({length:max},(_,i)=>[String(i+1),String(i+1)]));
+      select.options[1].defaultSelected = true;
+    }
     $('advancedSetup').querySelector('summary').textContent = t('بيانات تأجير الشقق');
     $('setupHint').textContent = t('أدخل بياناتك الفعلية أو ألغِ إضافة الشقق الآن وأنشئها لاحقاً.');
     first.withUnits.onchange = ()=>$('advancedSetup').open = first.withUnits.checked;
   }
   first.onchange = previewFirst;
   $('firstNext').onclick = ()=>{
-    if (first.elements.title.value.trim()) firstStep(true);
-    else $('firstError').textContent = t('اكتب اسم المبنى أولاً.');
+    if (first.elements.title.value.trim()) {
+      firstStep(true);
+      previewFirst();
+    } else $('firstError').textContent = t('اكتب اسم المبنى أولاً.');
   };
-  $('firstBack').onclick = ()=>firstStep(false);
+  $('firstBack').onclick = ()=>{
+    firstStep(false);
+    previewFirst();
+  };
+  $('firstCancel').onclick = ()=>selectBuilding('');
+  $('startPlot').onclick = $('addBuilding').onclick = ()=>guarded(openBuilder);
+  if (policy.entitled) $('anotherBuilding').onclick = $('startPlot').onclick;
   previewFirst();
   submit(first,async()=>{
     if (!$('firstName').hidden) return $('firstNext').click();
@@ -5466,12 +5735,12 @@ function startFirst() {
       return Stays.run(full,request,phase);
     },load(raw));
     for (const request of requests) await save(request);
-    first.reset();
-    $('advancedSetup').open = false;
-    firstStep(false);
-    previewFirst();
-    selectBuilding(db.buildings[0].id);
-    say(t(db.units.length ? 'تم إنشاء المبنى. اختر أي شقة لتعديلها، أو اختر «إضافة وحدة».' : 'تم إنشاء المبنى.'));
+    const built = requests.find(r=>r.type==='building');
+    // The new building must stand among the ones on screen.
+    if (compoundId!==built.compound) compoundId = '';
+    selectBuilding('');
+    hub.raise(built.id);
+    say(t('تم إنشاء المبنى على أرضك. اضغط عليه لفتحه.'));
   },$('firstError'));
 }
 const drawLocks = trialLimits();
@@ -5585,6 +5854,7 @@ async function save(request, replacement) {
         }
       }
       const next = replacement !== undefined ? Stays.reopen(replacement,phase) : Stays.run(full,request,phase);
+      if (replacement !== undefined) assert(next.buildings.length<=portfolio.maxBuildings,t(portfolio.fullMessage));
       const value = Stays.backup(next);
       localStorage.setItem(key,value);
       db = portfolio.access(next,policy);
@@ -5781,12 +6051,35 @@ function preview() {
     }
     if (monthly && !block) bf.monthly.value = p?.monthly ? p.monthly/100 : '';
   }
+  // The chosen arrival is never changed for the person. A taken night is named, with the next free one to pick.
+  const start = bf.start.value, free = validDate(start) && bf.unit.value ? calendarFree(db,bf.unit.value,start) : start;
+  $('takenDay').hidden = free===start;
+  if (free!==start) {
+    $('takenText').innerHTML = t('الوحدة محجوزة في')+' <bdi>'+start+'</bdi>. '+t('أول يوم متاح')+' <bdi>'+free+'</bdi>.';
+    $('useFreeDay').value = free;
+  }
   try {
     $('quote').textContent = block ? t('تمنع الصيانة أي حجز متداخل ولا تُنشئ قيوداً.') :
       p && bf.start.value && bf.end.value ? t('قيمة الإقامة ')+money(price(p,bf.start.value,bf.end.value,bf.rate.value,cents(bf.monthly.value))) : '';
   } catch (e) { $('quote').textContent = t(e.message); }
 }
-bf.oninput = preview;
+// An arrival past the departure moves the departure with it, one night or month later.
+function keepOrder(form, monthly) {
+  const {start,end} = form;
+  if (validDate(start.value) && end.value && end.value<=start.value) end.value = monthly ? anniversary(start.value,1) : shift(start.value,1);
+}
+bf.oninput = e => {
+  if (e.target===bf.start) keepOrder(bf,bf.rate.value==='month');
+  preview();
+};
+$('deskBooking').addEventListener('input',e=>{
+  if (e.target.name==='start') keepOrder($('deskBooking'));
+});
+$('useFreeDay').onclick = ()=>{
+  bf.start.value = $('useFreeDay').value;
+  bf.end.value = bf.rate.value==='month' ? anniversary(bf.start.value,1) : shift(bf.start.value,1);
+  preview();
+};
 submit(bf, async c => {
   assert(belongs(c.unit) && c.unit === bookingUnit && !$('reserve').hidden,t('اختر الوحدة من المبنى.'));
   const booking = id();
@@ -5846,7 +6139,7 @@ function selectBuilding(ref) {
   url.hash = '';
   if (location.protocol !== 'file:') history.replaceState(null,'',url);
   render();
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:'instant'});
 }
 function buildingName(b) {
   const parent = db.compounds.find(k=>k.id === b.compound);
@@ -5961,10 +6254,10 @@ document.onclick = e => {
       const memo = prompt(t('سبب العكس. لا يمكن إلغاء العكس بعد حفظه.'));
       if (!memo) return;
       const date = prompt(t('تاريخ التصحيح في شهر مفتوح'),localDay());
-      if (date) await save({id:id(),type:action,target:ref,unit:selectedUnit(),date,memo});
+      if (date) await save({id:id(),type:action,target:ref,unit:selectedUnit(),date:portfolio.digits(date.trim()),memo});
     } else if (action === 'extend') {
       const end = prompt(t('تاريخ المغادرة الجديد · فترة إضافية متصلة بنفس الشروط'),shift(b.end,1));
-      if (end) await save({id:id(),type:action,unit:b.unit,booking:b.id,start:b.end,end});
+      if (end) await save({id:id(),type:action,unit:b.unit,booking:b.id,start:b.end,end:portfolio.digits(end.trim())});
     } else if (action === 'cancel') await cancelStay(b);
     else if (action === 'clean') await save({id:id(),type:action,unit:ref});
     else if (['arrive','leave'].includes(action)) {
@@ -6055,6 +6348,16 @@ $('closeMonth').onclick = () => guarded(async () => {
     await save({type:'close',unit:selectedUnit(),id:id(),month});
 });
 for (const form of [$('accrue'),$('cost')]) form.date.max = form.date.value = localDay();
+// The program can stay open past midnight. The latest day a form takes follows the computer's date, and an
+// expense or transfer nobody has started offers the new day. A date already entered is never touched.
+let shownDay = localDay();
+document.addEventListener('focusin',()=>{
+  const day = localDay();
+  if (day===shownDay) return;
+  for (const input of document.querySelectorAll('input[type=date]')) if (input.max===shownDay) input.max = day;
+  for (const form of [$('cost'),$('transfer')]) if (form.date.value===shownDay && !form.amount.value) form.date.value = day;
+  shownDay = day;
+});
 submit($('accrue'), async c => {
   await save({type:'accrue',unit:selectedUnit(),id:id(),date:c.date});
   say(t('تم تسجيل دخل الأيام الماضية.'));
@@ -6370,7 +6673,7 @@ render();
 
 const roleLabels = {owner:t('المالك'),admin:t('المدير'),accountant:t('المحاسب'),receptionist:t('موظف الاستقبال')};
 const categories = {gain:t('ربح'),loss:t('خسارة'),high:t('تكاليف مرتفعة'),flat:t('تعادل أو شغور')};
-const defaultStyle = {shape:'tower',color:'#5146a6',layout:'grid'};
+const defaultStyle = {shape:'tower',color:'#126255',layout:'grid'};
 function mark(building) {
   const shapes = {tower:'M6 22V2H18V22ZM9 5H11V8H9ZM13 5H15V8H13ZM9 11H11V14H9ZM13 11H15V14H13Z',
     house:'M1 11L12 1L23 11H21V22H14V15H10V22H3V11Z',
