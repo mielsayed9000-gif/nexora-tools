@@ -601,6 +601,7 @@ summary{padding-block:9px}
   .localized-field:has(input:is([type=date],[type=month],[type=time]))::after {left:10px;right:auto!important;unicode-bidi:isolate}
   .localized-field input:is([type=date],[type=month],[type=time]) {direction:ltr}
   .localized-field input[type=number] {direction:rtl}
+  .localized-field input::-webkit-calendar-picker-indicator {position:absolute;right:14px;left:auto;margin:0}
   .localized-field:not([data-display=""]):not(:focus-within) input {color:transparent!important}
   .localized-field:not([data-display=""]):not(:focus-within)::after {
     content:attr(data-display);position:absolute;bottom:10px;right:12px;direction:ltr;pointer-events:none;
