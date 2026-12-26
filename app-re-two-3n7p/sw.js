@@ -1,6 +1,6 @@
 // Keeps the page available offline after the first visit. It never reads other sites.
 const prefix = 'nexora-real-estate-phase-two-';
-const cacheName = prefix+'d9c8c7c796e9';
+const cacheName = prefix+'0c4efbde763b';
 const files = ['./index.html','./app.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(cacheName).then(cache=>cache.addAll(files.map(file=>new Request(file,{cache:'reload'})))).then(()=>self.skipWaiting())));

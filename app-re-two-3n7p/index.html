@@ -58,7 +58,8 @@
     try { await open(await derive(document.querySelector('input').value)); }
     catch { message.textContent = 'كلمة المرور غير صحيحة. · Wrong password.'; button.disabled = false; }
   };
-  start();
+  // Opening the program earlier, while this page is still loading, would leave the form and its styles underneath.
+  if (document.readyState==='loading') addEventListener('DOMContentLoaded',()=>setTimeout(start)); else start();
 })();
 </script>
 </body>
