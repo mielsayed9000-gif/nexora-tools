@@ -290,9 +290,7 @@ body:has(#unitPanel[open]){overflow:hidden}
 #results,#heat,#alerts{overflow-wrap:anywhere;margin-block:12px}
 #heat .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin-bottom:20px}
 #heat span,.loss{border-radius:10px;padding:6px 12px}
-#heat .gain{background:#d7f6e8;color:#145b3d}
-#heat .loss,.loss{background:#ffe3dd;color:#912b21}
-#heat .flat{background:#eeedf3;color:#49465d}
+.loss{background:#f6aea3;color:#000}
 #heat button:hover{box-shadow:inset 0 0 0 2px currentColor}
 #profit{width:min(540px,95%)}
 #profit form{text-align:end}
@@ -557,8 +555,15 @@ summary{padding-block:9px}
   }
   #workspaceNav button {padding:5px 7px;line-height:1.35;background:transparent;color:#34544c}
   #workspaceNav button[aria-pressed=true] {background:var(--accent);color:white}
-  #noticeBar {position:sticky;top:64px;width:min(92%,1180px);margin-top:10px}
-  #noticeBar #notice {background:#fff4d9}
+  /* Messages stand at the bottom of the screen, so they never cover the header, the sections or their buttons.
+     The page gains the same room below its last line, so nothing stays hidden behind a message. */
+  #noticeBar {
+    position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));z-index:6;width:min(94%,720px);margin:0 auto;
+    max-height:40dvh;overflow:auto;border:1px solid #e3c887;box-shadow:0 8px 26px #34211233;
+  }
+  #noticeBar #notice {background:transparent;border:0;z-index:auto}
+  body:has(#notice:not(:empty)) {padding-bottom:104px}
+  @media(min-width:1020px) {.building-mode:has(#unitPanel[open]) #noticeBar {left:410px}}
   #desk {padding-top:0}
   #desk.no-selection #backToBuilding {display:block}
   #backToBuilding {position:static;margin-block:0 10px}
@@ -601,7 +606,24 @@ summary{padding-block:9px}
   .localized-field:has(input:is([type=date],[type=month],[type=time])) {direction:ltr}
   .localized-field:has(input:is([type=date],[type=month],[type=time]))::after {left:10px;right:auto!important;unicode-bidi:isolate}
   .localized-field input:is([type=date],[type=month],[type=time]) {direction:ltr}
-  .localized-field input[type=number] {direction:rtl}
+  /* Phone numbers, emails and links are read and typed from left to right. Any other field follows its own first letter. */
+  body :is(input:is([type=email],[type=tel],[type=url]),input:is([name=iban],[name=link])) {direction:ltr}
+  [dir=rtl] body :is(input:not([type=checkbox],[type=color],[type=date],[type=month],[type=time]),textarea) {text-align:right;unicode-bidi:plaintext}
+  #rateNote {flex:1 0 100%;padding:10px 14px;border-radius:9px;background:#eef4ef;border:1px solid #cfdfd5;color:#28483f;line-height:1.7}
+  #rateNote button {margin:8px 0 0;display:block}
+  #heat .actions span {display:inline-flex;align-items:center;min-height:36px}
+  #heat .tiles button {display:grid;gap:2px;align-content:center;justify-items:start;text-align:start;padding:10px 12px;color:inherit}
+  #heat .tiles :is(b,strong,small) {display:block;overflow-wrap:anywhere}
+  #heat .tiles strong {font-size:16px}
+  #heat .tiles small {font-size:13px;font-weight:600;color:inherit}
+  #profitDetail .verdict {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:12px 0;padding:12px 16px;border-radius:12px;font-weight:700}
+  #profitDetail .verdict strong {font-size:20px}
+  bdo {white-space:nowrap}
+  /* A column is never narrower than its longest date or amount. The table scrolls inside its own frame. */
+  :is(td,th) {overflow-wrap:break-word}
+  /* A long address wraps inside its card instead of being cut. */
+  @media(max-width:760px) {bdo:not(.whole) {white-space:normal;overflow-wrap:anywhere}}
+  body :is(b,strong,small,time,output,a) {unicode-bidi:isolate}
   /* A browser set to Arabic puts the calendar icon over the day. Keep it on the empty side. */
   .localized-field input::-webkit-calendar-picker-indicator {position:absolute;right:14px;left:auto;margin:0}
   #takenDay {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;padding:10px 14px;border-radius:9px;background:#fbf0d6;color:#6b4a10}
@@ -609,7 +631,7 @@ summary{padding-block:9px}
   #takenDay button {margin:0}
   .localized-field:not([data-display=""]):not(:focus-within) input {color:transparent!important}
   .localized-field:not([data-display=""]):not(:focus-within)::after {
-    content:attr(data-display);position:absolute;bottom:10px;right:12px;direction:ltr;pointer-events:none;
+    content:attr(data-display);position:absolute;bottom:10px;right:12px;direction:ltr;pointer-events:none;white-space:nowrap;
     color:var(--ink);font-size:16px;line-height:1.6
   }
   .localized-field.empty::after {color:var(--muted)!important}
@@ -689,21 +711,24 @@ summary{padding-block:9px}
     --unit:calc(var(--lot)/200);position:absolute;width:calc(var(--unit)*136);height:calc(var(--unit)*var(--tall));min-width:0;min-height:0;
     left:calc(var(--x) - var(--unit)*68);top:calc(var(--y) + var(--unit)*(34 - var(--tall)));padding:0;background:transparent;pointer-events:none;
   }
-  /* A building answers where it is drawn, and its name always answers, even in front of a taller neighbour. */
+  /* A building answers where it is drawn. Its name below the plot always answers, even behind a taller neighbour. */
   #plot .site i {
     position:absolute;inset:0;pointer-events:auto;
     clip-path:polygon(50% 0,100% calc(var(--unit)*34),100% calc(100% - var(--unit)*34),50% 100%,0 calc(100% - var(--unit)*34),0 calc(var(--unit)*34));
   }
-  #plot .site span {
-    position:absolute;z-index:1;left:50%;bottom:calc(var(--unit)*-20);translate:-50%;pointer-events:auto;max-width:calc(var(--lot)*.94);padding:.3em .75em;border-radius:9px;background:#fffdf7f2;border:1px solid #d9c188;color:#12463b;
-    font-size:clamp(11px,2.2cqw,16px);line-height:1.3;box-shadow:0 3px 8px #3d2f1226;
+  #plot .site:is(:hover,.pointed) i {background:#f2b33d3d}
+  #plotNames {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 12px}
+  #plotNames:empty {display:none}
+  #building #plotNames button {
+    display:flex;align-items:center;gap:10px;margin:0;padding:7px 14px;min-width:0;max-width:100%;min-height:48px;
+    text-align:start;background:#fffdf7;border:1px solid #d9c188;color:#12463b;line-height:1.35;box-shadow:0 3px 8px #3d2f1214;
   }
-  #plot .site :is(b,small) {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #plot .site small {font-size:.86em;font-weight:500;color:#5f5a45}
-  #plot .site:hover span {background:#12463b;border-color:#12463b;color:#fffdf7}
-  #plot .site:hover small {color:#f3dfae}
-  #plot.crowded .site span {font-size:clamp(9px,1.75cqw,14px);padding:.15em .5em}
-  #plot.crowded .site small {display:none}
+  #building #plotNames button:hover {background:#12463b;border-color:#12463b;color:#fffdf7;filter:none}
+  #plotNames i {flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#12463b;color:#fffaf0;border:2px solid #e2c27c;font-style:normal;font-size:14px;font-weight:700}
+  #plotNames span {min-width:0}
+  #plotNames :is(b,small) {display:block;overflow-wrap:anywhere}
+  #plotNames small {font-size:13px;font-weight:500;color:#5f5a45}
+  #plotNames button:hover small {color:#f3dfae}
   #building #startPlot {position:absolute;inset:16% 0 6%;width:100%;padding:0;background:transparent;border-radius:28px;display:grid;place-items:center}
   #startPlot b {
     padding:.42em 1.5em;border-radius:3em;background:#12463b;color:#fffaf0;border:3px solid #e2c27c;
@@ -742,9 +767,9 @@ summary{padding-block:9px}
 <a href="?demo=building" id="tryBuilding">تجربة المبنى</a>
 <a id="deskLink" href="?desk=1">دفتري<svg aria-hidden="true"><use href="#i-back"/></svg></a>
   <div id="demoLinks" role="navigation" aria-label="تجارب المباني" hidden>
-    <a href="?demo=daily">١ · يومي</a>
-    <a href="?demo=monthly">٢ · شهري</a>
-    <a href="?demo=hybrid">٣ · هجين</a>
+    <a href="?demo=daily">1 · يومي</a>
+    <a href="?demo=monthly">2 · شهري</a>
+    <a href="?demo=hybrid">3 · هجين</a>
   </div>
   <details id="previewRole" hidden><summary></summary>
   <div id="rolePreview" role="group" aria-label="عرض البرنامج بدور"><span>عرض البرنامج بدور</span>
@@ -773,6 +798,7 @@ summary{padding-block:9px}
 <div id="noticeBar"><div id="notice" role="status" aria-live="polite"></div>
   <button type="button" id="dismiss" aria-label="إغلاق الرسالة">×</button></div>
 <p id="clock" class="warning" role="alert" hidden></p>
+<p id="temporary" class="warning" role="alert" hidden>هذا التطبيق لا يحفظ بيانات الصفحة بعد إغلاقها. صدّر بياناتك من الإعدادات قبل الإغلاق، أو افتح الملف في Chrome.</p>
 <div id="building" role="region" aria-label="المباني والتقارير">
 <svg class="building-icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M2 21h20M5 21V5l10-3v19M15 8l5 2v11M9 8h2m-2 4h2m-2 4h2"/></symbol>
@@ -794,13 +820,15 @@ summary{padding-block:9px}
       <button type="button" id="startPlot" hidden><b>ابدأ</b></button>
       <button type="button" id="anotherBuilding" hidden>أضف مبنى آخر</button>
     </div>
+    <div id="plotNames"></div>
+    <button type="button" id="startTransfer" class="secondary" hidden>لدي بيانات في الجهاز الآخر: استيراد ملفها</button>
   </section>
   <form id="firstBuilding" hidden novalidate>
     <h1>أنشئ مبناك الأول</h1>
     <p>ابدأ من أرض فارغة. يمكنك تعديل الشقق وإضافة غيرها بعد ذلك.</p>
     <div id="firstLook" aria-hidden="true"></div>
     <div id="firstName">
-      <h2>١ · اسم المبنى</h2>
+      <h2>1 · اسم المبنى</h2>
       <label>اسم المبنى<input name="title" maxlength="100" required></label>
       <label>اسم المجمع (اختياري)<input name="compound" maxlength="100" list="knownCompounds"></label><datalist id="knownCompounds"></datalist>
       <button type="button" id="firstNext">التالي</button>
@@ -808,7 +836,7 @@ summary{padding-block:9px}
       <button type="button" class="secondary" id="useSample" hidden>تحميل مثال جاهز</button>
     </div>
     <div id="firstUnits" hidden>
-      <h2>٢ · الطوابق والشقق</h2>
+      <h2>2 · الطوابق والشقق</h2>
       <label id="addNow" hidden><input name="withUnits" type="checkbox">إضافة شقق الآن</label>
       <div id="firstLayout">
       <div class="sample-fields">
@@ -825,7 +853,7 @@ summary{padding-block:9px}
           <label id="setupOwner">اسم المالك أو رمزه<input name="owner" maxlength="100"><small>يظهر في كشف المالك.</small></label>
           <label><span id="firstPrice"></span><input name="price" inputmode="decimal"><small>سعر كل شقة، ويمكن تغييره لاحقاً.</small></label>
           <label id="setupWeek">سعر الأسبوع (اختياري)<input name="week" inputmode="decimal"><small>سعر سبع ليالٍ معاً. اتركه فارغاً إذا كان السعر بالليلة فقط.</small></label>
-          <label>السعة (أشخاص)<input name="capacity" inputmode="numeric" placeholder="٢"><small>أقصى عدد من الضيوف في كل وحدة.</small></label>
+          <label>السعة (أشخاص)<input name="capacity" inputmode="numeric" placeholder="2"><small>أقصى عدد من الضيوف في كل وحدة.</small></label>
           <label>عمولة الإدارة %<input name="percent" inputmode="decimal"><small>نسبة من الإيجار يحصل عليها من يدير المبنى.</small></label>
           <label>ضريبة القيمة المضافة<select name="vat"></select><small>للتصنيف فقط. اكتب الأسعار كما يدفعها المستأجر شاملة الضريبة.</small></label>
           <label id="setupPermit">رقم التصريح اليومي<input name="permit" maxlength="100"><small>رقم تصريح تأجير الوحدة بالليلة.</small></label>
@@ -1014,11 +1042,11 @@ summary{padding-block:9px}
       <output id="layoutPreview"></output>
     </div>
     <p id="unitBuilding"></p>
-    <label>اسم الوحدة أو رقمها<input name="title" placeholder="مثال ٤٠١" maxlength="32" required></label>
+    <label>اسم الوحدة أو رقمها<input name="title" placeholder="مثال 401" maxlength="32" required></label>
     <div class="sample-fields">
-      <label>الطابق<input name="floor" inputmode="numeric" placeholder="مثال ٤" required></label>
+      <label>الطابق<input name="floor" inputmode="numeric" placeholder="مثال 4" required></label>
       <label>نوع الوحدة<select name="kind" required><option value="room">غرفة</option><option value="apartment">شقة</option></select></label>
-      <label>السعة (أشخاص)<input name="capacity" inputmode="numeric" placeholder="٢" required></label>
+      <label>السعة (أشخاص)<input name="capacity" inputmode="numeric" placeholder="2" required></label>
       <label><span id="priceLabel"></span><input name="price" inputmode="decimal" required></label>
     </div>
     <label>الحالة<select name="state" required></select></label>
@@ -1050,6 +1078,11 @@ summary{padding-block:9px}
   <button class="light" id="loadSample" hidden>تحميل مثال جاهز</button>
   <button class="light" id="resetBuilding"><svg aria-hidden="true"><use href="#i-reset"/></svg>إعادة الضبط</button>
 </div>
+<section id="devices" hidden><h2>البيانات بين الكمبيوتر والجوال</h2>
+  <p>لا يتزامن الجهازان وحدهما. انقل ملف البيانات في كل مرة: صدّره من الجهاز الذي سجلت فيه، ثم استورده في الجهاز الآخر. إن سجلت في الجهازين نجمع العمليات، ونطلب موافقتك قبل أي استبدال.</p>
+  <div class="actions"><button type="button" id="sendCopy">تصدير إلى الجهاز الآخر</button>
+  <button type="button" id="takeCopy">استيراد من الجهاز الآخر</button><input id="transferFile" type="file" hidden></div>
+  <p class="muted">يحتوي الملف على بيانات عملك وضيوفك، فأرسله إلى نفسك فقط. لا ينقل المستخدمين ولا كلمات المرور.</p></section>
 <details id="settings">
   <summary id="identity"></summary>
   <p id="demoUsers" hidden>لا تحتاج التجربة إلى حساب. في النسخة الكاملة لكل مستخدم اسم وكلمة مرور.</p>
@@ -1075,7 +1108,7 @@ summary{padding-block:9px}
       <button>حفظ المستخدم</button>
     </form></div>
     <button id="unlock" hidden>تفعيل النسخة المشتراة</button>
-    <h2>ألوان خريطة الدخل</h2>
+    <h2>ألوان خريطة الربح والخسارة</h2>
     <form id="paletteForm"><div class="grid" id="swatches"></div>
       <div class="actions" id="previewPalette"></div>
       <button>حفظ الألوان</button> <button class="secondary" id="defaultColors" type="button">إعادة الضبط</button>
@@ -1095,17 +1128,21 @@ summary{padding-block:9px}
 <section id="workspaceTools" hidden>
   <details id="importer">
     <summary>استيراد ملف أو مراجعة كشف البنك</summary>
-    <p>اختر ملفاً ثم طابق الأعمدة وراجع الصفوف. لا تسجل مراجعة البنك أي دفعات.</p>
+    <p>انقل بياناتك من Excel أو من برنامجك السابق بهذا الترتيب: الوحدات، ثم العملاء، ثم العقود، ثم الدفعات. لا يُحفظ شيء قبل أن تراجع الصفوف وتضغط «تأكيد الاستيراد».</p>
+    <p>لا تسجل مراجعة البنك أي دفعات.</p>
     <form id="pickFile" class="grid">
       <label>نوع الملف<select id="importKind"></select></label>
       <label>ملف البيانات<input id="sourceFile" type="file" accept=".csv,.xlsx" required></label>
       <button>مطابقة الأعمدة</button>
+      <button type="button" class="secondary" id="importTemplate">تنزيل قالب لهذا النوع</button>
     </form>
-    <form id="mapping" hidden><div id="columns" class="grid"></div><button>معاينة الصفوف</button></form>
+    <form id="mapping" hidden><p>اختر لكل خانة العمود المناسب من ملفك. اخترنا الأقرب، فراجعه.</p><div id="columns" class="grid"></div><button>معاينة الصفوف</button></form>
     <div id="previewRows" hidden>
-      <p>عدل الخانات أو تخط الصفوف ثم أعد الفحص.</p>
+      <div id="importCounts" class="actions" role="status"></div>
+      <p>عدل الخانات أو تخط الصفوف ثم أعد الفحص. نقرأ التاريخ 01/02/2026 على أنه يوم 1 من شهر 2، ونعرضه 2026-02-01.</p>
       <div id="importTable"></div>
-      <button id="recheck">إعادة الفحص</button>
+      <button id="skipProblems" class="secondary" hidden>تخطي المكرر وما يحتاج إلى تصحيح</button>
+      <button id="recheck" class="secondary">إعادة الفحص</button>
       <button id="commitImport">تأكيد الاستيراد</button>
     </div>
     <button id="cancelImport" class="secondary" hidden>إيقاف</button>
@@ -1168,6 +1205,7 @@ summary{padding-block:9px}
     <label id="ownerChoice">كشف المالك<select id="ownerFilter"></select></label>
   </div>
   <p id="pending" class="warning" hidden>توجد أيام إيجار لم تسجل بعد، لذلك تظهر المبالغ أقل من الفعلي. <button type="button" id="postAll">تسجيل دخل الإيجار لكل الوحدات</button></p>
+  <details id="incomeMap" open><summary>خريطة الربح والخسارة</summary><div id="heat"></div></details>
   <nav id="booksNav" class="actions" aria-label="الحسابات والقوائم المالية">
     <button type="button" class="secondary" data-book="chart">دليل الحسابات</button>
     <button type="button" class="secondary" data-book="journal">قيود اليومية</button>
@@ -1175,7 +1213,6 @@ summary{padding-block:9px}
     <button type="button" class="secondary" data-book="balanceSheet">قائمة المركز المالي</button>
   </nav>
   <div id="books"></div>
-  <details id="incomeMap"><summary>خريطة صافي الدخل</summary><div id="heat"></div></details>
   <details id="breakdown"><summary>الدخل وتسوية المالك</summary><div id="groupReport"></div></details>
 </section>
 </div>
@@ -1185,7 +1222,7 @@ summary{padding-block:9px}
 <div id="stats" class="stats"></div>
 <section id="availability"><div class="bar"><h2>خريطة الإشغال</h2><div class="actions"><button class="secondary" id="prevWeek" aria-label="الأسبوع السابق">السابق</button><button class="secondary" id="thisWeek">اليوم</button><button class="secondary" id="nextWeek" aria-label="الأسبوع التالي">التالي</button></div></div><p id="period" class="muted"></p><div class="calendar" id="calendar"></div></section><details id="inventory"><summary>الوحدات</summary><div id="units"></div></details>
 <section id="reserve" hidden><h2 id="reserveTitle"></h2><form id="bookingForm"><div class="grid">
-<input name="unit" type="hidden"><label>اسم الضيف أو وصف الصيانة<input name="guest" maxlength="120" required></label><label>بريد إلكتروني<input name="email" type="email"></label><label>الجوال (اختياري)<input name="phone" type="tel" maxlength="32"></label><label>الوصول<input name="start" type="date" required></label><label>المغادرة<input name="end" type="date" required></label><label>التسعير<select name="rate"><option value="night">بالليلة</option><option value="week">بالأسبوع + الليالي الإضافية</option><option value="month">شهري / طويل الأجل</option><option value="maintenance">حظر صيانة</option></select></label><label id="rent" hidden>إيجار الشهر (ر.س)<input name="monthly" type="number" min=".01" max="10000000" step=".01" disabled></label><label id="customer">رمز العميل الثابت<input name="customer" maxlength="100" required></label>
+<input name="unit" type="hidden"><label>اسم الضيف أو وصف الصيانة<input name="guest" maxlength="120" required></label><label>بريد إلكتروني<input name="email" type="email"></label><label>الجوال (اختياري)<input name="phone" type="tel" maxlength="32"></label><label>الوصول<input name="start" type="date" required></label><label>المغادرة<input name="end" type="date" required></label><label>التسعير<select name="rate"><option value="night">بالليلة</option><option value="week">بالأسبوع + الليالي الإضافية</option><option value="month">شهري / طويل الأجل</option><option value="maintenance">حظر صيانة</option></select></label><div id="rateNote" role="note" hidden><span id="rateWhy"></span> <button type="button" class="secondary" id="switchMode"></button></div><label id="rent" hidden>إيجار الشهر (ر.س)<input name="monthly" type="number" min=".01" max="10000000" step=".01" disabled></label><label id="customer">رمز العميل الثابت<input name="customer" maxlength="100" required></label>
 </div><div id="bookingTerms"></div>
 <p>يوم المغادرة غير مشمول. أدخل رمز العميل نفسه في إقاماته المتتابعة.</p><div id="takenDay" role="status" hidden><span id="takenText"></span><button type="button" class="secondary" id="useFreeDay">اختر أول يوم متاح</button></div>
 <p id="quote" class="muted"></p><button>تأكيد الحجز</button></form></section>
@@ -1244,7 +1281,7 @@ summary{padding-block:9px}
 <div id="full" hidden>
 <details id="wizard"><summary>تحويل نمط التشغيل</summary>
 <form id="switchForm">
-<fieldset id="dates"><legend>١ · مراجعة الجدول والأرصدة</legend>
+<fieldset id="dates"><legend>1 · مراجعة الجدول والأرصدة</legend>
 <p id="free" class="tip"></p><p id="conflicts"></p><div id="balances"></div>
 <div class="grid"><label>نهاية النمط الحالي (غير مشمولة)<input name="end" type="date" required></label>
 <label>بداية النمط الجديد<input name="start" type="date" required></label></div>
@@ -1260,12 +1297,12 @@ summary{padding-block:9px}
 <button>تأكيد التحويل</button> <button type="button" id="back" class="secondary">رجوع</button></fieldset>
 <p role="alert" id="switchError"></p>
 </form></details><button id="undo" class="secondary">تراجع عن آخر تحويل قبل بدء النشاط</button>
-<details><summary>مقارنة تقديرية لآخر ٩٠ يوماً</summary>
-<p>تقدير قابل للتعديل من الدخل المسجل. لا يضمن ربحاً أو إشغالاً. نقارن ٩٠ ليلة بثلاثة أشهر مفترضة.</p>
+<details><summary>مقارنة تقديرية لآخر 90 يوماً</summary>
+<p>تقدير قابل للتعديل من الدخل المسجل. لا يضمن ربحاً أو إشغالاً. نقارن 90 ليلة بثلاثة أشهر مفترضة.</p>
 <form id="assumptions"><div class="grid">
 <label>حتى تاريخ<input name="to" type="date" required></label>
 <label>سعر الليلة<input name="night" type="number" min="0" step=".01" required></label>
-<label>ليالٍ مباعة من ٩٠<input name="sold" type="number" min="0" max="90" required></label>
+<label>ليالٍ مباعة من 90<input name="sold" type="number" min="0" max="90" required></label>
 <label>إيجار الشهر<input name="monthly" type="number" min="0" step=".01" required></label>
 <label>مصروفات اليومي للفترة<input name="dailyCosts" type="number" min="0" step=".01" required></label>
 <label>مصروفات الشهري للفترة<input name="monthlyCosts" type="number" min="0" step=".01" required></label>
@@ -1278,6 +1315,31 @@ summary{padding-block:9px}
 <label>مرجع سند فريد<input name="ref" maxlength="80" required></label>
 <p id="payError" role="alert"></p><button>حفظ السند</button> <button type="button" class="secondary" onclick="payment.close()">رجوع</button></form></dialog>
 <dialog id="receipt"><h2>سند محلي</h2><p>هذا السند ليس فاتورة ضريبية.</p><div id="receiptText"></div><button onclick="window.print()">طباعة</button> <button class="secondary" onclick="receipt.close()">إغلاق</button></dialog>
+<script>
+'use strict';
+
+// Some phone apps open a saved page without letting it keep anything. The program then works from
+// this tab only, says so at the top of every screen, and asks for an export before closing.
+const temporary = (()=>{
+  const missing = ['localStorage','sessionStorage'].filter(name=>{
+    try { return !window[name]; } catch { return true; }
+  });
+  if (!missing.length) return false;
+  // The tab's own name survives a reload, such as a language change, and ends with the tab.
+  let kept = {};
+  try { kept = JSON.parse(window.name) || {}; } catch { /* a new tab */ }
+  for (const name of missing) {
+    const box = kept[name] ||= {};
+    const write = ()=>{ window.name = JSON.stringify(kept); };
+    Object.defineProperty(window,name,{configurable:true,value:{
+      getItem:key=>Object.hasOwn(box,key) ? box[key] : null,
+      setItem:(key,value)=>{ box[key] = String(value); write(); },
+      removeItem:key=>{ delete box[key]; write(); }
+    }});
+  }
+  return missing.includes('localStorage');
+})();
+</script>
 <script>
 'use strict';
 
@@ -1327,10 +1389,10 @@ const Stays = (() => {
   }
   function schedule(start,end,monthly){
    assert(validDate(start)&&validDate(end)&&start<end,'تحقق من تواريخ العقد.');
-   assert(Number.isSafeInteger(monthly)&&monthly>0&&monthly<=1e9,'أدخل إيجار الشهر حتى ١٠ ملايين ريال.');
+   assert(Number.isSafeInteger(monthly)&&monthly>0&&monthly<=1e9,'أدخل إيجار الشهر حتى 10 ملايين ريال.');
    const rows=[];
    for(let date=start;date<end;){
-    assert(rows.length<1200,'الحد الأقصى للعقد ١٠٠ سنة.');
+    assert(rows.length<1200,'الحد الأقصى للعقد 100 سنة.');
     const next=anniversary(start,rows.length+1);
     assert(validDate(next),'تاريخ نهاية الفترة خارج النطاق.');
     const until=next>end?end:next, days=nights(date,until), length=nights(date,next);
@@ -1349,7 +1411,7 @@ const Stays = (() => {
   function price(u,a,b,rate,monthly){
    if(rate==='month')return schedule(a,b,monthly).reduce((n,r)=>add(n,r.amount),0);
    assert(u.night>0,'هذه الوحدة للعقود الشهرية فقط.');
-   const n=nights(a,b);assert(Number.isInteger(n)&&n>0,'اختر مغادرة بعد الوصول.');assert(n<30,'أقصى مدة للحجز الواحد ٢٩ ليلة. للإقامة الأطول احجز ٢٩ ليلة ثم مددها.');if(rate==='week'){assert(u.week>0,'أضف السعر الأسبوعي من «تعديل الوحدة» أو اختر التسعير بالليلة.');return Math.floor(n/7)*u.week+(n%7)*u.night}return n*u.night}
+   const n=nights(a,b);assert(Number.isInteger(n)&&n>0,'اختر مغادرة بعد الوصول.');assert(n<30,'أقصى مدة للحجز الواحد 29 ليلة. للإقامة الأطول احجز 29 ليلة ثم مددها.');if(rate==='week'){assert(u.week>0,'أضف السعر الأسبوعي من «تعديل الوحدة» أو اختر التسعير بالليلة.');return Math.floor(n/7)*u.week+(n%7)*u.night}return n*u.night}
   const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
   function referenceKey(origin,value){
    const normalized=value.normalize('NFKC').replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16))
@@ -1405,7 +1467,7 @@ const Stays = (() => {
     return prorate(b.monthly, days, row.length);
   }
 
-  const colors = {gain:'#d7f6e8',loss:'#ffe3dd',flat:'#eeedf3',high:'#b32737'};
+  const colors = {gain:'#86d7ab',loss:'#f6aea3',flat:'#e6e4ee',high:'#b32737'};
   function blank() {
     return {format, version: 3, legacyEvents: 0, reminderSettings:{enabled:false,iban:'',link:''}, reminderPlans:{}, consents:{}, whatsapp:'offline', colors:{...colors}, compounds: [], buildings: [], units: [], periods: [], bookings: [], cancelled: [], events: [], journal: [], closed: ''};
   }
@@ -1487,7 +1549,7 @@ const Stays = (() => {
     assert(period && (!period.end || end <= period.end), 'يجب أن تقع الإقامة داخل فترة تشغيل واحدة.');
     assert(!stays(db, unit).some(b => start < b.end && b.start < end), 'تعارض مع حجز أو صيانة في الجدول.');
     const b = {id: c.id, unit, period: period.id, mode: period.mode, start, end, rate, guest: text(c.guest, 120),
-      ...(c.email ? {email:text(c.email,160)} : {})};
+      ...(c.email ? {email:text(c.email,160)} : {}),...(c.note ? {note:text(c.note,500)} : {})};
     if (isBlock(b)) {
       db.bookings.push({...b, status: 'maintenance', phone: '', total: 0});
       return;
@@ -2270,7 +2332,59 @@ const Language = (() => {
   let english = false;
   try { english = localStorage.getItem(preference)==='en'; } catch { /* Read-only storage */ }
   const strings = {
-    "أقصى مدة للحجز الواحد ٢٩ ليلة. للإقامة الأطول احجز ٢٩ ليلة ثم مددها.": "One booking can cover up to 29 nights. For a longer stay, book 29 nights and then extend it.",
+    "البريد الإلكتروني": "Email",
+    "هذا ملف Excel قديم. افتحه في Excel واحفظه بصيغة xlsx ثم اختره مرة أخرى.": "This is an old Excel file. Open it in Excel, save it as xlsx, then choose it again.",
+    "كل الصفوف": "Every row",
+    "سيضاف": "Will be added",
+    "مكرر": "Repeated",
+    "يحتاج إلى تصحيح": "Needs correcting",
+    "متخطى": "Skipped",
+    "إن ظهر خطأ، اضغط «التراجع عن الاستيراد» أدناه.": "If something looks wrong, press Undo import below.",
+    "عمليات سُجلت بعد الاستيراد وستلغى أيضاً": "Operations recorded after the import that will also be undone",
+    "لا توجد بيانات للتصدير بعد.": "There is no data to export yet.",
+    "تم تصدير ملف البيانات. انقله إلى الجهاز الآخر ثم اضغط فيه «استيراد من الجهاز الآخر».": "Data file exported. Move it to the other device, then press Import from the other device there.",
+    "الملف ليس ملف نقل صالحاً أو وصل ناقصاً. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.": "This is not a valid transfer file, or it arrived incomplete. Export it again on the other device. Your data has not changed.",
+    "هذه نسخة احتياطية وليست ملف نقل. استخدم «استرجاع نسخة» لفتحها. لم تتغير بياناتك.": "This is a backup, not a transfer file. Use Restore backup to open it. Your data has not changed.",
+    "هذا الملف من برنامج آخر. كل ملف يُفتح في برنامجه فقط. لم تتغير بياناتك.": "This file comes from another program. Each file opens only in its own program. Your data has not changed.",
+    "أنشأ هذا الملف إصدار أحدث من البرنامج. استخدم الإصدار نفسه على الجهازين. لم تتغير بياناتك.": "A newer version of the program made this file. Use the same version on both devices. Your data has not changed.",
+    "الملف تالف أو تغير بعد تصديره. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.": "The file is damaged or was changed after export. Export it again on the other device. Your data has not changed.",
+    "الجهازان متطابقان. لا يوجد جديد في الملف.": "Both devices already match. The file has nothing new.",
+    "بيانات هذا الجهاز أحدث من الملف، فلم يتغير شيء. صدّر من هذا الجهاز إلى الجهاز الآخر.": "This device is ahead of the file, so nothing changed. Export from this device to the other one.",
+    "عمليات هنا فقط": "Operations only on this device",
+    "وقت التصدير": "Exported",
+    "الوحدات في الملف": "Units in the file",
+    "عمليات جديدة من الملف": "New operations from the file",
+    "سجّل الجهازان عمليات متعارضة، مثل حجزين للوحدة نفسها في التاريخ نفسه، فلا يمكن جمعها.": "The two devices hold conflicting operations, such as two stays in the same unit on the same date, so they cannot be combined.",
+    "إذا تابعت، تحل بيانات الملف محل كل بيانات هذا الجهاز وتُحذف منه العمليات المسجلة هنا فقط. ستنزل نسخة منها أولاً. هل تستبدل البيانات؟": "If you continue, the file replaces all data on this device, and operations recorded only here are removed. A copy of them downloads first. Replace the data?",
+    "سنضيف عمليات الملف إلى بيانات هذا الجهاز ويبقى كل ما سجلته هنا. ستنزل نسخة أولاً. هل تتابع؟": "The operations in the file will be added to this device, and everything you recorded here stays. A copy downloads first. Continue?",
+    "الملف يحتوي على كل بيانات هذا الجهاز ومعها الجديد. ستنزل نسخة أولاً. هل تتابع؟": "The file holds everything on this device plus what is new. A copy downloads first. Continue?",
+    "سننقل بيانات الملف إلى هذا الجهاز. هل تتابع؟": "The data in the file will be moved to this device. Continue?",
+    "وصلت بيانات الجهاز الآخر.": "The other device's data has arrived.",
+    "صدّر الآن من هذا الجهاز ليتطابق الجهازان.": "Now export from this device so both devices match.",
+    "التاريخ هجري. اكتب التاريخ الميلادي.": "This is a Hijri date. Enter the Gregorian date.",
+    "التاريخ غير مفهوم. اكتبه مثل 2026-12-31.": "The date is not clear. Write it like 2026-12-31.",
+    "راجع عمولة الإدارة. اكتب نسبة من 0 إلى 100.": "Check the management fee. Enter a percentage from 0 to 100.",
+    "يبدو أن المبلغ هو إجمالي العقد. اكتب إيجار الشهر الواحد.": "This looks like the total for the whole lease. Enter the rent for one month.",
+    "رقم الوحدة ناقص.": "The unit number is missing.",
+    "أضف اسم العميل ورقم جواله أو رمزه.": "Add the client name and a mobile number or client code.",
+    "هذا الحجز مسجل من قبل.": "This booking is already recorded.",
+    "هذه الدفعة مسجلة من قبل.": "This payment is already recorded.",
+    "لا يستطيع هذا التطبيق تشغيل البرنامج. افتح الملف في Chrome أو في تطبيق آخر يفتح ملفات HTML.": "This app cannot run the program. Open the file in Chrome or in another app that opens HTML files.",
+    "هذا التطبيق لا يحفظ بيانات الصفحة بعد إغلاقها. صدّر بياناتك من الإعدادات قبل الإغلاق، أو افتح الملف في Chrome.": "This app does not keep the page's data after closing. Export from Settings before you close it, or open the file in Chrome.",
+    "لدي بيانات في الجهاز الآخر: استيراد ملفها": "My data is on the other device: import its file",
+    "البيانات بين الكمبيوتر والجوال": "Data between computer and phone",
+    "لا يتزامن الجهازان وحدهما. انقل ملف البيانات في كل مرة: صدّره من الجهاز الذي سجلت فيه، ثم استورده في الجهاز الآخر. إن سجلت في الجهازين نجمع العمليات، ونطلب موافقتك قبل أي استبدال.": "The two devices do not sync by themselves. Move the data file each time: export it on the device you worked on, then import it on the other. If you worked on both, the operations are combined, and nothing is replaced without your approval.",
+    "تصدير إلى الجهاز الآخر": "Export to the other device",
+    "استيراد من الجهاز الآخر": "Import from the other device",
+    "يحتوي الملف على بيانات عملك وضيوفك، فأرسله إلى نفسك فقط. لا ينقل المستخدمين ولا كلمات المرور.": "The file holds your business and guest data, so send it only to yourself. Users and passwords are not included.",
+    "انقل بياناتك من Excel أو من برنامجك السابق بهذا الترتيب: الوحدات، ثم العملاء، ثم العقود، ثم الدفعات. لا يُحفظ شيء قبل أن تراجع الصفوف وتضغط «تأكيد الاستيراد».": "Move your data from Excel or your old program in this order: units, clients, contracts, then payments. Nothing is saved until you review the rows and press Confirm import.",
+    "لا تسجل مراجعة البنك أي دفعات.": "Checking a bank statement never records payments.",
+    "تنزيل قالب لهذا النوع": "Download a template for this type",
+    "اختر لكل خانة العمود المناسب من ملفك. اخترنا الأقرب، فراجعه.": "Choose the column in your file for each field. We picked the closest match, so check it.",
+    "عدل الخانات أو تخط الصفوف ثم أعد الفحص. نقرأ التاريخ 01/02/2026 على أنه يوم 1 من شهر 2، ونعرضه 2026-02-01.": "Edit the cells or skip rows, then check again. A date such as 01/02/2026 is read as day 1 of month 2 and shown as 2026-02-01.",
+    "تخطي المكرر وما يحتاج إلى تصحيح": "Skip repeated rows and rows that need correcting",
+    "تعذر تشغيل البرنامج في هذا التطبيق. افتح الملف في Chrome.": "The program cannot run in this app. Open the file in Chrome.",
+    "أقصى مدة للحجز الواحد 29 ليلة. للإقامة الأطول احجز 29 ليلة ثم مددها.": "One booking can cover up to 29 nights. For a longer stay, book 29 nights and then extend it.",
     "أضف السعر الأسبوعي من «تعديل الوحدة» أو اختر التسعير بالليلة.": "Add a weekly price in Edit unit, or choose nightly pricing.",
     "لا يمكن إلغاء إقامة بدأت. سجّل المغادرة بدلاً من ذلك.": "A stay that has started cannot be cancelled. Record the departure instead.",
     "ألغِ التمديد أولاً.": "Cancel the extension first.",
@@ -2584,7 +2698,7 @@ const Language = (() => {
     "إيقاف الحساب": "Disable account",
     "حفظ المستخدم": "Save user",
     "تفعيل النسخة المشتراة": "Activate purchased version",
-    "ألوان خريطة الدخل": "Income map colours",
+    "ألوان خريطة الربح والخسارة": "Profit and loss colours",
     "حفظ الألوان": "Save colours",
     "الاستقبال": "Reception",
     "اسم العميل": "Client name",
@@ -2612,7 +2726,17 @@ const Language = (() => {
     "المدير": "Admin",
     "المحاسب": "Accountant",
     "موظف الاستقبال": "Receptionist",
-    "تكاليف مرتفعة": "High costs",
+    "صيانة مرتفعة": "High maintenance",
+    "لا حركة هذا الشهر": "No activity this month",
+    "تغيير الألوان": "Change colours",
+    "الشهر": "Month",
+    "نسبة الصيانة من الإيجار": "Maintenance as a share of rent",
+    "توجد أيام إيجار لم تسجل بعد لهذه الوحدة. يتغير الناتج بعد تسجيلها.": "Some rent days of this unit are not recorded yet. The result changes once they are.",
+    "نعلّم الوحدة «صيانة مرتفعة» عندما تزيد تكلفة صيانتها في الشهر على إيجارها المكتسب في الشهر نفسه.": "A unit is marked High maintenance when its maintenance cost in the month is more than the rent it earned in the same month.",
+    "هذه الوحدة مسجلة للإيجار الشهري، لذلك لا يتاح لها الحجز بالليلة أو بالأسبوع الآن. لكل وحدة نمط واحد في كل فترة، حتى لا تختلط الليالي والأقساط في حسابها. لتأجيرها يومياً، حوّلها أولاً ثم أضف الحجز.": "This unit is set to monthly rental, so nightly and weekly stays are not available for it yet. A unit has one rental type at a time, so nights and monthly instalments never mix in its accounts. To rent it daily, switch it first, then add the stay.",
+    "هذه الوحدة مسجلة للإيجار اليومي، لذلك لا يتاح لها العقد الشهري الآن. لكل وحدة نمط واحد في كل فترة، حتى لا تختلط الليالي والأقساط في حسابها. لتأجيرها شهرياً، حوّلها أولاً ثم أضف العقد.": "This unit is set to daily rental, so a monthly lease is not available for it yet. A unit has one rental type at a time, so nights and monthly instalments never mix in its accounts. To lease it monthly, switch it first, then add the lease.",
+    "تحويل الوحدة إلى يومي": "Switch this unit to daily",
+    "تحويل الوحدة إلى شهري": "Switch this unit to monthly",
     "متوقف": "Disabled",
     "تم الحفظ.": "Saved.",
     "المبلغ المتبقي": "Amount still owed",
@@ -2632,8 +2756,8 @@ const Language = (() => {
     "يفتح بعد الشراء. التجربة لمبنى واحد وثلاثة طوابق و15 وحدة فقط.": "Unlocks after purchase. The demo allows one building, three floors and 15 units only.",
     "أنشئ مبناك الأول": "Create your first building",
     "ابدأ من أرض فارغة. يمكنك تعديل الشقق وإضافة غيرها بعد ذلك.": "Start from an empty plot. You can edit the apartments and add more later.",
-    "١ · اسم المبنى": "1 · Building name",
-    "٢ · الطوابق والشقق": "2 · Floors and apartments",
+    "1 · اسم المبنى": "1 · Building name",
+    "2 · الطوابق والشقق": "2 · Floors and apartments",
     "اسم المجمع (اختياري)": "Compound name (optional)",
     "أنشئ المبنى": "Create building",
     "أرقام الوحدات": "Unit numbers",
@@ -2644,7 +2768,7 @@ const Language = (() => {
     "اكتب اسم المبنى أولاً.": "Enter the building name first.",
     "تم إنشاء المبنى. اختر أي شقة لتعديلها، أو اختر «إضافة وحدة».": "Building created. Choose any apartment to edit it, or choose Add unit.",
     "اختر من طابق واحد إلى 10 طوابق.": "Choose from 1 to 10 floors.",
-    'غير مصرح.':'Access denied.','خريطة صافي الدخل':'What each unit made or lost','ربح':'Made money','خسارة':'Lost money',
+    'غير مصرح.':'Access denied.','خريطة الربح والخسارة':'Profit and loss by unit','ربح':'Made money','خسارة':'Lost money',
     'تعادل أو شغور':'Empty / no change','تجاوزت الصيانة الدخل':'Maintenance cost more than this unit earned',
     'لا توجد وحدات.':'No units.','تم الاطلاع':'Acknowledge','تنبيهات المستلزمات':'Essentials alerts',
     'الصنف':'Item','الكمية':'Quantity','حد التنبيه':'Low stock threshold','موعد الصيانة':'Service due',
@@ -2682,9 +2806,9 @@ const Language = (() => {
     "متسلسل": "Sequential",
     "وحدات لكل طابق": "Units per floor",
     "اسم الوحدة أو رقمها": "Unit name or number",
-    "مثال ٤٠١": "Example 401",
+    "مثال 401": "Example 401",
     "الطابق": "Floor",
-    "مثال ٤": "Example 4",
+    "مثال 4": "Example 4",
     "نوع الوحدة": "Unit type",
     "غرفة": "Room",
     "شقة": "Apartment",
@@ -2754,11 +2878,11 @@ const Language = (() => {
     "تأكيد التحويل": "Confirm switch",
     "رجوع": "Back",
     "تراجع عن آخر تحويل قبل بدء النشاط": "Undo last switch before activity starts",
-    "مقارنة تقديرية لآخر ٩٠ يوماً": "Estimated comparison over 90 days",
-    "تقدير قابل للتعديل من الدخل المسجل. لا يضمن ربحاً أو إشغالاً. نقارن ٩٠ ليلة بثلاثة أشهر مفترضة.": "Adjustable estimate based on posted entries. Profit and occupancy are not guaranteed. Compares 90 nights with three assumed months.",
+    "مقارنة تقديرية لآخر 90 يوماً": "Estimated comparison over 90 days",
+    "تقدير قابل للتعديل من الدخل المسجل. لا يضمن ربحاً أو إشغالاً. نقارن 90 ليلة بثلاثة أشهر مفترضة.": "Adjustable estimate based on posted entries. Profit and occupancy are not guaranteed. Compares 90 nights with three assumed months.",
     "حتى تاريخ": "Through",
     "سعر الليلة": "Nightly rate",
-    "ليالٍ مباعة من ٩٠": "Nights sold out of 90",
+    "ليالٍ مباعة من 90": "Nights sold out of 90",
     "إيجار الشهر": "Monthly rent",
     "مصروفات اليومي للفترة": "Daily rental costs",
     "مصروفات الشهري للفترة": "Monthly rental costs",
@@ -3024,8 +3148,8 @@ const Language = (() => {
     "بيانات غير صالحة أو نسخة غير متوافقة.": "Invalid data or incompatible backup.",
     "تجاوز الإجمالي نطاق الدقة.": "Total exceeds safe precision.",
     "تحقق من تواريخ العقد.": "Check contract dates.",
-    "أدخل إيجار الشهر حتى ١٠ ملايين ريال.": "Monthly rent cannot exceed SAR 10 million.",
-    "الحد الأقصى للعقد ١٠٠ سنة.": "Maximum lease term is 100 years.",
+    "أدخل إيجار الشهر حتى 10 ملايين ريال.": "Monthly rent cannot exceed SAR 10 million.",
+    "الحد الأقصى للعقد 100 سنة.": "Maximum lease term is 100 years.",
     "تاريخ نهاية الفترة خارج النطاق.": "Period end out of range.",
     "قيمة الفترة أقل من نصف هللة.": "Period value below half a halala.",
     "هذه الوحدة للعقود الشهرية فقط.": "Monthly contracts only.",
@@ -3096,8 +3220,8 @@ const Language = (() => {
     "اختر شهر الكشف.": "Select statement month.",
     "محجوزة": "Reserved",
     "أدخل اسم الوحدة أو رقمها.": "Enter a unit name or number.",
-    "أدخل رقم الطابق من ٠ إلى ٩٩٩.": "Enter floor 0 to 999.",
-    "أدخل السعة من ١ إلى ٩٩ شخصًا.": "Enter capacity 1 to 99.",
+    "أدخل رقم الطابق من 0 إلى 999.": "Enter floor 0 to 999.",
+    "أدخل السعة من 1 إلى 99 شخصًا.": "Enter capacity 1 to 99.",
     "أدخل سعرًا صحيحًا أكبر من صفر.": "Enter a positive rate.",
     "وحدة مستوردة": "Imported unit",
     "إقامة مستوردة": "Imported stay",
@@ -3123,7 +3247,7 @@ const Language = (() => {
 
     'الإشغال':'Occupancy','الوحدات':'Units','الحجوزات':'Bookings','كشف المالك':'Owner statement',
     'تثبيت التطبيق':'Install app','يومي · الشهري مقفل':'Daily only','شهري فقط':'Monthly only','الباقة الكاملة':'Full plan',
-    'بيانات تجريبية منفصلة · أبريل ٢٠٢٦':'Sample data · April 2026','العودة إلى دفتري':'Back to my ledger',
+    'بيانات تجريبية منفصلة · أبريل 2026':'Sample data · April 2026','العودة إلى دفتري':'Back to my ledger',
     'مخطط العقارات':'Property map','البداية':'The beginning','ابدأ':'Start','ابدأ بناء مشروعك':'Create your first building',
     '＋ إضافة مبنى':'＋ Add building','المشاريع':'Projects','＋ مشروع جديد':'＋ New project','جارٍ تحميل المباني…':'Loading buildings…',
     'البداية الجديدة':'New beginning','المشروع الجديد':'New project','إضافة مبنى إلى':'Add a building to',
@@ -3452,8 +3576,8 @@ function buildingTools(ledger, t = value=>value) {
       assert(/^\d+$/.test(s) && +s >= min && +s <= max, message);
       return +s;
     }
-    const floor = integer(fields.floor, 0, 999, t('أدخل رقم الطابق من ٠ إلى ٩٩٩.'));
-    const capacity = integer(fields.capacity, 1, 99, t('أدخل السعة من ١ إلى ٩٩ شخصًا.'));
+    const floor = integer(fields.floor, 0, 999, t('أدخل رقم الطابق من 0 إلى 999.'));
+    const capacity = integer(fields.capacity, 1, 99, t('أدخل السعة من 1 إلى 99 شخصًا.'));
     const {kind, state, mode, owner, start} = fields;
     const monthly = mode === 'monthly';
     const price = amount(fields.price);
@@ -3604,6 +3728,9 @@ function buildingTools(ledger, t = value=>value) {
         unit:future.id,start:date(7),end:date(9),customer:'upcoming',vat:'outside',rate:mode,monthly:300000,unregistered:true});
       record(0,{id:'repair',type:'expense',unit,amount:1500000,maintenance:true,
         memo:'إصلاح التكييف · AC repair',date:day,ref:'AC-1',fund:'bank'});
+      // A plain loss beside the maintenance case, so the map shows every result.
+      record(0,{id:'furniture',type:'expense',unit:db.units[2].id,amount:db.units[2].id.includes('oasis') ? 900000 : 180000,
+        memo:'أثاث جديد · New furniture',date:day,ref:'F-1',fund:'bank'});
       record(0,{id:'stock',type:'essential',unit,title:'مناشف · Towels',quantity:1,minimum:3,due:''});
     }
     return db;
@@ -3683,7 +3810,7 @@ function buildingModel(floors, compact, states, number, building, t = value=>val
   const bay = compact ? 136 : 192, level = compact ? 148 : 122;
   const width = columns*bay, height = floors.length*level;
   const depth = compact ? 62 : 126, rise = depth*.72, tilt = .14;
-  const margin = compact ? 62 : 100, base = compact ? 21 : 42;
+  const margin = compact ? 82 : 100, base = compact ? 21 : 42;
   // The desktop callouts include a word and up to three floor digits.
   const w = width+depth+margin*2+(compact ? 0 : 48), h = height+rise+width*tilt+base+91;
   const use = (name,x,y) => '<use href="#'+name+'" x="'+x+'" y="'+y+'"/>';
@@ -3784,7 +3911,7 @@ function buildingModel(floors, compact, states, number, building, t = value=>val
 
   function floorLabel({floor}, i) {
     const y = i*level;
-    return compact ? `<g transform="translate(${width+32} ${y+level/2}) skewY(7.97)">
+    return compact ? `<g transform="translate(${width+41} ${y+level/2}) skewY(7.97)">
       <circle r="28" fill="#174f45"/>
       <text class="floor-label" y="${floor>99?8:12}" fill="white" font-size="${floor>99?24:36}" text-anchor="middle" font-weight="bold">${number(floor)}</text></g>` : `<g transform="translate(${width+8} ${y+level/2}) skewY(7.97)">
       <path d="M0 0h35" stroke="#9690aa" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -3850,7 +3977,7 @@ function buildingModel(floors, compact, states, number, building, t = value=>val
     ${compact ? '' : use('tree',-depth*.61,-rise*.22)}
     <g transform="translate(-13 ${base-12}) scale(.74)">${use('tree',0,0)}</g>
     ${compact ? '' : use('plant',19,base-8)+use('plant',right-32,base-8)}
-    <g transform="translate(${right-7} ${base-12}) scale(.72)">${use('tree',0,0)}</g>
+    ${compact ? use('plant',right-16,base-8) : `<g transform="translate(${right-7} ${base-12}) scale(.72)">${use('tree',0,0)}</g>`}
   </g>`;
   // Different roof amenities distinguish the apartment block, marina and hotel.
   const amenity = building === 'oasis' ? `
@@ -3913,7 +4040,7 @@ function landPlan(count, grid) {
 }
 // Taller buildings get lower floors, so twenty still fit. A foundation is one low slab.
 const towerHeight = floors => floors ? Math.min(floors*26,166) : 8;
-function landModel(plan, sites, raised = -1) {
+function landModel(plan, sites, raised = -1, numbered = false) {
   const {columns,rows,w,h,point,slots} = plan, out = .14, soil = 22;
   const at = list=>list.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L');
   const area = (a,b,c,d,z = 0)=>'M'+at([point(a,b,z),point(c,b,z),point(c,d,z),point(a,d,z)])+'Z';
@@ -3943,7 +4070,9 @@ function landModel(plan, sites, raised = -1) {
   const palm = ([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="17" ry="6" fill="#1b4b3c" opacity=".16"/>
     <path d="M0 0q4-20 0-42" stroke="#94703f" stroke-width="5" fill="none" stroke-linecap="round"/>
     <path d="M0-42q-22-13-28 7 12-9 28-7M0-42q22-13 28 7-12-9-28-7M0-42q-15-23-29-13 16 1 29 13M0-42q15-23 29-13-16 1-29 13" fill="#2f7a63"/></g>`;
-  function tower({levels}, [x,y], fresh) {
+  // The badge is part of the drawing, so a building in front covers it like any other part.
+  const badge = columns>3 ? 28 : 19;
+  function tower({levels}, [x,y], fresh, order) {
     const W = 68, D = 34, n = levels.length, H = n ? towerHeight(n) : 0, storey = n ? H/n : 0;
     const side = (near,u)=>near ? [-W+W*u,D*u] : [W*u,D-D*u];
     const pane = (near,u,v,low,high)=>{
@@ -3970,11 +4099,13 @@ function landModel(plan, sites, raised = -1) {
       <path fill="#12463b" d="${pane(true,.44,.56,0,Math.min(15,storey*.72))}"/>
       <path fill="#c69a45" d="${pane(true,0,1,H,H+5)}"/><path fill="#a87f33" d="${pane(false,0,1,H,H+5)}"/>
       <path fill="#d9b666" d="${top(H+5)}"/><path fill="#f7efdc" d="${top(H+4,.9)}"/>
-      <path fill="#12463b" d="M-14 ${-H-8}L4 ${-H+1}V${-H-11}L-14 ${-H-20}Z"/><path fill="#0d352d" d="M4 ${-H+1}L22 ${-H-8}V${-H-20}L4 ${-H-11}Z"/><path fill="#2c7463" d="M-14 ${-H-20}L4 ${-H-11}L22 ${-H-20}L4 ${-H-29}Z"/></g></g>`;
+      ${order ? `<path d="M0 ${-H-4}V${-H-12}" stroke="#a87f33" stroke-width="5"/><circle class="site-number" cy="${-H-10-badge}" r="${badge}" fill="#12463b" stroke="#e2c27c" stroke-width="3"/>
+        <text y="${(-H-10-badge*.62).toFixed(1)}" fill="#fffaf0" font-size="${(badge*1.12).toFixed(1)}" font-weight="700" stroke="none" text-anchor="middle">${order}</text>` :
+        `<path fill="#12463b" d="M-14 ${-H-8}L4 ${-H+1}V${-H-11}L-14 ${-H-20}Z"/><path fill="#0d352d" d="M4 ${-H+1}L22 ${-H-8}V${-H-20}L4 ${-H-11}Z"/><path fill="#2c7463" d="M-14 ${-H-20}L4 ${-H-11}L22 ${-H-20}L4 ${-H-29}Z"/>`}</g></g>`;
   }
   return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}
     ${fence(corners[0],corners[1])}${fence(corners[0],corners[3])}${palm(point(0,-.02))}
-    ${sites.map((site,i)=>slots[i] ? tower(site,slots[i],i===raised) : '').join('')}
+    ${sites.map((site,i)=>slots[i] ? tower(site,slots[i],i===raised,numbered && i+1) : '').join('')}
     ${palm(point(columns+.02,.02))}${palm(point(.02,rows))}${fence(corners[1],corners[2])}${fence(corners[3],corners[2],true)}</svg>`;
 }
 if (typeof module !== 'undefined') module.exports = {buildingModel,landPlan,landModel,towerHeight};
@@ -3987,10 +4118,10 @@ function buildingHub() {
   const edit = $('editUnit');
   const filter = $('floorFilter'), stage = $('stage'), model = $('structure');
   const compact = matchMedia('(max-width: 640px)');
-  const dateFormat = new Intl.DateTimeFormat(Language.english ? 'en' : 'ar-SA-u-ca-gregory-nu-arab',
+  const dateFormat = new Intl.DateTimeFormat(Language.english ? 'en' : 'ar-SA-u-ca-gregory-nu-latn',
     {day:'numeric',month:'long',year:'numeric'});
   const date = day => dateFormat.format(new Date(day+'T12:00:00'));
-  const number = n => localizedDigits(String(n));
+  const number = westernDigits;
   const unitCount = n => n === 2 ? t('وحدتان') :
     number(n)+((Language.english ? n !== 1 : n > 2 && n <= 10) ? t(' وحدات') : t(' وحدة'));
   let day, units, floors, zoom = 1;
@@ -4028,10 +4159,14 @@ function buildingHub() {
       [t('اضغط على أي مبنى لفتحه.'),count>=portfolio.maxBuildings ? t(portfolio.fullMessage) :
         policy.entitled ? t('عدد المباني')+' '+number(count)+' / '+number(portfolio.maxBuildings)+'.' : '',
         lit ? t('النافذة المضيئة وحدة مشغولة.') : ''].filter(Boolean).join(' ');
-    $('plotView').innerHTML = landModel(plan,towers,sites.findIndex(b=>b.id===raised))+sites.map((b,i)=>
-      '<button type="button" class="site" data-action="building" data-id="'+b.id+'" style="'+plan.place(plan.slots[i])+
-        ';--tall:'+(towerHeight(towers[i].levels.length)+68)+'"><i></i><span><b>'+
-        esc(b.title)+'</b><small>'+(towers[i].count ? unitCount(towers[i].count) : t('بدون شقق بعد'))+'</small></span></button>').join('');
+    // Names stand under the drawing, never on it. A number on the roof joins each name to its building.
+    const numbered = sites.length>1;
+    $('plotView').innerHTML = landModel(plan,towers,sites.findIndex(b=>b.id===raised),numbered)+sites.map((b,i)=>
+      '<button type="button" class="site" tabindex="-1" aria-label="'+esc(b.title)+'" data-action="building" data-id="'+b.id+'" style="'+plan.place(plan.slots[i])+
+        ';--tall:'+(towerHeight(towers[i].levels.length)+68)+'"><i></i></button>').join('');
+    $('plotNames').innerHTML = sites.map((b,i)=>'<button type="button" class="secondary" data-action="building" data-id="'+b.id+'">'+
+      (numbered ? '<i>'+(i+1)+'</i>' : '')+'<span><b>'+esc(b.title)+'</b><small>'+
+      (towers[i].count ? unitCount(towers[i].count) : t('بدون شقق بعد'))+'</small></span></button>').join('');
     $('plot').style.setProperty('--ratio',plan.w/plan.h);
     $('plot').style.setProperty('--lot',(200/plan.w*100).toFixed(2)+'cqw');
     $('plot').classList.toggle('crowded',plan.columns>3);
@@ -4040,6 +4175,12 @@ function buildingHub() {
     if (!$('anotherBuilding').hidden) $('anotherBuilding').style = plan.place(plan.slots[sites.length]);
     raised = '';
   }
+  // Pointing at a name shows which building it belongs to.
+  for (const [event,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])
+    $('plotNames').addEventListener(event,e=>{
+      const ref = e.target.closest('[data-id]')?.dataset.id;
+      for (const place of $('plotView').querySelectorAll('.site')) place.classList.toggle('pointed',on && place.dataset.id===ref);
+    });
   function raise(ref) {
     raised = ref;
     drawLand();
@@ -4159,7 +4300,7 @@ function buildingHub() {
       const {title,floor,kind,capacity} = u;
       const price = (next.mode === 'monthly' ? next.monthly : next.night)/100 || '';
       const daily = next.mode === 'daily', week = daily && next.week ? next.week/100 : '';
-      for (const [name,value] of Object.entries({title,floor,kind,capacity,price,week})) edit.elements[name].value = value;
+      for (const [name,value] of Object.entries({title,floor,kind,capacity,price,week})) edit.elements[name].value = westernDigits(value);
       $('editWeek').hidden = !daily;
       $('editPrice').textContent = next.mode === 'monthly' ? t('سعر الشهر (ر.س)') : t('سعر الليلة (ر.س)');
       $('editError').textContent = '';
@@ -4255,7 +4396,7 @@ function buildingHub() {
     $('printGroup').disabled = !month;
     if (!month) { $('heat').textContent=t('اختر شهراً لعرض الدخل.'); return; }
     const s = site() ? Stays.buildingStatement(db,siteId,month,owner) : Stays.portfolio(db,month,{compound:compoundId || undefined});
-    heatmap(site() ? [s] : s.buildings,month);
+    heatmap(site() ? [s] : s.buildings,month,new Set(unrecorded().map(b=>b.unit)));
     const metrics = [[t('أيام الإشغال'),number(s.occupied)],[t('الأجرة المكتسبة'),money(s.rent)],
       [t('العمولة'),money(s.commission)],[t('ما كسبته أو خسرته'),money(s.net)],
       [t('مبالغ تخص أياماً قادمة'),money(s.deferred)],[t('تأمينات محتجزة'),money(s.held)]];
@@ -4522,6 +4663,9 @@ function recordTools(L,P,roles) {
   // Excel on Arabic Windows still saves CSV as Windows-1256. Reading that as
   // UTF-8 would turn every name into symbols without any error.
   function csvText(bytes) {
+    // «Unicode Text» from Excel is UTF-16 and starts with its own mark.
+    const [a,b] = new Uint8Array(bytes);
+    if ((a===0xff && b===0xfe) || (a===0xfe && b===0xff)) return new TextDecoder(a===0xff ? 'utf-16le' : 'utf-16be').decode(bytes);
     try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
     catch { return new TextDecoder('windows-1256').decode(bytes); }
   }
@@ -4587,26 +4731,133 @@ function recordTools(L,P,roles) {
   }
 
   const fields = {
-    unit:['unit','floor','owner','start','mode','price','week','permit','expiry','vat','ejar'],
-    client:['guest','phone','customer'],
-    book:['unit','guest','phone','customer','start','end','amount','ejar'],
+    unit:['unit','floor','owner','start','mode','price','week','permit','expiry','vat','percent','ejar','note'],
+    client:['guest','phone','customer','note'],
+    book:['unit','guest','phone','customer','start','end','amount','ejar','email','note'],
     rent:['unit','customer','start','date','amount','ref','fund'],
     bank:['date','amount','ref','phone','unit']
   };
+  // Column names used by Excel sheets and older programs, in Arabic and English.
+  const names = {
+    unit:['الوحدة','رقم الوحدة','اسم الوحدة','الشقة','رقم الشقة','الغرفة','رقم الغرفة','unit','unit no','unit number','apartment','flat','room','room no'],
+    floor:['الطابق','الدور','رقم الدور','floor','level'],
+    owner:['المالك','اسم المالك','مالك الوحدة','owner','owner name'],
+    start:['البداية','تاريخ البداية','بداية العقد','تاريخ بداية العقد','بداية التشغيل','تاريخ التشغيل','الوصول','تاريخ الوصول','تاريخ الدخول','start','start date','from','check in','arrival'],
+    end:['النهاية','تاريخ النهاية','نهاية العقد','تاريخ نهاية العقد','المغادرة','تاريخ المغادرة','تاريخ الخروج','end','end date','to','check out','departure'],
+    mode:['نمط التشغيل','نمط الإيجار','نوع الإيجار','نوع التأجير','rental type','mode'],
+    price:['السعر','سعر الليلة','السعر اليومي','الإيجار','الإيجار الشهري','قيمة الإيجار','price','rent','nightly rate','monthly rent'],
+    week:['السعر الأسبوعي','سعر الأسبوع','weekly price','weekly rate'],
+    permit:['رقم التصريح','التصريح','رقم الترخيص','الترخيص','permit','permit no','licence','license'],
+    expiry:['انتهاء الصلاحية','تاريخ انتهاء التصريح','انتهاء التصريح','انتهاء الترخيص','expiry','permit expiry'],
+    vat:['الضريبة','معاملة الضريبة','ضريبة القيمة المضافة','vat','tax'],
+    percent:['عمولة الإدارة %','عمولة الإدارة','نسبة العمولة','نسبة الإدارة','العمولة','management fee','management fee %','commission'],
+    ejar:['رقم عقد إيجار','رقم عقد ايجار','عقد إيجار','رقم العقد','ejar','ejar number','contract no'],
+    guest:['اسم العميل','العميل','المستأجر','اسم المستأجر','الضيف','اسم الضيف','الاسم','الاسم الكامل','tenant','tenant name','guest','guest name','customer name','client','name','full name'],
+    phone:['الجوال','رقم الجوال','الهاتف','رقم الهاتف','الموبايل','جوال','phone','phone number','mobile','tel'],
+    customer:['رمز العميل','رقم العميل','كود العميل','رقم الهوية','الهوية','customer code','customer','client code','id number'],
+    amount:['المبلغ بالريال','المبلغ','القيمة','قيمة العقد','إجمالي العقد','الإجمالي','المدفوع','المبلغ المدفوع','amount','total','amount in sar','paid'],
+    date:['التاريخ','تاريخ الدفع','تاريخ السداد','تاريخ العملية','date','payment date','transaction date'],
+    ref:['المرجع','رقم السند','رقم الإيصال','رقم العملية','رقم المرجع','reference','ref','receipt no','receipt'],
+    fund:['طريقة الدفع','طريقة السداد','وسيلة الدفع','payment method','method'],
+    email:['البريد الإلكتروني','البريد','الإيميل','email','e mail'],
+    note:['ملاحظات','ملاحظة','البيان','notes','note','remarks']
+  };
+  const plain = value=>P.normal(value).replace(/[^\p{L}\p{N}]/gu,'');
+  // A heading in two languages, such as «الوحدة / Unit», counts as either of them.
+  const named = (heading,n)=>[heading,...String(heading).split(/[/|\n]/)].some(part=>plain(part)===plain(n));
+  // Exact names win. A longer heading such as «رقم الجوال (واتساب)» is matched by the name inside it.
+  function guess(headers,kind,saved = {}) {
+    const free = new Map(headers.map((h,i)=>[i,h]).filter(([,h])=>plain(h))), result = {};
+    const take = (field,i)=>{ if (i!==undefined) { result[field] = String(i); free.delete(i); } };
+    const find = test=>[...free].find(([,h])=>test(h))?.[0];
+    for (const field of fields[kind]) if (saved[field]) take(field,find(h=>plain(h)===plain(saved[field])));
+    for (const field of fields[kind]) if (!result[field]) take(field,find(h=>h.toLowerCase()===field || names[field].some(n=>named(h,n))));
+    for (const field of fields[kind]) if (!result[field]) {
+      const inside = names[field].map(plain).filter(n=>n.length>4).sort((a,b)=>b.length-a.length);
+      take(field,find(h=>inside.some(n=>plain(h).includes(n))));
+    }
+    return result;
+  }
+  // Older programs print a title above the table. The heading row is the one with the most known names.
+  function table(source,kind) {
+    const lines = source.map((cells,i)=>({line:i+1,cells:cells.map(v=>v instanceof Date ? v.toISOString().slice(0,10) : String(v??'').trim())}))
+      .filter(row=>row.cells.some(Boolean));
+    const known = lines.slice(0,10).map(row=>Object.keys(guess(row.cells,kind)).length);
+    const best = Math.max(...known,0), at = best>1 ? known.indexOf(best) : 0;
+    const body = lines.slice(at+1);
+    assert(body.length && body.length<=500 && lines[at].cells.length<=64,
+      'راجع الملف. استخدم ملفاً صالحاً فيه عناوين وحتى خمسمئة صف.');
+    return {headers:lines[at].cells,rows:body.map(row=>row.cells),lines:body.map(row=>row.line)};
+  }
+  const western = value=>String(value).replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16)).replace(/[\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'').trim();
+  const months = {يناير:1,فبراير:2,مارس:3,أبريل:4,ابريل:4,إبريل:4,مايو:5,يونيو:6,يونيه:6,يوليو:7,يوليه:7,أغسطس:8,اغسطس:8,سبتمبر:9,أكتوبر:10,اكتوبر:10,نوفمبر:11,ديسمبر:12,
+    jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const numeric = /^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})(?:[ T].*)?$/;
+  // Saudi files write the day first. A column is month first only when its own dates prove it.
+  function monthFirst(values) {
+    const parts = values.map(v=>numeric.exec(western(v))).filter(Boolean);
+    return parts.some(p=>+p[2]>12) && !parts.some(p=>+p[1]>12);
+  }
+  function dateText(value,american = false) {
+    const text = western(value).replace(/\s*م$/,'');
+    const iso = (y,m,d)=>String(y).length===2 ? iso(2000+Number(y),m,d) : [y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+    let part;
+    // Excel stores a date as a day number when the cell has no date format.
+    if (/^\d{5}(\.\d+)?$/.test(text) && +text>30000 && +text<80000)
+      return new Date(Date.UTC(1899,11,30)+Math.floor(+text)*864e5).toISOString().slice(0,10);
+    if ((part = /^(\d{4})[/.\-](\d{1,2})[/.\-](\d{1,2})(?:[ T].*)?$/.exec(text))) return iso(part[1],part[2],part[3]);
+    if ((part = numeric.exec(text))) return american ? iso(part[3],part[1],part[2]) : iso(part[3],part[2],part[1]);
+    const month = word=>months[word] || months[word.toLowerCase().slice(0,3)];
+    if ((part = /^(\d{1,2})[ \-]+([\p{L}]+)[ \-,]+(\d{4}|\d{2})$/u.exec(text)) && month(part[2])) return iso(part[3],month(part[2]),part[1]);
+    if ((part = /^([\p{L}]+)[ \-]+(\d{1,2})[ \-,]+(\d{4})$/u.exec(text)) && month(part[1])) return iso(part[3],month(part[1]),part[2]);
+    return text;
+  }
   // Files often hold Arabic digits, thousands separators or the words shown on screen.
   const words = {mode:L.modes,vat:L.vatTypes,fund:L.funds};
-  function clean(key,value) {
+  const others = {
+    mode:{daily:['يومية','ليلي','بالليلة','nightly','day'],monthly:['شهرية','شهري طويل الأجل','طويل الأجل','سنوي','month','long term']},
+    vat:{standard:['خاضعة','خاضع للضريبة','15%','15','نعم','yes'],exempt:['معفاة','معفي'],zero:['صفرية','0%'],outside:['خارج نطاق الضريبة','غير خاضع','لا','no','بدون']},
+    fund:{cash:['نقدا','نقداً','كاش'],card:['مدى','شبكة','بطاقة','mada','pos'],bank:['تحويل','حوالة','حوالة بنكية','بنك','transfer','bank transfer']}
+  };
+  function clean(key,value,american) {
+    const text = western(value);
     if (words[key]) return Object.keys(words[key]).find(code=>
-      P.normal(code)===P.normal(value) || P.normal(words[key][code])===P.normal(value)) || value;
+      [code,words[key][code],...others[key][code]].some(word=>P.normal(word)===P.normal(text))) || text;
     if (['amount','price','week'].includes(key)) {
-      const n = P.digits(value).replace(/٫/g,'.').replace(/٬/g,',');
+      const n = text.replace(/٫/g,'.').replace(/٬/g,',').replace(/ر\s*\.?\s*س\.?|ريال(?: سعودي)?|﷼|SAR|SR/gi,'').replace(/\s/g,'');
       return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(n) ? n.replace(/,/g,'') : n;
     }
-    return ['floor','start','end','date','expiry'].includes(key) ? P.digits(value) : value;
+    // Excel keeps 10% as 0.1.
+    if (key==='percent') {
+      const n = text.replace(/[%٪\s]/g,'').replace(/٫/g,'.');
+      return +n>0 && +n<1 && !/[%٪]/.test(text) ? String(Math.round(+n*1e4)/100) : n;
+    }
+    if (['start','end','date','expiry'].includes(key)) return dateText(text,american);
+    if (key==='floor') return /^(ال)?[أا]رضي$|^ground$/i.test(text) ? '0' : /^\D*(\d+)\D*$/.exec(text)?.[1] ?? text;
+    // Excel drops the first zero of a mobile number.
+    if (key==='phone') return /^5\d{8}$/.test(text) ? '0'+text : /^966\d{9}$/.test(text) ? '+'+text : text;
+    return text;
   }
   function mapRows(rows,mapping) {
+    const american = Object.fromEntries(Object.entries(mapping).filter(([key,index])=>index!=='' && ['start','end','date','expiry'].includes(key))
+      .map(([key,index])=>[key,monthFirst(rows.map(row=>row[Number(index)]??''))]));
     return rows.map(row=>Object.fromEntries(Object.entries(mapping).map(([key,index])=>
-      [key,index===''?'':clean(key,String(row[Number(index)]??'').trim())])));
+      // «=daily» gives every line the same choice when the file has no such column.
+      [key,index===''?'':String(index)[0]==='=' ? index.slice(1) : clean(key,String(row[Number(index)]??'').trim(),american[key])])));
+  }
+  // One example line in the buyer's language, ready to be replaced. The file opens in Excel with Arabic intact.
+  const examples = {
+    unit:{unit:'101',floor:'1',owner:['محمد العتيبي','Mohammed'],start:'2026-01-01',mode:['يومي','daily'],price:'300',week:'1800',permit:'12345',expiry:'2027-12-31',vat:['خارج النطاق','outside'],percent:'10',ejar:'',note:['مطلة على الحديقة','Garden view']},
+    client:{guest:['نورة السبيعي','Noura'],phone:'0501234567',customer:'C-1',note:['تفضل الدور الأول','Prefers floor 1']},
+    book:{unit:'101',guest:['نورة السبيعي','Noura'],phone:'0501234567',customer:'C-1',start:'2026-12-20',end:'2026-12-23',amount:'900',ejar:'',email:'',note:''},
+    rent:{unit:'101',customer:'C-1',start:'2026-12-20',date:'2026-12-20',amount:'900',ref:'R-1001',fund:['تحويل بنكي','bank']},
+    bank:{date:'2026-12-20',amount:'900',ref:'R-1001',phone:'0501234567',unit:'101'}
+  };
+  function template(kind,titles,english = false) {
+    const cell = value=>/[",\n]/.test(value) ? '"'+value.replace(/"/g,'""')+'"' : value;
+    const line = values=>values.map(cell).join(',');
+    return '\ufeff'+line(fields[kind].map(f=>titles[f]))+'\r\n'+
+      line(fields[kind].map(f=>[examples[kind][f]].flat()[english && Array.isArray(examples[kind][f]) ? 1 : 0]))+'\r\n';
   }
   function bank(db,building,c,seen) {
     const amount = cents(c.amount);
@@ -4631,24 +4882,46 @@ function recordTools(L,P,roles) {
     seen.add(':'+target);
     return {status:'matched',target};
   }
+  // A record that is already here is reported as a repeat, not as a mistake.
+  function repeated(found,message) {
+    if (found) throw Object.assign(Error(message),{duplicate:true});
+  }
+  const dates = (...values)=>{
+    assert(!values.some(v=>/^1[34]\d\d-|^\d{1,2}[/.\-]\d{1,2}[/.\-]1[34]\d\d/.test(v)),'التاريخ هجري. اكتب التاريخ الميلادي.');
+    assert(values.every(validDate),'التاريخ غير مفهوم. اكتبه مثل 2026-12-31.');
+  };
   function command(db,kind,building,c) {
     const unit = db.units.find(u=>u.building===building && P.normal(u.title)===P.normal(c.unit));
     if (kind==='unit') {
-      assert(!unit,'رقم الوحدة موجود في هذا المبنى.');
+      assert(required(c.unit),'رقم الوحدة ناقص.');
+      repeated(unit,'رقم الوحدة موجود في هذا المبنى.');
+      dates(c.start,...(c.expiry ? [c.expiry] : []));
       assert(c.floor!=='' && required(c.owner) && validDate(c.start) && cents(c.price)>0,'راجع الطابق والمالك والتاريخ والسعر.');
+      assert(!c.percent || (+c.percent>=0 && +c.percent<=100),'راجع عمولة الإدارة. اكتب نسبة من 0 إلى 100.');
       return {type:'unit',building,title:c.unit,floor:+c.floor,owner:c.owner,start:c.start,mode:c.mode,
-        vat:c.vat,bps:0,permit:c.permit,expiry:c.expiry,ejar:c.ejar,unregistered:!c.ejar,
-        [c.mode==='daily'?'night':'monthly']:cents(c.price),...(c.mode==='daily' && c.week ? {week:cents(c.week)} : {})};
+        vat:c.vat,bps:Math.round((c.percent || 0)*100),permit:c.permit,expiry:c.expiry,ejar:c.ejar,unregistered:!c.ejar,
+        [c.mode==='daily'?'night':'monthly']:cents(c.price),...(c.mode==='daily' && c.week ? {week:cents(c.week)} : {}),
+        ...(c.note ? {note:c.note.slice(0,500)} : {})};
     }
     if (kind==='client') {
+      if (!c.customer && P.phone(c.phone)) c = {...c,customer:'0'+P.phone(c.phone)};
       assert(required(c.guest) && required(c.customer) && /^[+()\d -]{6,32}$/.test(P.normal(c.phone)),'راجع الاسم ورمز العميل والجوال.');
-      assert(![...db.bookings,...db.events.filter(e=>e.type==='client')].some(b=>
+      repeated([...db.bookings,...db.events.filter(e=>e.type==='client')].some(b=>
         (b.customer && P.normal(b.customer)===P.normal(c.customer)) || (b.phone && P.phone(b.phone)===P.phone(c.phone))),
         'رقم الجوال أو رمز العميل موجود.');
-      return {type:'client',building,guest:c.guest,customer:c.customer,phone:c.phone};
+      return {type:'client',building,guest:c.guest,customer:c.customer,phone:c.phone,...(c.note ? {note:c.note.slice(0,500)} : {})};
     }
     assert(unit,'الوحدة غير موجودة.');
     if (kind==='book') {
+      dates(c.start,c.end);
+      // A tenant without a code is found by mobile number, or gets one from it.
+      if (!c.customer && P.phone(c.phone || '')) {
+        const known = [...db.bookings,...db.events.filter(e=>e.type==='client')].find(b=>b.customer && b.phone && P.phone(b.phone)===P.phone(c.phone));
+        c = {...c,customer:known ? known.customer : '0'+P.phone(c.phone)};
+      }
+      assert(required(c.guest) && required(c.customer),'أضف اسم العميل ورقم جواله أو رمزه.');
+      repeated(db.bookings.some(b=>b.unit===unit.id && b.start===c.start && b.end===c.end && !L.isBlock(b) &&
+        P.normal(b.guest)===P.normal(c.guest)),'هذا الحجز مسجل من قبل.');
       const p = L.periodAt(db,unit.id,c.start);
       assert(p && validDate(c.start) && validDate(c.end) && c.end>c.start,'راجع تواريخ العقد.');
       const monthly = p.mode==='monthly';
@@ -4663,12 +4936,24 @@ function recordTools(L,P,roles) {
           rate = 'week';
         }
       }
+      // Older programs often list the whole contract. The ledger needs the rent of one month.
+      let rent = monthly ? (c.amount ? cents(c.amount) : p.monthly) : 0, months = 0;
+      if (monthly) {
+        while (L.anniversary(c.start,months+1)<=c.end) months++;
+        if (months>1 && rent===p.monthly*months) rent = p.monthly;
+        assert(months<2 || rent<p.monthly*2,'يبدو أن المبلغ هو إجمالي العقد. اكتب إيجار الشهر الواحد.');
+      }
       return {type:'book',unit:unit.id,guest:c.guest,customer:c.customer,phone:c.phone,start:c.start,end:c.end,
-        rate,vat:p.vat,monthly:monthly?cents(c.amount):0,ejar:c.ejar,unregistered:!c.ejar};
+        rate,vat:p.vat,monthly:rent,ejar:c.ejar,unregistered:!c.ejar,
+        ...(c.email ? {email:c.email} : {}),...(c.note ? {note:c.note.slice(0,500)} : {})};
     }
-    const bookings = db.bookings.filter(b=>b.unit===unit.id && b.customer===c.customer && b.start===c.start && !L.isBlock(b));
-    assert(bookings.length===1 && validDate(c.date) && cents(c.amount)>0,'راجع العميل وبداية العقد وتاريخ الدفع والمبلغ.');
-    return {type:'rent',unit:unit.id,booking:bookings[0].id,date:c.date,amount:cents(c.amount),ref:c.ref,fund:c.fund};
+    dates(c.start,c.date);
+    const bookings = db.bookings.filter(b=>b.unit===unit.id && (!c.customer || b.customer===c.customer) && b.start===c.start && !L.isBlock(b));
+    assert(bookings.length===1 && cents(c.amount)>0,'راجع العميل وبداية العقد وتاريخ الدفع والمبلغ.');
+    // A payment without a receipt number gets a steady one, so the same line is still found next time.
+    const ref = c.ref || ['IMP',c.unit,c.date,c.amount].join('-').slice(0,80);
+    repeated(db.journal.some(j=>j.ref && P.normal(j.ref)===P.normal(ref) && j.booking===bookings[0].id && j.date===c.date),'هذه الدفعة مسجلة من قبل.');
+    return {type:'rent',unit:unit.id,booking:bookings[0].id,date:c.date,amount:cents(c.amount),ref,fund:c.fund};
   }
   function preview(db,kind,rows,building,policy,phase,day,id) {
     roles.requireRole(policy,kind==='bank'?'bank':'import');
@@ -4681,13 +4966,17 @@ function recordTools(L,P,roles) {
       if (row.skip) return {status:'skipped'};
       try {
         if (kind==='bank') return bank(db,building,row,seen);
+        // An edition with one rental type needs no column for it.
+        if (kind==='unit' && !row.mode && phase<3) row = {...row,mode:phase===1 ? 'daily' : 'monthly'};
         const request = {...command(next,kind,building,row),actor:policy.name,id:id+'-'+i,batch:id};
         P.authorize(next,request,policy);
         next = L.run(next,request,phase,day);
         return {status:'ready'};
-      } catch (error) { return {status:'error',error:error.message}; }
+      } catch (error) { return {status:error.duplicate?'duplicate':'error',error:error.message}; }
     });
-    return {results,next};
+    const counts = {ready:0,matched:0,unmatched:0,duplicate:0,error:0,skipped:0};
+    for (const r of results) counts[r.status]++;
+    return {results,next,counts};
   }
   function commit(db,kind,rows,building,policy,phase,day,id) {
     const {results,next} = preview(db,kind,rows,building,policy,phase,day,id);
@@ -4786,15 +5075,14 @@ function recordTools(L,P,roles) {
     }
     return checked;
   }
-  const arabicDigits = value=>String(value).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   function money(n,lang) {
     const value = (n/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
-    return lang==='en' ? value+' SAR' : arabicDigits(value.replace(/,/g,'٬').replace('.','٫'))+' ر.س';
+    return value+(lang==='en' ? ' SAR' : ' ر.س');
   }
   function values(row,settings,lang) {
     const ar = lang==='ar', {compound,building,floor,unit} = row.place;
     const place = [compound,building,(ar?'الطابق ':'floor ')+floor,(ar?'الوحدة ':'unit ')+unit].filter(Boolean).join(' · ');
-    const date = new Intl.DateTimeFormat(ar?'ar-SA-u-ca-gregory-nu-arab':'en-GB',
+    const date = new Intl.DateTimeFormat(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',
       {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(row.date));
     return {name:row.guest,unit:place,date,amount:money(row.amount,lang),remaining:money(row.remaining,lang),iban:settings.iban,
       qr:settings.link || (settings.iban ? (ar?'في الصورة المرفقة':'in the attached image') : '')};
@@ -4828,9 +5116,80 @@ function recordTools(L,P,roles) {
   function automatic(db) {
     return {status:db.whatsapp==='setup'?'setup':'offline',canSend:false};
   }
-  return {csvText,backupText,iban,reminders,message,mapping,checkPlan,variables,templates,automatic,connection,fields,mapRows,preview,commit,rollback,differences,invoice,link};
+  return {csvText,backupText,iban,reminders,message,mapping,checkPlan,variables,templates,automatic,connection,fields,guess,table,template,mapRows,preview,commit,rollback,differences,invoice,link};
 }
 if (typeof module !== 'undefined') module.exports = recordTools;
+</script>
+<script>
+'use strict';
+
+// One file carries the records between the Windows program and the phone page. Nothing is sent
+// anywhere: the person exports the file, moves it, then imports it on the other device.
+function transferTools(L) {
+  const {assert} = L;
+  const format = 'nexora.transfer', version = 1;
+  // The same identifiers as the Windows programs. A file never opens in another program.
+  const apps = {1:'com.nexora.mstays',2:'com.nexora.mmonthly',3:'com.nexora.mcompound'};
+  // CRC-32 finds a file that was cut short or changed on its way. It is not a signature.
+  function check(text) {
+    let sum = ~0;
+    for (const byte of new TextEncoder().encode(text)) {
+      sum ^= byte;
+      for (let i=0; i<8; i++) sum = sum>>>1 ^ (sum & 1 ? 0xEDB88320 : 0);
+    }
+    return (~sum>>>0).toString(16).padStart(8,'0');
+  }
+  function pack(raw,phase,exportedAt) {
+    return JSON.stringify({format,version,app:apps[phase],exportedAt,check:check(raw),ledger:raw});
+  }
+  function unpack(text,phase,today = L.localDay()) {
+    let file;
+    try { file = JSON.parse(text); } catch { /* use the same message below */ }
+    assert(!file || file.format!==L.format,'هذه نسخة احتياطية وليست ملف نقل. استخدم «استرجاع نسخة» لفتحها. لم تتغير بياناتك.');
+    assert(file && file.format===format,'الملف ليس ملف نقل صالحاً أو وصل ناقصاً. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.');
+    assert(file.app===apps[phase],'هذا الملف من برنامج آخر. كل ملف يُفتح في برنامجه فقط. لم تتغير بياناتك.');
+    assert(Number.isInteger(file.version) && file.version<=version,'أنشأ هذا الملف إصدار أحدث من البرنامج. استخدم الإصدار نفسه على الجهازين. لم تتغير بياناتك.');
+    assert(typeof file.ledger==='string' && file.check===check(file.ledger) && Number.isFinite(Date.parse(file.exportedAt)),
+      'الملف تالف أو تغير بعد تصديره. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.');
+    let db;
+    // Every record is replayed through the same rules before anything is shown or saved.
+    try { db = L.reopen(file.ledger,phase,today); }
+    catch { throw Error('الملف تالف أو تغير بعد تصديره. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.'); }
+    return {db,exportedAt:file.exportedAt};
+  }
+  const content = event=>{
+    const {recorded,balances,before,journalLength,...rest} = event;
+    return JSON.stringify(rest);
+  };
+  // Each operation has its own reference, so the two devices can be compared operation by operation.
+  // Nothing recorded on this device is dropped unless the person chooses to replace it.
+  function combine(mine,theirs,phase) {
+    const here = new Map(mine.events.map(e=>[e.id,e])), there = new Set(theirs.events.map(e=>e.id));
+    const missing = theirs.events.filter(e=>!here.has(e.id));
+    const extra = mine.events.filter(e=>!there.has(e.id)).length;
+    const counts = {added:missing.length,kept:extra,next:theirs,error:''};
+    if (theirs.events.some(e=>here.has(e.id) && content(e)!==content(here.get(e.id))) ||
+      (missing.length && extra && mine.legacyEvents!==theirs.legacyEvents)) return {state:'conflict',...counts};
+    if (!missing.length) return {state:extra ? 'older' : 'same',...counts};
+    if (!extra) return {state:'newer',...counts};
+    try {
+      let next = mine;
+      const starts = new Map();
+      for (const event of missing) {
+        const {recorded,balances,...request} = event;
+        const place = {before:next.events.length,journalLength:next.journal.length};
+        if (event.batch && !starts.has(event.batch)) starts.set(event.batch,place);
+        // Undoing an import must still find where that import begins on this device.
+        if (event.type==='batch') Object.assign(request,starts.get(event.id) || place);
+        next = L.run(next,request,phase,recorded);
+      }
+      return {...counts,state:'both',next};
+    } catch (error) { return {...counts,state:'conflict',error:error.message}; }
+  }
+  const fileName = (phase,day)=>'m-'+({1:'stays',2:'monthly',3:'compound'})[phase]+'-transfer-'+day+'.json';
+  return {format,version,apps,check,pack,unpack,combine,fileName};
+}
+if (typeof module !== 'undefined') module.exports = transferTools;
 </script>
 <script>
 'use strict';
@@ -4863,10 +5222,11 @@ function businessTools() {
 
   const kinds = {unit:'الوحدات',client:'العملاء',book:'العقود',rent:'الدفعات',bank:'كشف البنك'};
   const captions = {unit:'الوحدة',floor:'الطابق',owner:'المالك',start:'البداية',mode:'نمط التشغيل',price:'السعر',week:'السعر الأسبوعي',
-    permit:'رقم التصريح',expiry:'انتهاء الصلاحية',vat:'الضريبة',ejar:'رقم عقد إيجار',guest:'اسم العميل',phone:'الجوال',
-    customer:'رمز العميل',end:'النهاية',amount:'المبلغ بالريال',date:'التاريخ',ref:'المرجع',fund:'طريقة الدفع'};
+    permit:'رقم التصريح',expiry:'انتهاء الصلاحية',vat:'الضريبة',percent:'عمولة الإدارة %',ejar:'رقم عقد إيجار',guest:'اسم العميل',phone:'الجوال',
+    customer:'رمز العميل',end:'النهاية',amount:'المبلغ بالريال',date:'التاريخ',ref:'المرجع',fund:'طريقة الدفع',email:'البريد الإلكتروني',note:'ملاحظات'};
+  const choices = {mode:modes,vat:Stays.vatTypes,fund:Stays.funds};
   const statuses = {matched:'مطابق',unmatched:'لم نجد دفعة مطابقة',duplicate:'صف مكرر',ready:'جاهز',skipped:'تم التخطي'};
-  let rows,source,headers,kind,building,revision;
+  let rows,lines,source,headers,kind,building,revision;
   const mappingKey = ()=>key+'.map.'+kind;
   function cancel() {
     rows = source = null;
@@ -4883,23 +5243,28 @@ function businessTools() {
     assert(file.size<=5000000,t('اختر ملفاً أصغر من خمسة ميغابايت.'));
     $('importStatus').textContent = t('جار فحص الملف.');
     try {
+      let cells;
       if (/\.xlsx$/i.test(file.name)) {
-        source = (await FileReaders.read(file)).map(row=>row.map(v=>v instanceof Date?v.toISOString().slice(0,10):v));
+        // The ready template keeps each kind on its own sheet, named after it.
+        const sheets = await FileReaders.read(file,{getSheets:true});
+        const own = sheets.findIndex(({name})=>portfolio.normal(name).includes(portfolio.normal(kinds[kind])));
+        cells = await FileReaders.read(file,{sheet:own<0 ? 1 : own+1});
       } else {
-        const parsed = FileReaders.csv.parse(records.csvText(await file.arrayBuffer()),{skipEmptyLines:'greedy'});
+        const parsed = FileReaders.csv.parse(records.csvText(await file.arrayBuffer()));
         if (parsed.errors.length) throw Error();
-        source = parsed.data;
+        cells = parsed.data;
       }
-      headers = source.shift().map(v=>String(v??'').trim());
-      if (!headers.length || !source.length || source.length>500 || headers.length>64) throw Error();
-    } catch { throw Error(t('راجع الملف. استخدم ملفاً صالحاً فيه عناوين وحتى خمسمئة صف.')); }
-    const saved = JSON.parse(localStorage.getItem(mappingKey()) || '{}');
+      ({headers,rows:source,lines} = records.table(cells,kind));
+    } catch { throw Error(t(/\.xls$/i.test(file.name) ? 'هذا ملف Excel قديم. افتحه في Excel واحفظه بصيغة xlsx ثم اختره مرة أخرى.' :
+      'راجع الملف. استخدم ملفاً صالحاً فيه عناوين وحتى خمسمئة صف.')); }
+    const labels = Object.fromEntries(records.fields[kind].map(field=>[field,t(captions[field])]));
+    const guessed = records.guess(headers,kind,{...labels,...JSON.parse(localStorage.getItem(mappingKey()) || '{}')});
     $('columns').innerHTML = records.fields[kind].map(field=>'<label>'+t(captions[field])+'<select name="'+field+'"></select></label>').join('');
     for (const field of records.fields[kind]) {
       const select = $('mapping').elements[field];
-      options(select,[['','—'],...headers.map((h,i)=>[String(i),h])]);
-      const idx = headers.findIndex(h=>h===saved[field] || h.toLowerCase()===field || h===captions[field] || h===t(captions[field]));
-      select.value = idx<0?'':String(idx);
+      options(select,[['','—'],...headers.map((h,i)=>[String(i),h || '#'+(i+1)]),
+        ...Object.entries(choices[field] || {}).map(([code,label])=>['='+code,t('كل الصفوف')+': '+t(label)])]);
+      select.value = guessed[field] ?? '';
     }
     $('mapping').hidden = $('cancelImport').hidden = false;
     $('pickFile').hidden = true;
@@ -4907,21 +5272,27 @@ function businessTools() {
   },$('importStatus'));
   submit($('mapping'),mapping=>{
     localStorage.setItem(mappingKey(),JSON.stringify(Object.fromEntries(Object.entries(mapping)
-      .filter(([,v])=>v!=='').map(([k,v])=>[k,headers[Number(v)]]))));
+      .filter(([,v])=>v!=='' && v[0]!=='=').map(([k,v])=>[k,headers[Number(v)]]))));
     rows = records.mapRows(source,mapping);
     check();
   },$('importStatus'));
   function check() {
     assert(siteId===building);
     revision = raw;
-    const {results} = records.preview(db,kind,rows,building,policy,phase,localDay(),id());
+    const {results,counts} = records.preview(db,kind,rows,building,policy,phase,localDay(),id());
     const fields = records.fields[kind];
     $('previewRows').hidden = false;
     $('mapping').hidden = true;
     $('importTable').innerHTML = reportTable(['#',t('تخطي'),t('الحالة'),...fields.map(f=>t(captions[f]))],
-      rows.map((r,i)=>[i+2,'<input type="checkbox" aria-label="'+t('تخطي')+'" data-i="'+i+'" '+(r.skip?'checked':'')+'>',
-        esc(t(results[i].error || statuses[results[i].status]))+' '+esc(results[i].target || ''),
+      rows.map((r,i)=>[lines[i],'<input type="checkbox" aria-label="'+t('تخطي')+'" data-i="'+i+'" '+(r.skip?'checked':'')+'>',
+        '<span class="'+results[i].status+'">'+esc((results[i].status==='duplicate' ? t(statuses.duplicate)+(results[i].error ? ': ' : '') : '')+
+          (results[i].status==='duplicate' && !results[i].error ? '' : t(results[i].error || statuses[results[i].status])))+' '+esc(results[i].target || '')+'</span>',
         ...fields.map(f=>'<input data-i="'+i+'" data-field="'+f+'" aria-label="'+t(captions[f])+'" value="'+esc(r[f])+'">')]));
+    $('importCounts').innerHTML = [...(kind==='bank' ? [['matched','مطابق'],['unmatched','لم نجد دفعة مطابقة']] : [['ready','سيضاف']]),
+      ['duplicate','مكرر'],['error','يحتاج إلى تصحيح'],['skipped','متخطى']]
+      .map(([state,label])=>'<span class="'+state+'">'+t(label)+' <b>'+counts[state]+'</b></span>').join('');
+    $('skipProblems').hidden = !(counts.duplicate+counts.error);
+    results.forEach((r,i)=>{ rows[i].flag = ['error','duplicate'].includes(r.status); });
     $('commitImport').disabled = results.every(r=>r.status==='skipped') || results.some(r=>['error','duplicate'].includes(r.status));
   }
   $('importTable').oninput = e=>{
@@ -4931,6 +5302,14 @@ function businessTools() {
     $('commitImport').disabled = true;
   };
   $('recheck').onclick = ()=>guarded(check,$('importStatus'));
+  $('skipProblems').onclick = ()=>guarded(()=>{
+    for (const row of rows) if (row.flag) row.skip = true;
+    check();
+  },$('importStatus'));
+  $('importTemplate').onclick = ()=>{
+    const titles = Object.fromEntries(Object.entries(captions).map(([field,label])=>[field,t(label)]));
+    download('import-'+$('importKind').value+'.csv',records.template($('importKind').value,titles,Language.english),'text/csv');
+  };
   async function atomic(change) {
     await exclusive(()=>{
       const user = directory.current();
@@ -4949,21 +5328,27 @@ function businessTools() {
   }
   $('commitImport').onclick = ()=>guarded(async()=>{
     assert(revision===raw && building===siteId && rows && !$('commitImport').disabled);
-    const count = rows.filter(r=>!r.skip).length;
+    const count = rows.filter(r=>!r.skip).length, skipped = rows.length-count;
+    // The copy leaves the program before anything is written, so the state before the import is always at hand.
+    if (whole.events.length && kind!=='bank') download('before-import-'+localDay()+'.json',raw);
     await atomic(full=>records.commit(full,kind,rows,building,policy,phase,localDay(),id()));
-    $('importStatus').textContent = t('تم حفظ الصفوف')+' · '+count;
+    $('importStatus').textContent = t('تم حفظ الصفوف')+' '+count+' · '+t('متخطى')+' '+skipped+'. '+
+      (admin && kind!=='bank' ? t('إن ظهر خطأ، اضغط «التراجع عن الاستيراد» أدناه.') : '');
   },$('importStatus'));
   $('batches').onclick = e=>guarded(async()=>{
     const ref = e.target.dataset.rollback;
-    if (!ref || !confirm(t('ستعود البيانات إلى ما قبل الاستيراد وستلغى التغييرات اللاحقة. ستنزل نسخة أولاً. هل تتابع؟'))) return;
+    if (!ref) return;
+    const batch = whole.events.findIndex(event=>event.id===ref), later = whole.events.length-batch-1;
+    if (!confirm(t('ستعود البيانات إلى ما قبل الاستيراد وستلغى التغييرات اللاحقة. ستنزل نسخة أولاً. هل تتابع؟')+'\n'+
+      t('عمليات سُجلت بعد الاستيراد وستلغى أيضاً')+': '+later)) return;
     Access.requireRole(directory.current(),'rollback');
-    download('before-rollback.json',Stays.backup(db));
+    download('before-rollback.json',raw);
     await atomic(full=>records.rollback(full,ref,policy,phase,localDay()));
     say(t('تم التراجع عن الاستيراد.'));
   });
-  function download(name,value) {
+  function download(name,value,type = 'application/json') {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([value],{type:'application/json'}));
+    a.href = URL.createObjectURL(new Blob([value],{type}));
     a.download = name;
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -4976,8 +5361,8 @@ function businessTools() {
       (admin?' <button data-rollback="'+e.id+'">'+t('التراجع عن الاستيراد')+'</button>':'')+
       (e.kind==='bank'?reportTable([t('المرجع'),t('الحالة')],e.lines.map(r=>[esc(r.ref),t(statuses[r.status])])):'')+'</div>').join('');
     const clients = db.events.filter(e=>e.type==='client' && e.building===siteId);
-    $('clients').innerHTML = clients.length?reportTable([t('اسم العميل'),t('الجوال'),t('رمز العميل')],
-      clients.map(c=>[esc(c.guest),phoneText(c.phone),esc(c.customer)])):'';
+    $('clients').innerHTML = clients.length?reportTable([t('اسم العميل'),t('الجوال'),t('رمز العميل'),t('ملاحظات')],
+      clients.map(c=>[esc(c.guest),phoneText(c.phone),esc(c.customer),esc(c.note || '')])):'';
   }
 
   submit($('ejarForm'),async c=>{
@@ -5068,7 +5453,58 @@ function businessTools() {
     else download('invoice.json',JSON.stringify(bill,null,2));
   });
 
+  // ---- The same records on the computer and the phone ----
+  const transfer = transferTools(Stays);
+  const mayTransfer = admin && policy.entitled && !(example || demo);
+  const current = ()=>assert(!locked && !saving && localStorage.getItem(key)===raw,t('تحقق من التخزين وحدّث الصفحة.'));
+  $('devices').hidden = !mayTransfer;
+  if (temporary) {
+    $('temporary').hidden = false;
+    addEventListener('beforeunload',event=>{ if (whole.events.length) event.preventDefault(); });
+  }
+  $('sendCopy').onclick = ()=>guarded(()=>{
+    Access.requireRole(directory.current(),'backup');
+    current();
+    assert(whole.events.length,t('لا توجد بيانات للتصدير بعد.'));
+    download(transfer.fileName(phase,localDay()),transfer.pack(raw,phase,new Date().toISOString()));
+    say(t('تم تصدير ملف البيانات. انقله إلى الجهاز الآخر ثم اضغط فيه «استيراد من الجهاز الآخر».'));
+  });
+  $('takeCopy').onclick = $('startTransfer').onclick = ()=>$('transferFile').click();
+  $('transferFile').onchange = ()=>guarded(async()=>{
+    const file = $('transferFile').files[0];
+    if (!file) return;
+    try {
+      Access.requireRole(directory.current(),'backup');
+      assert(mayTransfer,portfolio.lockMessage);
+      current();
+      assert(file.size<=50000000,'الملف ليس ملف نقل صالحاً أو وصل ناقصاً. صدّره مرة أخرى من الجهاز الآخر. لم تتغير بياناتك.');
+      const {db:theirs,exportedAt} = transfer.unpack(await file.text(),phase);
+      const plan = transfer.combine(whole,theirs,phase), before = raw, had = whole.events.length;
+      const stamp = new Date(exportedAt).toLocaleString(Language.english ? 'en' : 'ar-SA-u-ca-gregory-nu-latn');
+      if (plan.state==='same') { say(t('الجهازان متطابقان. لا يوجد جديد في الملف.')); return; }
+      if (plan.state==='older') {
+        say(t('بيانات هذا الجهاز أحدث من الملف، فلم يتغير شيء. صدّر من هذا الجهاز إلى الجهاز الآخر.')+' '+t('عمليات هنا فقط')+': '+plan.kept);
+        return;
+      }
+      const about = t('وقت التصدير')+': '+stamp+'\n'+t('الوحدات في الملف')+': '+theirs.units.length+'\n'+
+        t('عمليات جديدة من الملف')+': '+plan.added+'\n'+t('عمليات هنا فقط')+': '+plan.kept+'\n\n';
+      const question = plan.state==='conflict' ?
+        t('سجّل الجهازان عمليات متعارضة، مثل حجزين للوحدة نفسها في التاريخ نفسه، فلا يمكن جمعها.')+'\n'+
+          t('إذا تابعت، تحل بيانات الملف محل كل بيانات هذا الجهاز وتُحذف منه العمليات المسجلة هنا فقط. ستنزل نسخة منها أولاً. هل تستبدل البيانات؟') :
+        plan.state==='both' ? t('سنضيف عمليات الملف إلى بيانات هذا الجهاز ويبقى كل ما سجلته هنا. ستنزل نسخة أولاً. هل تتابع؟') :
+          had ? t('الملف يحتوي على كل بيانات هذا الجهاز ومعها الجديد. ستنزل نسخة أولاً. هل تتابع؟') : t('سننقل بيانات الملف إلى هذا الجهاز. هل تتابع؟');
+      if (!confirm(about+question)) return;
+      if (had) download('before-transfer-'+localDay()+'.json',before);
+      assert(raw===before,t('تغيرت البيانات في نافذة أخرى. حدّث الصفحة.'));
+      await save(null,Stays.backup(plan.next));
+      workspace.show('building');
+      say(t('وصلت بيانات الجهاز الآخر.')+' '+t('عمليات جديدة من الملف')+': '+plan.added+'.'+
+        (plan.state==='both' ? ' '+t('صدّر الآن من هذا الجهاز ليتطابق الجهازان.') : ''));
+    } finally { $('transferFile').value = ''; }
+  });
+
   function renderTools() {
+    $('startTransfer').hidden = !mayTransfer || !!db.buildings.length || !!db.compounds.length;
     if (reception) return;
     $('workspaceTools').hidden = !site() && !admin;
     connections();
@@ -5101,7 +5537,7 @@ function reminderTools() {
   const rows = ()=>db.upcoming || records.reminders(db,activeFilters(),localDay());
   function dayCount(n) {
     if (Language.english) return n+(n===1?' day':' days');
-    return n===1?'يوم واحد':n===2?'يومين':String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+(n<=10?' أيام':' يوماً');
+    return n===1?'يوم واحد':n===2?'يومين':n+(n<=10?' أيام':' يوماً');
   }
   function stageLabel(n) {
     if (!n) return t('يوم الاستحقاق');
@@ -5375,37 +5811,53 @@ function reminderTools() {
 <script>
 'use strict';
 
-// Format displayed numbers only. ISO dates, form submissions, identifiers,
-// exported records and the exact text sent to recipients keep their values.
-function localizedDigits(text) {
-  return text.replace(/[0-9٠-٩۰-۹]/g,d=>{
-    const index = d.charCodeAt(0)%16;
-    return Language.english ? String(index) : '٠١٢٣٤٥٦٧٨٩'[index];
-  });
+// One numeral system on every screen, in both languages: 0-9, as used in Saudi business.
+// Arabic digits are still accepted wherever a person types them or imports a file.
+function westernDigits(text) {
+  return String(text).replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16)).replace(/(\d)٫(?=\d)/g,'$1.').replace(/(\d)٬(?=\d)/g,'$1,');
 }
-// Arabic numerals next to Latin letters or spaces would be painted in reverse:
-// IBANs, permits, receipt references and names such as Tower 2 read left to right.
-const codes = /[A-Za-z][A-Za-z0-9]*(?:[ _.\/#-]+[A-Za-z0-9]+)*|[0-9]+(?:[_.\/#-]*[A-Za-z0-9]+)+/g;
+// Emails, links, phone numbers, dates, ranges such as 101-105, codes and signed amounts read from
+// left to right. Inside Arabic they are isolated, so their parts never change places.
+const leftToRight = /[A-Za-z0-9][\w.%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/[^\s<>]+[^\s<>.,،؛]|\d+ [–—-] \d+(?!\d)|[+−-]?[A-Za-z0-9]+(?:(?:[ _.,:/#×&–—-]| \/ )[A-Za-z0-9]+)*%?/g;
+// 101 – 105 is one range. In «26 ديسمبر 2026 – 28 ديسمبر» the dash joins two dates and stays Arabic.
+const loose = /^(\d+) [–—-] (\d+)$/;
+function needsOrder(run) {
+  const pair = loose.exec(run);
+  return pair ? pair[1].length===pair[2].length : run.includes('@') || run.includes('://') || (/\d/.test(run) && !/^\d+(?:[.,]\d+)*$/.test(run));
+}
+const isolated = /[\u202a-\u202e\u2066-\u2069]/;
+function readable(text,english = Language.english) {
+  const value = westernDigits(text);
+  if (isolated.test(value)) return value;
+  const mixed = english ? /[\u0600-\u06ff]/ : /[A-Za-z]/;
+  if (english && !mixed.test(value)) return value;
+  // Joined details such as a name, a unit and a date keep their order beside the other language.
+  const parts = value.includes(' · ') ? value.split(' · ') : [value];
+  return parts.map(part=>{
+    const inner = part.replace(leftToRight,run=>needsOrder(run) ? '\u2066'+run+'\u2069' : run);
+    return parts.length>1 && mixed.test(part) ? inner.replace(/^(\s*)([^]*?)(\s*)$/,'$1\u2068$2\u2069$3') : inner;
+  }).join(' · ');
+}
+// A narrow column may break a line after any hyphen. A date or a range stays whole.
+const unbroken = text=>text.replace(/(\d)-(?=\d)/g,'$1-\u2060');
 function formatNumbers() {
-  const digits = localizedDigits;
-  const readable = text => Language.english ? digits(text) :
-    digits(text.replace(codes,code=>/[A-Za-z]/.test(code) && /[0-9]/.test(code) ? '\u202d'+code+'\u202c' : code));
   function formatText(node) {
-    if (!/[0-9٠-٩۰-۹]/.test(node.data)) return;
+    if (!/[0-9٠-٩۰-۹@]| · /.test(node.data)) return;
     const parent = node.parentElement;
     if (!parent || parent.closest('script,style,textarea,.message,#planMapping,.qr')) return;
-    const text = readable(node.data);
+    const text = unbroken(readable(node.data));
     if (text===node.data) return;
     // Options such as floors otherwise derive their submitted value from the label.
     if (parent.matches('option:not([value])')) parent.value = parent.textContent;
     node.data = text;
   }
   const hints = {date:t('اختر التاريخ'),month:t('اختر الشهر'),time:t('اختر الوقت')};
-  // Chromium uses the device locale for native date and numeric controls.
-  // Keep their pickers and editing intact while showing localized values at rest.
+  // A browser set to Arabic draws its own date and number fields with Arabic digits, whatever the page says.
+  const arabicFields = /[٠-٩۰-۹]/.test((1234567890).toLocaleString(navigator.language || 'en'));
+  const covered = !Language.english || arabicFields;
+  // Keep the picker and the editing, and show the same digits as the rest of the page at rest.
   function updateField(input) {
-    if (!input.matches('input:is([type=date],[type=month],[type=time],[type=number],[inputmode=numeric],[inputmode=decimal])')) return;
-    if (!input.closest('label')) return;
+    if (!input.matches('input:is([type=date],[type=month],[type=time])') || !input.closest('label')) return;
     const value = input.value;
     let field = input.parentElement;
     if (!field.classList.contains('localized-field')) {
@@ -5416,7 +5868,7 @@ function formatNumbers() {
     }
     // An empty picker would otherwise show Latin letters such as mm/dd/yyyy.
     // A half-typed value stays visible so it can be corrected.
-    field.dataset.display = value ? digits(value) : input.validity.badInput ? '' : hints[input.type] || '';
+    field.dataset.display = value || (input.validity.badInput ? '' : hints[input.type] || '');
     field.classList.toggle('empty',!value);
   }
   function format(root) {
@@ -5424,9 +5876,9 @@ function formatNumbers() {
     if (!(root instanceof Element) || root.matches('script,style')) return;
     const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) formatText(walker.currentNode);
-    for (const el of root.querySelectorAll('[placeholder],[aria-label]')) {
-      for (const attr of ['placeholder','aria-label']) {
-        if (el.hasAttribute(attr)) el.setAttribute(attr,digits(el.getAttribute(attr)));
+    for (const el of root.querySelectorAll('[placeholder],[aria-label],[title]')) {
+      for (const attr of ['placeholder','aria-label','title']) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr,westernDigits(el.getAttribute(attr)));
       }
     }
   }
@@ -5437,20 +5889,42 @@ function formatNumbers() {
         input.min ||= '2000-01-01';
         input.max ||= '9999-12-31';
       }
-      if (!Language.english) updateField(input);
+      // The ledger checks every amount again, so a plain field loses no protection.
+      if (arabicFields && input.type==='number') {
+        input.type = 'text';
+        input.inputMode = 'decimal';
+      }
+      if (covered) updateField(input);
     }
   }
+  // Typed Arabic digits turn into the same digits the page uses. A password keeps exactly what was typed.
+  function typed(e) {
+    const el = e.target;
+    if (e.isComposing || !(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) ||
+      ['password','file','checkbox','radio','color'].includes(el.type) || !/[٠-٩۰-۹]/.test(el.value)) return;
+    const place = el.selectionStart;
+    el.value = westernDigits(el.value);
+    if (place!==null) el.setSelectionRange(place,place);
+  }
+  // What is copied from the page holds only what the eye sees, so it can be pasted into Excel.
+  document.addEventListener('copy',e=>{
+    const text = String(getSelection());
+    if (e.defaultPrevented || !e.clipboardData || (e.target instanceof Element && e.target.closest('input,textarea')) || !/[\u2060\u2066-\u2069]/.test(text)) return;
+    e.clipboardData.setData('text/plain',text.replace(/[\u2060\u2066-\u2069]/g,''));
+    e.preventDefault();
+  });
   format(document.body);
   fields();
+  for (const event of ['input','compositionend','change']) document.addEventListener(event,typed,true);
   // Reports, search results and panels are rebuilt separately, including
   // after async saves and month changes. Only process the newly rendered text.
   new MutationObserver(changes=>{
     for (const change of changes) for (const node of change.addedNodes) format(node);
     fields();
   }).observe(document.body,{subtree:true,childList:true});
-  if (!Language.english) {
-    // At rest the date is painted in Arabic order, while the browser's own field below it can
-    // hold day, month and year elsewhere. A click must not land on a part the person cannot see,
+  if (covered) {
+    // At rest the date is painted as year, month and day, while the browser's own field below it can
+    // hold them elsewhere. A click must not land on a part the person cannot see,
     // so typing always begins at the first part. The calendar button keeps its own click.
     document.addEventListener('mousedown',e=>{
       const input = e.target;
@@ -5476,7 +5950,7 @@ function workspaceNavigation() {
     building:['finder','land','portfolioHome','buildingDetail','essentials'],
     bookings:['reminders','front','backToBuilding','stats','availability','reserve','ledger','inventory'],
     money:['groupAccounts','ownerLedger'],
-    settings:['sampleTools','settings','look','workspaceTools','backups']
+    settings:['sampleTools','devices','settings','look','workspaceTools','backups']
   };
   const titles = {building:t('المبنى'),bookings:t('الإشغال والحجوزات'),money:t('المال والحسابات'),settings:t('الإعدادات')};
   if (reception) {
@@ -5537,7 +6011,62 @@ function workspaceNavigation() {
       if (!$('previewRole').contains(event.target)) $('previewRole').open = false;
     });
   }
-  return {show,build,refresh:()=>draw(active)};
+  // Changing the language loads the page again. The person returns to the same section, building,
+  // place on the page and unfinished entries. Passwords and chosen files are never kept.
+  const returnKey = 'nexora.return.'+key;
+  const drafts = ()=>/** @type {HTMLInputElement[]} */ ([...document.querySelectorAll('input,select,textarea')]).filter(el=>(el.id || el.name) &&
+    !['password','file','hidden'].includes(el.type) && !el.closest('dialog,#styleForm,#passwordForm,#userForm') &&
+    !['buildingFilter','compoundFilter'].includes(el.id));
+  const nameOf = el=>(el.form ? el.form.id : '')+'|'+(el.id || el.name);
+  const read = el=>el.type==='checkbox' ? el.checked : el.value;
+  function remember() {
+    if (!actor) return;
+    const open = [...document.querySelectorAll('details')];
+    const state = {view:active,site:siteId,compound:compoundId,scroll:scrollY,week:offset,adding,units:!$('firstUnits').hidden,
+      stay:$('reserve').hidden ? '' : bookingUnit,start:bf.start.value,review:!$('checks').hidden,
+      details:open.map(el=>el.id),shown:open.map(el=>el.open),values:drafts().map(el=>[nameOf(el),read(el)])};
+    try { sessionStorage.setItem(returnKey,JSON.stringify(state)); } catch { /* the page then opens at its start */ }
+  }
+  function recall() {
+    let state;
+    try {
+      state = JSON.parse(sessionStorage.getItem(returnKey));
+      sessionStorage.removeItem(returnKey);
+    } catch { return; }
+    if (!state || locked) return;
+    // Opening a section clears the message bar. What the page said while loading still applies.
+    const notice = $('notice').textContent;
+    if (db.compounds.some(k=>k.id===state.compound) || !state.compound) compoundId = state.compound;
+    if (!state.site || propertyView().buildings.some(b=>b.id===state.site)) selectBuilding(state.site);
+    if (state.adding && canBuild()) {
+      openBuilder();
+      firstStep(state.units);
+    } else show(state.view);
+    if (state.stay && belongs(state.stay)) reserve(state.stay,state.start || localDay());
+    offset = state.week;
+    if (site()) drawBoard();
+    const values = new Map(state.values);
+    // A list such as the month or the unit redraws what depends on it before the next field is filled.
+    for (const el of drafts()) {
+      const value = values.get(nameOf(el));
+      if (value===undefined || value===read(el)) continue;
+      if (el.type==='checkbox') el.checked = value;
+      else el.value = value;
+      if (read(el)!==value) continue;
+      for (const event of ['input','change']) el.dispatchEvent(new Event(event,{bubbles:true}));
+      if (el.type!=='checkbox') el.value = value;
+    }
+    const open = [...document.querySelectorAll('details')];
+    open.forEach((el,i)=>{
+      const at = el.id ? state.details.indexOf(el.id) : open.length===state.details.length ? i : -1;
+      if (at>=0) el.open = state.shown[at];
+    });
+    if (notice) say(notice);
+    const back = ()=>window.scrollTo({top:state.scroll,behavior:'instant'});
+    back();
+    requestAnimationFrame(back);
+  }
+  return {show,build,remember,recall,refresh:()=>draw(active)};
 }
 
 // The explanatory popover belongs to the control that opened it. No purchase
@@ -5592,6 +6121,7 @@ Language.template(document.body)();
 $('language').textContent = Language.english ? 'العربية' : 'English';
 $('language').onclick = () => {
   Language.choose(Language.english ? 'ar' : 'en');
+  workspace.remember();
   location.reload();
 };
 const plan = 3;
@@ -5655,7 +6185,7 @@ function firstStep(units) {
   const input = units ? (publicTrial ? first.floors : first.withUnits) : first.elements.title;
   input.focus({preventScroll:true});
 }
-const sample = text => t('مثال')+' '+localizedDigits(text);
+const sample = text => t('مثال')+' '+westernDigits(text);
 function previewFirst() {
   const monthly = first.mode.value==='monthly';
   $('firstLayout').hidden = !publicTrial && !first.withUnits.checked;
@@ -5764,7 +6294,7 @@ const bf = $('bookingForm'), uf = $('unitForm'), pf = $('payForm'), sf = $('swit
 const fileUnit = $('fileUnit'), selectedUnit = () => fileUnit.value;
 // `whole` is the full ledger that `raw` holds. `db` is only what this person may see.
 let db = Stays.blank(), whole = db, raw = null, locked = false, saving = false, selected;
-const id=()=>crypto.randomUUID(), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>Language.english ? ((n||0)/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})+' SAR' : n<0?"−"+money(-n):Math.floor((n||0)/100).toLocaleString('ar-SA')+'٫'+String(n%100).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+t(' ر.س');
+const id=()=>crypto.randomUUID(), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>Language.english ? ((n||0)/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})+' SAR' : n<0?"−"+money(-n):((n||0)/100).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})+t(' ر.س');
 const balanceLabel=n=>money(Math.abs(n))+(n<0?t(' دائن'):n?t(' مدين'):'');
 function reportTable(headers,rows){
  if(!rows.length)return t('<p>لا توجد حركات</p>');
@@ -5786,8 +6316,8 @@ const data = form => Object.fromEntries(new FormData(form));
 const unitById = ref => db.units.find(u => u.id === ref);
 const stayById = ref => db.bookings.find(b => b.id === ref);
 const remaining = b => b.total - balance(db,b.id).paid;
-const range = (a,z) => '<bdi>' + a + (Language.english ? ' → ' : ' ← ') + z + '</bdi>';
-const phoneText = phone => '<bdo dir="ltr">'+esc(phone)+'</bdo>';
+const range = (a,z) => '<bdi dir="'+(Language.english ? 'ltr' : 'rtl')+'">' + a + (Language.english ? ' → ' : ' ← ') + z + '</bdi>';
+const phoneText = text => '<bdo dir="ltr"'+(text?.includes('@') ? '' : ' class="whole"')+'>'+esc(text)+'</bdo>';
 const occupancy = b => isBlock(b) ? t('صيانة') : modes[b.mode];
 
 function load(value) {
@@ -5815,6 +6345,8 @@ async function digest(value) {
   return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 }
 async function exclusive(commit) {
+  // A page that keeps nothing has no second tab to wait for.
+  if (temporary) return commit();
   await navigator.locks.request(key,async()=>{
     const latest = await fingerprint();
     // Wait for a newer save to arrive. If none does, browser data was cleared
@@ -5828,7 +6360,7 @@ async function exclusive(commit) {
 }
 const sampleData = () => Stays.backup(tools.seed(localDay(),phase,true));
 async function save(request, replacement) {
-  assert((!locked || replacement !== undefined) && navigator.locks, t('تعذرت الكتابة الآمنة. استخدم متصفحاً حديثاً عبر HTTPS أو localhost.'));
+  assert((!locked || replacement !== undefined) && (temporary || navigator.locks), t('تعذرت الكتابة الآمنة. استخدم متصفحاً حديثاً عبر HTTPS أو localhost.'));
   assert(!saving, t('جارٍ حفظ الطلب.'));
   saving = true;
   try {
@@ -6033,11 +6565,15 @@ function preview() {
   const p = periodAt(db,bf.unit.value,bf.start.value || localDay()) || current(db,bf.unit.value);
   const mode = p?.mode || uf.mode.value;
   const monthly = mode === 'monthly';
-  for (const option of bf.rate.options) {
-    option.hidden = option.disabled = option.value !== 'maintenance' && (option.value === 'month') !== monthly;
-  }
+  for (const option of bf.rate.options) option.disabled = option.value !== 'maintenance' && (option.value === 'month') !== monthly;
   if (bf.rate.selectedOptions[0]?.disabled) bf.rate.value = monthly ? 'month' : 'night';
   const block = bf.rate.value === 'maintenance';
+  // A unit has one rental type at a time. Say why the other one is closed, and open the way to it.
+  $('rateNote').hidden = phase !== 3 || block;
+  $('rateWhy').textContent = monthly ?
+    t('هذه الوحدة مسجلة للإيجار الشهري، لذلك لا يتاح لها الحجز بالليلة أو بالأسبوع الآن. لكل وحدة نمط واحد في كل فترة، حتى لا تختلط الليالي والأقساط في حسابها. لتأجيرها يومياً، حوّلها أولاً ثم أضف الحجز.') :
+    t('هذه الوحدة مسجلة للإيجار اليومي، لذلك لا يتاح لها العقد الشهري الآن. لكل وحدة نمط واحد في كل فترة، حتى لا تختلط الليالي والأقساط في حسابها. لتأجيرها شهرياً، حوّلها أولاً ثم أضف العقد.');
+  $('switchMode').textContent = monthly ? t('تحويل الوحدة إلى يومي') : t('تحويل الوحدة إلى شهري');
   $('rent').hidden = bf.monthly.disabled = !monthly || block;
   bf.monthly.required = monthly && !block;
   $('customer').hidden = bf.customer.disabled = block;
@@ -6068,6 +6604,10 @@ function keepOrder(form, monthly) {
   const {start,end} = form;
   if (validDate(start.value) && end.value && end.value<=start.value) end.value = monthly ? anniversary(start.value,1) : shift(start.value,1);
 }
+// Only the full product can hold both rental types. Elsewhere the other prices are not offered at all.
+if (phase !== 3) for (const option of [...bf.rate.options])
+  if (option.value !== 'maintenance' && (option.value === 'month') !== (phase === 2)) option.remove();
+$('switchMode').onclick = () => guarded(() => openFile(bf.unit.value,true));
 bf.oninput = e => {
   if (e.target===bf.start) keepOrder(bf,bf.rate.value==='month');
   preview();
@@ -6110,7 +6650,7 @@ function bookingRow(b) {
   const ledger = t('<details class="stayEntries"><summary>عمليات الإقامة · ')+entries.length+'</summary>'+
     reportTable([t('التاريخ'),t('البيان'),t('المرجع'),t('المدين'),t('الدائن')],entries.map(j=>[j.date,labels[j.kind],esc(j.ref || j.id),
       ...['debit','credit'].map(side=>j.lines.filter(l=>l[side]).map(l=>accounts[l.account]+' '+money(l[side])).join('<br>'))]))+'</details>';
-  return head+' · '+({booked:t('حجز مؤكد'),in:t('مقيم'),out:t('غادر')})[b.status]+(b.phone ? ' · '+phoneText(b.phone) : '')+t(' · رمز العميل ')+esc(b.customer)+
+  return head+' · '+({booked:t('حجز مؤكد'),in:t('مقيم'),out:t('غادر')})[b.status]+(b.phone ? ' · '+phoneText(b.phone) : '')+(b.email ? ' · '+phoneText(b.email) : '')+(b.note ? ' · '+esc(b.note) : '')+t(' · رمز العميل ')+esc(b.customer)+
     '</p><p>'+legal(b)+t('</p><p>الإجمالي ')+money(b.total)+t(' · المدفوع ')+money(totals.paid)+t(' · المتبقي مع المستقبل ')+money(remaining(b))+
     t(' · إيجار لم يدفع بعد ')+money(totals.due)+t(' · تأمين محتجز ')+money(totals.held)+'</p>'+breakdown+ledger+'<div class="actions">'+
     (admin ? btn('contact',b.id,t('تعديل بيانات العميل')):'')+
@@ -6230,9 +6770,9 @@ document.onclick = e => {
   guarded(async () => {
     const {action,id:ref} = el.dataset, b = stayById(ref);
     if (action === 'contact') {
-      const guest = prompt(t('اسم العميل'),b.guest);
+      const guest = prompt(t('اسم العميل'),westernDigits(b.guest));
       if (!guest) return;
-      const phone = prompt(t('الجوال'),b.phone);
+      const phone = prompt(t('الجوال'),westernDigits(b.phone));
       if (phone!==null) await save({type:'contact',id:id(),booking:b.id,unit:b.unit,guest,phone});
       return;
     }
@@ -6335,7 +6875,7 @@ function drawStatement() {
     }));
   $('audit').innerHTML = reportTable([t('التسجيل'),t('المستخدم'),t('العملية'),t('التفاصيل'),t('الطلب')],
     db.events.filter(e=>e.unit === unit || e.id === unit || ['close','import','renameAccount'].includes(e.type)).reverse()
-      .map(e=>[esc(e.at || e.recorded),esc(e.actor || '—'),labels[e.type],esc(e.type === 'switch' ? modes[e.mode]+' · '+e.end+' ← '+e.start+
+      .map(e=>[esc(e.at || e.recorded),esc(e.actor || '—'),labels[e.type],esc(e.type === 'switch' ? modes[e.mode]+' · '+e.end+(Language.english ? ' → ' : ' ← ')+e.start+
         (e.balances.length ? t(' · نقل أرصدة ')+e.customer : '') : [e.date || e.month || e.start,e.code,e.title,e.memo,e.from,e.to,e.amount?money(e.amount):''].filter(Boolean).join(' · ')),esc(e.id)]));
   $('closed').textContent = db.closed ? t('مقفل حتى')+' '+db.closed : t('كل الأشهر مفتوحة.');
 }
@@ -6344,7 +6884,7 @@ $('month').onchange = () => guarded(drawStatement);
 $('printStatement').onclick = () => { if ($('statement').textContent) window.print(); };
 $('closeMonth').onclick = () => guarded(async () => {
   const month = $('month').value;
-  if (confirm(t('إقفال جميع الوحدات حتى نهاية')+' '+localizedDigits(month)+t('؟ لا يمكن التراجع.')))
+  if (confirm(t('إقفال جميع الوحدات حتى نهاية')+' '+month+t('؟ لا يمكن التراجع.')))
     await save({type:'close',unit:selectedUnit(),id:id(),month});
 });
 for (const form of [$('accrue'),$('cost')]) form.date.max = form.date.value = localDay();
@@ -6433,7 +6973,7 @@ submit(sf, async c => {
     assert(!conflicts() && c.end > p.start && c.end <= c.start, t('راجع التعارضات ونهاية الفترة وتاريخ البداية.'));
     const mode = p.mode === 'daily' ? 'monthly' : 'daily';
     switchRequest = {id:id(),type:'switch',unit,mode,previous:p.id,end:c.end,start:c.start};
-    $('target').textContent = t('٢ · تحويل إلى ')+modes[mode]+' '+t('من')+' '+c.start+t(' · تجهيز ')+Stays.nights(c.end,c.start)+t(' يوم');
+    $('target').textContent = t('2 · تحويل إلى ')+modes[mode]+' '+t('من')+' '+c.start+t(' · تجهيز ')+Stays.nights(c.end,c.start)+t(' يوم');
     $('newTerms').innerHTML = termsHTML(mode,true,p);
     step(true);
     return;
@@ -6523,7 +7063,7 @@ function bookingAt(unit,date){return db.bookings.find(b=>b.unit===unit&&b.start<
 function drawBoard(){
  const now=localDay(),days=Array.from({length:7},(_,i)=>shift(now,offset+i)),U=siteUnits();
  $('period').textContent=days[0]+'  —  '+days[6];
- $('calendar').innerHTML=U.length?t('<table><thead><tr><th>الوحدة / الليلة</th>')+days.map(d=>'<th>'+new Intl.DateTimeFormat(Language.english ? 'en' : 'ar-SA-u-ca-gregory',{weekday:'short',day:'numeric'}).format(new Date(d+'T12:00:00'))+'</th>').join('')+'</tr></thead><tbody>'+U.map(u=>'<tr><th>'+esc(u.title)+'</th>'+days.map(d=>{const b=bookingAt(u.id,d);if(!periodAt(db,u.id,d))return t('<td><button disabled>خارج التشغيل</button></td>');return '<td><button data-unit="'+u.id+'" data-date="'+d+'" class="'+(b?'occupied':'')+'">'+(b?esc(b.guest):t('متاحة'))+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table>':t('<p class="empty">بعد إضافة وحدة، يظهر هنا أسبوع الحجوزات. اختر أي ليلة متاحة لبدء الحجز.</p>');
+ $('calendar').innerHTML=U.length?t('<table><thead><tr><th>الوحدة / الليلة</th>')+days.map(d=>'<th>'+new Intl.DateTimeFormat(Language.english ? 'en' : 'ar-SA-u-ca-gregory-nu-latn',{weekday:'short',day:'numeric'}).format(new Date(d+'T12:00:00'))+'</th>').join('')+'</tr></thead><tbody>'+U.map(u=>'<tr><th>'+esc(u.title)+'</th>'+days.map(d=>{const b=bookingAt(u.id,d);if(!periodAt(db,u.id,d))return t('<td><button disabled>خارج التشغيل</button></td>');return '<td><button data-unit="'+u.id+'" data-date="'+d+'" class="'+(b?'occupied':'')+'">'+(b?esc(b.guest):t('متاحة'))+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table>':t('<p class="empty">بعد إضافة وحدة، يظهر هنا أسبوع الحجوزات. اختر أي ليلة متاحة لبدء الحجز.</p>');
 }
 $('search').oninput=drawBookings;
 $('prevWeek').onclick=()=>{offset-=7;drawBoard()};$('nextWeek').onclick=()=>{offset+=7;drawBoard()};$('thisWeek').onclick=()=>{offset=0;drawBoard()};
@@ -6572,7 +7112,7 @@ $('exportFor').onchange = lastExport;
 function lastExport() {
   const stamp = localStorage.getItem(stampKey());
   $('lastExport').textContent = t('آخر نسخة')+' · '+(stamp?
-    new Date(stamp).toLocaleString(Language.english?'en':'ar'):t('لا توجد نسخة بعد'));
+    new Date(stamp).toLocaleString(Language.english?'en':'ar-SA-u-ca-gregory-nu-latn'):t('لا توجد نسخة بعد'));
 }
 $('exportOwner').onclick = ()=>guarded(()=>{
   assert(!locked && localStorage.getItem(key)===raw,t('تحقق من التخزين وحدّث الصفحة.'));
@@ -6604,30 +7144,43 @@ function drawPortfolio() {
   }
 }
 
-function heatmap(buildings,month) {
+function heatmap(buildings,month,waiting) {
   Access.requireRole(actor,'reports');
   const tone = u=>u.excess>0?'high':u.net>0?'gain':u.net<0?'loss':'flat';
+  // The word and the sign say the same as the colour, so nobody depends on colour alone.
+  const verdict = u=>signs[tone(u)]+' '+(u.rent || u.expense || u.net ? categories[tone(u)] : t('لا حركة هذا الشهر'));
   const groups = new Map();
   for (const b of buildings) {
     if (!groups.has(b.compound)) groups.set(b.compound,[]);
     groups.get(b.compound).push(b);
   }
   $('heat').innerHTML = '<div class="actions">'+
-    legend(db.colors)+'</div><p>'+month+' · '+t('الإيجار بعد خصم العمولة والمصروفات. اختر وحدة لمعرفة السبب.')+'</p>'+
+    legend(db.colors)+(admin ? '<button type="button" class="secondary" data-colors>'+t('تغيير الألوان')+'</button>' : '')+'</div><p>'+
+    month+' · '+t('الإيجار بعد خصم العمولة والمصروفات. اختر وحدة لمعرفة السبب.')+' '+t(highRule)+'</p>'+
     [...groups].map(([compound,sites])=>'<h4>'+esc(db.compounds.find(k=>k.id===compound)?.title || t('مبنى مستقل'))+
       ' · '+money(sites.reduce((sum,b)=>Stays.add(sum,b.net),0))+'</h4>'+
       sites.map(b=>'<p>'+mark(b)+esc(b.title)+' · '+money(b.net)+'</p><div class="tiles">'+
-        (b.units.map(u=>'<button data-profit="'+u.id+'" class="'+tone(u)+'"'+paint(db.colors[tone(u)])+'>'+categories[tone(u)]+' · '+esc(u.unit)+
-          '<br>'+money(u.net)+'</button>').join('') || t('لا توجد وحدات.'))+'</div>').join('')).join('');
+        (b.units.map(u=>'<button type="button" data-profit="'+u.id+'" class="'+tone(u)+'"'+paint(db.colors[tone(u)])+'><b>'+esc(u.unit)+
+          '</b><strong>'+money(u.net)+'</strong><small>'+verdict(u)+'</small></button>').join('') || t('لا توجد وحدات.'))+'</div>').join('')).join('');
   $('heat').onclick = e=>guarded(()=>{
+    if (e.target.closest('[data-colors]')) {
+      workspace.show('settings');
+      $('settings').open = true;
+      $('paletteForm').previousElementSibling.scrollIntoView({block:'start'});
+      return;
+    }
     const ref = e.target.closest('[data-profit]')?.dataset.profit;
     if (!ref) return;
     const s = buildings.flatMap(b=>b.units).find(u=>u.id===ref);
     const line = (label,value)=>'<div class="row bar">'+t(label)+'<b>'+money(value)+'</b></div>';
-    $('profitDetail').innerHTML = '<h2>'+esc(pathFor(unitById(ref)))+'</h2><p>'+month+'</p>'+
+    const share = s.rent>0 ? Math.round(s.maintenance*100/s.rent) : 0;
+    $('profitDetail').innerHTML = '<h2>'+esc(pathFor(unitById(ref)))+'</h2><p>'+t('الشهر')+' '+month+'</p>'+
+      '<p class="verdict '+tone(s)+'"'+paint(db.colors[tone(s)])+'><span>'+verdict(s)+'</span><strong>'+money(s.net)+'</strong></p>'+
+      (waiting.has(ref) ? '<p class="warning">'+t('توجد أيام إيجار لم تسجل بعد لهذه الوحدة. يتغير الناتج بعد تسجيلها.')+'</p>' : '')+
       line('الأجرة المكتسبة',s.rent)+line('عمولة الإدارة',s.commission)+line('المصروفات',s.expense)+
       line('ما كسبته أو خسرته',s.net)+line('تكلفة الصيانة',s.maintenance)+
-      (s.excess?'<div class="loss"'+paint(db.colors.high)+'>'+line('تجاوزت الصيانة الدخل',s.excess)+t('راجع تكاليف الصيانة أدناه.')+'</div>':'')+
+      (s.maintenance && share ? '<p>'+t('نسبة الصيانة من الإيجار')+' '+share+'%</p>' : '')+
+      (s.excess?'<div class="loss"'+paint(db.colors.high)+'>'+line('تجاوزت الصيانة الدخل',s.excess)+t(highRule)+' '+t('راجع تكاليف الصيانة أدناه.')+'</div>':'')+
       reportTable([t('التاريخ'),t('البيان'),t('المرجع'),t('المبلغ بالريال')],
         s.items.map(item=>[item.date,esc(item.memo),esc(item.ref),money(item.amount)]));
     $('profit').showModal();
@@ -6672,7 +7225,10 @@ render();
 }
 
 const roleLabels = {owner:t('المالك'),admin:t('المدير'),accountant:t('المحاسب'),receptionist:t('موظف الاستقبال')};
-const categories = {gain:t('ربح'),loss:t('خسارة'),high:t('تكاليف مرتفعة'),flat:t('تعادل أو شغور')};
+const categories = {gain:t('ربح'),loss:t('خسارة'),high:t('صيانة مرتفعة'),flat:t('تعادل أو شغور')};
+const signs = {gain:'▲',loss:'▼',high:'▼▼',flat:'●'};
+// The rule in ledger.js: maintenance of the month above the rent earned in the same month.
+const highRule = 'نعلّم الوحدة «صيانة مرتفعة» عندما تزيد تكلفة صيانتها في الشهر على إيجارها المكتسب في الشهر نفسه.';
 const defaultStyle = {shape:'tower',color:'#126255',layout:'grid'};
 function mark(building) {
   const shapes = {tower:'M6 22V2H18V22ZM9 5H11V8H9ZM13 5H15V8H13ZM9 11H11V14H9ZM13 11H15V14H13Z',
@@ -6692,7 +7248,7 @@ function paint(color) {
   return ' style="background:'+color+';color:'+ink(color)+'"';
 }
 function legend(colors) {
-  return Object.entries(categories).map(([key,label])=>'<span class="'+key+'"'+paint(colors[key])+'>'+label+'</span>').join('');
+  return Object.entries(categories).map(([key,label])=>'<span class="'+key+'"'+paint(colors[key])+'>'+signs[key]+' '+label+'</span>').join('');
 }
 function previewColors(colors) {
   $('swatches').innerHTML = Object.keys(categories).map(key=>'<label>'+categories[key]+
@@ -6807,9 +7363,9 @@ $('occupancy').onclick = e=>guarded(async()=>{
     return;
   }
   if (type==='contact') {
-    const guest = prompt(t('اسم العميل'),b.guest);
+    const guest = prompt(t('اسم العميل'),westernDigits(b.guest));
     if (!guest) return;
-    const phone = prompt(t('الجوال'),b.phone);
+    const phone = prompt(t('الجوال'),westernDigits(b.phone));
     if (phone===null) return;
     await save({...command,guest,phone});
   } else if (type==='cancel') await cancelStay(b);
@@ -6827,6 +7383,7 @@ $('signIn').oncancel = e=>e.preventDefault();
 submit($('login'),async c=>{
   $('enter').disabled = true;
   try {
+    assert(window.crypto?.subtle,t('لا يستطيع هذا التطبيق تشغيل البرنامج. افتح الملف في Chrome أو في تطبيق آخر يفتح ملفات HTML.'));
     await directory.login(c.username,c.secret);
     location.reload();
   } finally {
@@ -6847,6 +7404,7 @@ if (!actor) {
 } else {
   $('identity').textContent = (demo || example ? '' : actor.name+' · ')+roleLabels[actor.role]+' · '+t('الإعدادات');
   start();
+  workspace.recall();
 }
 </script>
 </html>
